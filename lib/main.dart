@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'services/photo_storage.dart';
 import 'package:flutter/material.dart';
 import 'data/database_service.dart';
 import 'services/notification_service.dart';
@@ -11,8 +13,10 @@ void main() async {
   
   await initializeDateFormatting('fr_FR', null);
 
+  await PhotoStorage.init();
+
   final db = DatabaseService();
-  await db.database; 
+  await db.database;
   
   final notifService = NotificationService();
   await notifService.init();
@@ -25,6 +29,20 @@ void main() async {
   }
 
   runApp(const MyApp());
+
+  // Entretien en arrière-plan (ne retarde pas l'affichage) :
+  // lignes orphelines des anciennes versions, et rappels recalculés
+  // (un suivi désactivé ne doit plus sonner).
+  unawaited(_maintenance(db, notifService));
+}
+
+Future<void> _maintenance(DatabaseService db, NotificationService notifications) async {
+  try {
+    await db.cleanOrphans();
+    await notifications.rescheduleAll();
+  } catch (e) {
+    debugPrint("Entretien au démarrage : $e");
+  }
 }
 
 class MyApp extends StatelessWidget {

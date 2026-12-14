@@ -6,7 +6,7 @@
 */
 
 
-import 'dart:io';
+import '../../services/photo_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../data/database_service.dart';
@@ -133,7 +133,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           padding: const EdgeInsets.only(right: 8.0),
                           child: ActionChip(
                             avatar: CircleAvatar(
-                               backgroundImage: task.plant.photoPath != null ? FileImage(File(task.plant.photoPath!)) : null,
+                               backgroundImage: task.plant.photoPath != null ? FileImage(PhotoStorage.file(task.plant.photoPath!)) : null,
                                backgroundColor: Colors.deepPurple[100],
                             ),
                             label: Text(task.plant.displayName, style: const TextStyle(fontSize: 12)),
@@ -520,7 +520,7 @@ class _TaskGroupCardState extends State<_TaskGroupCard> {
                     child: CircleAvatar(
                       radius: 20,
                       backgroundImage: task.plant.photoPath != null
-                          ? FileImage(File(task.plant.photoPath!))
+                          ? FileImage(PhotoStorage.file(task.plant.photoPath!))
                           : null,
                       backgroundColor: color.withValues(alpha: 0.1),
                       child: task.plant.photoPath == null 

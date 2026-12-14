@@ -58,6 +58,10 @@ class EncyclopediaService {
     }
   }
 
+  // Pour les tests : remplace le contenu de l'encyclopédie
+  @visibleForTesting
+  void setDataForTest(List<PlantSpeciesData> plants) => _plants = plants;
+
   // Récupération complète
   List<PlantSpeciesData> getAll() {
     return _plants;

@@ -1,20 +1,40 @@
-# mon_jardin
+# 🌿 Sève
 
-A new Flutter project.
+Application Android pour prendre soin de toutes les plantes de la maison : intérieur, extérieur
+et potager. Arrosage, engrais, rempotage, album photo, journal des actions, calendrier,
+encyclopédie, Docteur Plante et mode vacances.
 
-## Getting Started
+## Installer
+Dernière [release](../../releases/latest) : fichier `seve-X.Y.Z.apk`.
+Au premier téléchargement, Android demande d'autoriser l'installation depuis le navigateur : c'est normal.
 
-This project is a starting point for a Flutter application.
+## Documentation
+- [Roadmap](docs/ROADMAP.md)
+- [Notes de version](docs/releases/) · [Historique](RELEASE_NOTES.md)
 
-A few resources to get you started if this is your first Flutter project:
+## Publier une version
+- `main` : versions publiées ; `develop` : intégration ; `claude/…` : travail en cours.
+- Notes de la version dans `docs/releases/vX.Y.Z.md`, puis tag `vX.Y.Z` sur `main` :
+  le workflow « Release » vérifie (analyse + tests), compile l'APK signé et publie la release.
+- `versionCode` = majeur × 1 000 000 + mineur × 1 000 + correctif.
+- Signature : secrets GitHub `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
+  `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Copie de secours de la clé hors GitHub :
+  **perdre cette clé = ne plus pouvoir mettre l'application à jour.**
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Développement
+Flutter 3.47.7 (version fixée dans `pubspec.yaml`).
+```bash
+flutter pub get && flutter test
+```
+Pour compiler en release localement : `android/key.properties` (jamais commité) avec
+`storeFile`, `storePassword`, `keyAlias`, `keyPassword`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Encyclopédie
+Les données des plantes sont dans `assets/plants_data.json`, générées depuis `csv/plants_data.csv`
+avec `scripts/csv_to_json.dart`.
 
-## Ajouter des données à la base de données 
+Formules utilisées dans le tableur pour compléter les données :
+```
 =SI(RECHERCHEV(B2;Feuil4!$A$1:$E$700;3;0)=0;"";RECHERCHEV(B2;Feuil4!$A$1:$E$700;3;0))
 =SIERREUR(RECHERCHEV(B2;Feuil1!$A$1:$E$700;2;0);"")
+```

@@ -125,7 +125,8 @@ factory PlantSpeciesData.fromJson(Map<String, dynamic> json) {
   static T? _parseEnumNullable<T>(List<T> values, String? str) {
     if (str == null || str.isEmpty) return null; // Si vide, on renvoie null proprement
     
-    final cleanStr = str.trim().toLowerCase();
+    // "semi_evergreen" (JSON) doit correspondre à "semiEvergreen" (code)
+    final cleanStr = str.trim().toLowerCase().replaceAll('_', '');
     try {
       return values.firstWhere(
         (e) => e.toString().split('.').last.toLowerCase() == cleanStr,

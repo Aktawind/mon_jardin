@@ -37,13 +37,6 @@ class PlantMatchMaker {
 
   bool _matches(PlantSpeciesData p, PlantMatchCriteria c) {
 
-    if (p.species == "Rhododendron") {
-  print("RHODO DEBUG:");
-  print("- Cat: ${p.category} vs ${c.category}");
-  print("- Light: ${p.light} vs ${c.light}");
-  print("- Temp: ${p.temperature} vs ${c.minTemp}"); // C'est souvent lui le coupable !
-  print("- Esthetic: ${p.foliage} vs ${c.aesthetic}"); // Attention à la confusion foliage/aesthetic
-}
     // 1. Catégorie (Filtrage strict)
     if (c.category != null && p.category != c.category) return false;
 

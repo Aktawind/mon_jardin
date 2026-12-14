@@ -268,6 +268,8 @@ class TaskService {
     final todayMidnight = DateTime(now.year, now.month, now.day);
 
     for (var plant in myPlants) {
+      // Plantes non suivies (ex: extérieur) ou encore en graine : rien à réclamer
+      if (!plant.trackWatering || plant.lifecycleStage == 'seed') continue;
       // Si la date d'arrosage est strictement AVANT aujourd'hui
       if (plant.nextWateringDate.isBefore(todayMidnight)) {
         final daysLate = todayMidnight.difference(plant.nextWateringDate).inDays;

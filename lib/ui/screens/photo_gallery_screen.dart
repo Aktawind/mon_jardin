@@ -4,7 +4,7 @@
 * Utilise le widget ImageInput pour la sélection d'images.
 */
 
-import 'dart:io';
+import '../../services/photo_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
@@ -168,7 +168,7 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                         child: ClipRRect(
                           borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
                           child: Image.file(
-                            File(photo.path),
+                            PhotoStorage.file(photo.path),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -261,7 +261,7 @@ class _FullScreenViewerState extends State<_FullScreenViewer> {
         ],
       ),
       body: Center(
-        child: Image.file(File(widget.photo.path)),
+        child: Image.file(PhotoStorage.file(widget.photo.path)),
       ),
     );
   }

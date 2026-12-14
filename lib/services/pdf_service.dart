@@ -6,6 +6,7 @@
 
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:printing/printing.dart';
 import 'holiday_service.dart';
 
@@ -15,8 +16,9 @@ class PdfService {
   
   Future<void> generateHolidayPdf(List<HolidayAdvice> adviceList, String dateRange, PdfMode mode) async {
     final pdf = pw.Document();
-    final font = await PdfGoogleFonts.nunitoRegular();
-    final fontBold = await PdfGoogleFonts.nunitoBold();
+    // Polices intégrées à l'application : le PDF fonctionne hors connexion
+    final font = pw.Font.ttf(await rootBundle.load('assets/fonts/Nunito-Regular.ttf'));
+    final fontBold = pw.Font.ttf(await rootBundle.load('assets/fonts/Nunito-Bold.ttf'));
     
     // On groupe les plantes par Pièce (Room)
     Map<String, List<HolidayAdvice>> grouped = {};

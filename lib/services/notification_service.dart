@@ -57,6 +57,8 @@ class NotificationService {
 
   // Méthode principale à appeler de partout
   Future<void> scheduleAllNotifications(Plant plant) async {
+    // On repart de zéro pour cette plante : un suivi désactivé ne doit plus sonner.
+    await cancelAllNotifications(plant);
     await _scheduleWater(plant);
     await _scheduleFertilizer(plant);
     await _scheduleRepot(plant);
@@ -65,6 +67,7 @@ class NotificationService {
   // 1. ARROSAGE
   Future<void> _scheduleWater(Plant plant) async {
     final prefs = PreferencesService();
+    if (!plant.trackWatering || plant.lifecycleStage == 'seed') return;
     if (!await prefs.getBool(PreferencesService.keyNotifyWater)) return;
 
     final nextDate = plant.nextWateringDate;
@@ -82,7 +85,7 @@ class NotificationService {
   // 2. ENGRAIS
   Future<void> _scheduleFertilizer(Plant plant) async {
     // Si la plante n'a pas besoin d'engrais (freq = 0), on sort
-    if (plant.fertilizerFreq <= 0) return;
+    if (plant.fertilizerFreq <= 0 || !plant.trackFertilizer) return;
 
     final prefs = PreferencesService();
     if (!await prefs.getBool(PreferencesService.keyNotifyFertilizer)) return;
@@ -101,7 +104,7 @@ class NotificationService {
 
   // 3. REMPOTAGE
   Future<void> _scheduleRepot(Plant plant) async {
-    if (plant.repottingFreq <= 0) return;
+    if (plant.repottingFreq <= 0 || !plant.trackRepotting) return;
 
     final prefs = PreferencesService();
     if (!await prefs.getBool(PreferencesService.keyNotifyRepot)) return;

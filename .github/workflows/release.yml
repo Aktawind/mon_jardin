@@ -1,0 +1,127 @@
+name: Release
+
+# Publie une version. Deux façons de la lancer :
+# - pousser un tag vX.Y.Z (ex. v2.1.0) ;
+# - Actions → Release → « Run workflow » depuis main, avec le numéro (ex. 2.1.0).
+# Les vérifications (analyse + tests) et la compilation tournent en parallèle pour aller vite.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de version, sans le v (ex. 2.1.0)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Analyse et tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+
+  build:
+    name: Compilation de l'APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - run: flutter pub get
+
+      - name: Version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            version="${INPUT_VERSION#v}"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Numéro de version invalide : $version"
+            exit 1
+          fi
+          IFS=. read -r major minor patch <<< "$version"
+          # versionCode toujours croissant : 2.1.0 -> 2001000
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$((major * 1000000 + minor * 1000 + patch))" >> "$GITHUB_ENV"
+
+      - name: Clé de signature
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Secrets de signature manquants (ANDROID_KEYSTORE_BASE64…)."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      # APK universel : un seul fichier qui fonctionne sur tous les téléphones.
+      - name: Compilation
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          flutter build apk --release --build-name="$VERSION" --build-number="$VERSION_CODE"
+          mv build/app/outputs/flutter-apk/app-release.apk "seve-$VERSION.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: seve-*.apk
+          retention-days: 7
+
+  publish:
+    name: Publication
+    needs: [checks, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            version="${INPUT_VERSION#v}"
+            git tag "v$version" "$GITHUB_SHA"
+            git push origin "v$version"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+          notes="docs/releases/v$version.md"
+          [ -f "$notes" ] || { echo "::error::Notes de version manquantes : $notes"; exit 1; }
+          gh release create "v$version" "seve-$version.apk" \
+            --title "Sève $version" --notes-file "$notes" --verify-tag

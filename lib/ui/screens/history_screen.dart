@@ -41,6 +41,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       case 'prune': return Icons.content_cut;
       case 'sow': return Icons.grain;
       case 'harvest': return Icons.shopping_basket;
+      case 'planting': return Icons.agriculture;
       // Ajoute ici tes nouveaux types si besoin (planting...)
       default: return Icons.history;
     }
@@ -53,6 +54,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
       case 'repot': return Colors.orange;
       case 'prune': return Colors.green;
       case 'harvest': return Colors.redAccent;
+      case 'sow': return Colors.lime.shade800;
+      case 'planting': return Colors.brown;
       default: return Colors.grey;
     }
   }
@@ -140,7 +143,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(DateFormat('EEEE d MMMM à HH:mm', 'fr_FR').format(event.date)),
+                    Text(DateFormat('EEEE d MMMM yyyy à HH:mm', 'fr_FR').format(event.date)),
                     if (event.note != null && event.note!.isNotEmpty)
                       Text(event.note!, style: TextStyle(fontStyle: FontStyle.italic, color: Colors.grey[600], fontSize: 12)),
                   ],

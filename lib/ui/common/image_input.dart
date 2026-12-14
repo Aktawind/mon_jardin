@@ -6,8 +6,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:path/path.dart' as path;
-import 'package:path_provider/path_provider.dart' as syspaths;
+import '../../services/photo_storage.dart';
 
 class ImageInput extends StatefulWidget {
   final Function(String) onSelectImage;
@@ -33,7 +32,7 @@ class _ImageInputState extends State<ImageInput> {
     super.initState();
     // Si on nous donne une image au démarrage (mode édition), on l'affiche
     if (widget.initialImage != null) {
-      _storedImage = File(widget.initialImage!);
+      _storedImage = PhotoStorage.file(widget.initialImage!);
     }
   }
 
@@ -42,6 +41,7 @@ class _ImageInputState extends State<ImageInput> {
     final imageFile = await picker.pickImage(
       source: source,
       maxWidth: 600,
+      requestFullMetadata: true,
     );
 
     if (imageFile == null) return;
@@ -50,11 +50,8 @@ class _ImageInputState extends State<ImageInput> {
       _storedImage = File(imageFile.path);
     });
 
-    final appDir = await syspaths.getApplicationDocumentsDirectory();
-    final fileName = path.basename(imageFile.path);
-    final savedImage = await _storedImage!.copy('${appDir.path}/$fileName');
-
-    widget.onSelectImage(savedImage.path);
+    final savedName = await PhotoStorage.save(File(imageFile.path));
+    widget.onSelectImage(savedName);
   }
 
 void _showPickerOptions() {

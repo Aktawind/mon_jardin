@@ -5,7 +5,7 @@
 * Intègre un bouton flottant pour accéder rapidement au menu d'actions (arrosage, fertilisation, etc.).
 */
 
-import 'dart:io';
+import '../../services/photo_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart'; 
 import '../../models/plant.dart';
@@ -87,6 +87,14 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
         Navigator.pop(context, true); // On revient à l'accueil en disant "J'ai changé qqchose"
       }
     }
+  }
+
+  String _waterFrequencyText() {
+    final summer = _plant.seasonFrequency(winter: false);
+    final winter = _plant.seasonFrequency(winter: true);
+    final winterText = winter <= 0 ? "pas d'arrosage en hiver" : "tous les $winter jours en hiver";
+    final origin = _plant.waterCustom ? " (fréquence ajustée pour cette plante)" : "";
+    return "Arrosage : tous les $summer jours en été, $winterText$origin.";
   }
 
   // --- WIDGETS D'AFFICHAGE (Helpers) ---
@@ -216,39 +224,13 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
     // Pour faire simple et propre, on update toute la plante en changeant juste le champ
     
     // Copie de la plante avec nouveau stade
-    final updatedPlant = Plant(
-      id: _plant.id,
-      name: _plant.name,
-      species: _plant.species,
-      location: _plant.location,
-      room: _plant.room,
-      photoPath: _plant.photoPath,
-      dateAdded: _plant.dateAdded,
-      lastWatered: _plant.lastWatered,
-      lastFertilized: _plant.lastFertilized,
-      lastRepotted: _plant.lastRepotted,
-      waterFrequencySummer: _plant.waterFrequencySummer,
-      waterFrequencyWinter: _plant.waterFrequencyWinter,
-      lightLevel: _plant.lightLevel,
-      temperatureInfo: _plant.temperatureInfo,
-      humidityPref: _plant.humidityPref,
-      soilType: _plant.soilType,
-      pruningInfo: _plant.pruningInfo,
-      careInfo: _plant.careInfo,
-      generalInfo: _plant.generalInfo,
-      fertilizerFreq: _plant.fertilizerFreq,
-      repottingFreq: _plant.repottingFreq,
-      trackWatering: _plant.trackWatering,
-      trackFertilizer: _plant.trackFertilizer,
-      
-      lifecycleStage: nextStage, // <--- CHANGEMENT ICI
-    );
+    final updatedPlant = _plant.copyWith(lifecycleStage: nextStage);
 
     await db.updatePlant(updatedPlant);
     
     // On logue l'événement dans l'historique
     // ex: "Semis effectué" ou "Mise en terre"
-    String eventType = nextStage == 'seedling' ? 'sow' : 'repot'; // On utilise 'repot' pour la plantation en terre
+    String eventType = nextStage == 'seedling' ? 'sow' : 'planting';
     await db.logEvent(PlantEvent(
       plantId: _plant.id,
       type: eventType,
@@ -347,7 +329,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
               background: Hero(
                 tag: _plant.id, // L'animation Hero !
                 child: _plant.photoPath != null
-                    ? Image.file(File(_plant.photoPath!), fit: BoxFit.cover)
+                    ? Image.file(PhotoStorage.file(_plant.photoPath!), fit: BoxFit.cover)
                     : Container(color: Colors.grey[300], child: const Icon(Icons.spa, size: 80, color: Colors.white)),
               ),
             ),
@@ -461,7 +443,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            "Cette plante a besoin d'eau environ tous les ${_plant.waterFrequencySummer} jours en été.",
+                            _waterFrequencyText(),
                             style: const TextStyle(fontStyle: FontStyle.italic, color: Colors.grey),
                           ),
                         ),

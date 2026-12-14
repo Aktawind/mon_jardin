@@ -7,7 +7,7 @@ import '../../data/database_service.dart';
 import '../../models/plant.dart';
 import 'add_plant_screen.dart';
 import '../../services/notification_service.dart';
-import 'dart:io';
+import '../../services/photo_storage.dart';
 import 'plant_detail_screen.dart';
 import 'settings_screen.dart';
 import '../common/main_drawer.dart';
@@ -199,7 +199,7 @@ class _PlantListState extends State<_PlantList> {
                   child: plant.photoPath != null
                       ? CircleAvatar(
                           radius: 25,
-                          backgroundImage: FileImage(File(plant.photoPath!)),
+                          backgroundImage: FileImage(PhotoStorage.file(plant.photoPath!)),
                         )
                       : CircleAvatar(
                           // ... ton avatar par défaut ...

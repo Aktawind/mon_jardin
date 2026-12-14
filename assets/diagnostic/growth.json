@@ -103,7 +103,7 @@
     "growth_drop": {
       "question": "Quel type de feuille tombe ?",
       "choices": [
-        {"label": "Feuilles du bas, jaunies ou sèches", "target_node": "yellow_bottom_natural"},
+        {"label": "Feuilles du bas, jaunies ou sèches", "target_node": "yellow_bottom_natural", "target_file": "leaves"},
         {"label": "Toutes les feuilles", "target_node": "all_drop"}
       ]
     },

@@ -43,6 +43,7 @@ class Plant {
   final bool trackWatering;     // true = on gère, false = on ignore (ex: arbre dehors)
   final bool trackRepotting;    // true = on gère
   final bool trackFertilizer;   // true = on gère
+  final bool waterCustom;       // true = fréquence propre à la plante (prioritaire sur l'encyclopédie)
 
   Plant({
     required this.id,
@@ -70,6 +71,7 @@ class Plant {
     this.trackWatering = true,       // Par défaut, on veut des notifs
     this.trackRepotting = true,
     this.trackFertilizer = true,
+    this.waterCustom = false,
   });
 
    bool get _isWinter {
@@ -77,20 +79,19 @@ class Plant {
     return month >= 10 || month <= 3;
   }
 
-  // On ajoute un getter intelligent qui va chercher la fréquence
-  int get effectiveWaterFrequency {
-    // 1. Si l'utilisateur a défini une fréquence perso (via le slider), on la garde ?
-    // Pour l'instant, ton slider modifie waterFrequencySummer en BDD.
-    // Si tu veux donner la priorité à l'Encyclopédie (car tes données BDD sont fausses), fais ceci :
-    
-    final data = EncyclopediaService().getData(species);
-    if (data != null) {
-      return _isWinter ? data.waterWinter : data.waterSummer;
+  // Fréquence d'arrosage pour une saison donnée.
+  // Priorité : fréquence propre à la plante (réglée par le curseur ou "terre humide/sèche")
+  // > encyclopédie > valeurs enregistrées.
+  int seasonFrequency({required bool winter}) {
+    if (!waterCustom) {
+      final data = EncyclopediaService().getData(species);
+      if (data != null) return winter ? data.waterWinter : data.waterSummer;
     }
-    
-    // Fallback sur la BDD
-    return _isWinter ? waterFrequencyWinter : waterFrequencySummer;
+    return winter ? waterFrequencyWinter : waterFrequencySummer;
   }
+
+  // Fréquence utilisée aujourd'hui (selon la saison)
+  int get effectiveWaterFrequency => seasonFrequency(winter: _isWinter);
 
   DateTime get nextWateringDate {
     // Si la fréquence est 0 (ou négative), on renvoie une date très lointaine
@@ -180,6 +181,46 @@ class Plant {
     return name;
   }
 
+  Plant copyWith({
+    String? name,
+    String? location,
+    String? room,
+    String? photoPath,
+    String? lifecycleStage,
+    bool? trackWatering,
+    bool? trackFertilizer,
+    bool? trackRepotting,
+  }) {
+    return Plant(
+      id: id,
+      name: name ?? this.name,
+      species: species,
+      location: location ?? this.location,
+      room: room ?? this.room,
+      photoPath: photoPath ?? this.photoPath,
+      waterFrequencySummer: waterFrequencySummer,
+      waterFrequencyWinter: waterFrequencyWinter,
+      lightLevel: lightLevel,
+      temperatureInfo: temperatureInfo,
+      humidityPref: humidityPref,
+      soilType: soilType,
+      pruningInfo: pruningInfo,
+      careInfo: careInfo,
+      generalInfo: generalInfo,
+      fertilizerFreq: fertilizerFreq,
+      repottingFreq: repottingFreq,
+      dateAdded: dateAdded,
+      lastWatered: lastWatered,
+      lastFertilized: lastFertilized,
+      lastRepotted: lastRepotted,
+      lifecycleStage: lifecycleStage ?? this.lifecycleStage,
+      trackWatering: trackWatering ?? this.trackWatering,
+      trackFertilizer: trackFertilizer ?? this.trackFertilizer,
+      trackRepotting: trackRepotting ?? this.trackRepotting,
+      waterCustom: waterCustom,
+    );
+  }
+
   factory Plant.fromMap(Map<String, dynamic> map) {
     return Plant(
       id: map['id'],
@@ -211,6 +252,8 @@ class Plant {
       //Mapping V6
       careInfo: map['care_info'],
       generalInfo: map['general_info'],
+      // Mapping V8
+      waterCustom: map['water_custom'] == 1,
     );
   }
 
@@ -244,6 +287,8 @@ class Plant {
       'track_watering': trackWatering ? 1 : 0,
       'track_fertilizer': trackFertilizer ? 1 : 0,
       'track_repotting': trackRepotting ? 1 : 0,
+      // Mapping V8
+      'water_custom': waterCustom ? 1 : 0,
     };
   }
 }

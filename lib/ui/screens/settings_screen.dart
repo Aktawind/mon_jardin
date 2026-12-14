@@ -10,6 +10,7 @@ import '../../services/preferences_service.dart';
 import '../../services/backup_service.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../services/notification_service.dart';
+import 'my_plants_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -60,6 +61,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() {
       updateState(newValue);
     });
+    // Les rappels déjà programmés suivent le nouveau réglage
+    await NotificationService().rescheduleAll();
   }
 
   @override
@@ -217,22 +220,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   );
                   }
                   
-                  await BackupService().importData(path);
-                  
-                  // 4. Succès
-                  // Idéalement, on pourrait redémarrer l'appli ou recharger les providers, 
-                  // mais un message clair suffit pour l'instant.
+                  final report = await BackupService().importData(path);
+
+                  // 4. Bilan, puis retour à la liste des plantes avec les données restaurées
                   if (context.mounted) {
-                    showDialog(
+                    await showDialog(
                       context: context,
                       barrierDismissible: false,
                       builder: (ctx) => AlertDialog(
-                        title: const Text("Succès !"),
-                        content: const Text("Vos données ont été restaurées.\n\nVeuillez redémarrer l'application pour voir les changements."),
+                        title: Text(report.missingPhotos.isEmpty ? "Restauration réussie ✅" : "Restauration terminée ⚠️"),
+                        content: SingleChildScrollView(
+                          child: Text(_reportText(report)),
+                        ),
                         actions: [
                           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text("OK")),
                         ],
                       ),
+                    );
+                  }
+                  if (context.mounted) {
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(builder: (_) => const MyPlantsScreen()),
+                      (route) => false,
                     );
                   }
                 }
@@ -262,6 +271,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ],
       ),
     );
+  }
+
+  String _reportText(ImportReport r) {
+    final lines = <String>[
+      "🌿 ${r.plants} plante(s)",
+      "📖 ${r.events} entrée(s) de journal",
+      "📷 ${r.albumPhotos} photo(s) d'album",
+      "🗂️ ${r.photoFiles} fichier(s) photo restauré(s)",
+      r.settingsRestored ? "⚙️ Réglages des rappels restaurés" : "⚙️ Réglages des rappels : non inclus dans cette sauvegarde",
+    ];
+    if (r.missingPhotos.isNotEmpty) {
+      lines.add("");
+      lines.add("${r.missingPhotos.length} photo(s) introuvable(s) dans la sauvegarde. "
+          "Si l'ancienne application est encore installée, ne la désinstallez pas avant d'avoir vérifié.");
+    }
+    return lines.join("\n");
   }
 
   Widget _buildSectionTitle(String title) {

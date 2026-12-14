@@ -19,6 +19,12 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.1.0 - "Fondations"
+
+Nouvel identifiant d'application et nouvelle signature (migration par sauvegarde/restauration),
+journal complet, plantes d'extérieur sans fausses demandes d'arrosage, apprentissage de l'arrosage
+réparé, sauvegarde complète avec bilan de restauration. Détails : `docs/releases/v2.1.0.md`.
+
 ### v2.0.0 - "La Nouvelle Encyclopédie"
 
 **Une refonte complète du cœur de l'application pour des conseils plus fiables et précis.**

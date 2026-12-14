@@ -11,6 +11,7 @@ import '../models/plant.dart';
 import '../models/plant_event.dart';
 import '../models/plant_photo.dart';
 import 'package:flutter/material.dart';
+import '../services/photo_storage.dart';
 
 class DatabaseService {
   // Singleton : on s'assure qu'il n'y a qu'une seule instance de la BDD ouverte
@@ -33,7 +34,7 @@ class DatabaseService {
     // On ouvre la base. Si la version change, on appelle onUpgrade
     return await openDatabase(
       path,
-      version: 7, 
+      version: 8, 
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -67,7 +68,8 @@ class DatabaseService {
         lifecycle_stage TEXT,
         track_watering INTEGER,
         track_repotting INTEGER,
-        track_fertilizer INTEGER
+        track_fertilizer INTEGER,
+        water_custom INTEGER DEFAULT 0
       )
     ''');
 
@@ -152,6 +154,38 @@ class DatabaseService {
     if (oldVersion < 7) {
       await db.execute("ALTER TABLE plants ADD COLUMN care_info TEXT");
       await db.execute("ALTER TABLE plants ADD COLUMN general_info TEXT");
+    }
+
+    if (oldVersion < 8) {
+      // Fréquence d'arrosage personnalisée (curseur, "terre humide/sèche").
+      // 0 = on suit l'encyclopédie (comportement de la v2.0), 1 = fréquence propre à la plante.
+      await db.execute("ALTER TABLE plants ADD COLUMN water_custom INTEGER DEFAULT 0");
+
+      // Les plantes d'extérieur créées avant la v1.4 avaient reçu "suivi de l'arrosage" par défaut.
+      await db.execute("UPDATE plants SET track_watering = 0 WHERE location = 'Extérieur'");
+
+      // Photos : on ne garde que le nom du fichier (le dossier de l'app peut changer).
+      await _keepFileNamesOnly(db);
+    }
+  }
+
+  // Remplace les chemins complets des photos par leur seul nom de fichier.
+  Future<void> _keepFileNamesOnly(Database db) async {
+    final plants = await db.query('plants', columns: ['id', 'photo_path'], where: 'photo_path IS NOT NULL');
+    for (final row in plants) {
+      final stored = row['photo_path'] as String;
+      final name = PhotoStorage.nameOf(stored);
+      if (name != stored) {
+        await db.update('plants', {'photo_path': name}, where: 'id = ?', whereArgs: [row['id']]);
+      }
+    }
+    final photos = await db.query('plant_photos', columns: ['id', 'path']);
+    for (final row in photos) {
+      final stored = row['path'] as String;
+      final name = PhotoStorage.nameOf(stored);
+      if (name != stored) {
+        await db.update('plant_photos', {'path': name}, where: 'id = ?', whereArgs: [row['id']]);
+      }
     }
   }
 
@@ -241,14 +275,31 @@ class DatabaseService {
     );
   }
 
-  // Supprimer une plante
+  // Supprimer une plante, avec son journal, son album et les fichiers photo
   Future<void> deletePlant(String id) async {
     final db = await database;
-    await db.delete(
-      'plants',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    final plantRows = await db.query('plants', columns: ['photo_path'], where: 'id = ?', whereArgs: [id]);
+    final photoRows = await db.query('plant_photos', columns: ['path'], where: 'plant_id = ?', whereArgs: [id]);
+
+    await db.transaction((txn) async {
+      await txn.delete('events', where: 'plant_id = ?', whereArgs: [id]);
+      await txn.delete('plant_photos', where: 'plant_id = ?', whereArgs: [id]);
+      await txn.delete('plants', where: 'id = ?', whereArgs: [id]);
+    });
+
+    for (final row in plantRows) {
+      await PhotoStorage.delete(row['photo_path'] as String?);
+    }
+    for (final row in photoRows) {
+      await PhotoStorage.delete(row['path'] as String?);
+    }
+  }
+
+  // Supprime les lignes orphelines laissées par les anciennes versions (plantes supprimées)
+  Future<void> cleanOrphans() async {
+    final db = await database;
+    await db.delete('events', where: 'plant_id NOT IN (SELECT id FROM plants)');
+    await db.delete('plant_photos', where: 'plant_id NOT IN (SELECT id FROM plants)');
   }
 
   // Ajuste la fréquence d'une plante (Apprentissage)
@@ -259,16 +310,22 @@ class DatabaseService {
     // On détermine si on touche à l'été ou l'hiver
     final isWinter = DateTime.now().month >= 10 || DateTime.now().month <= 3;
     
-    // On calcule la nouvelle valeur
-    int currentFreq = isWinter ? plant.waterFrequencyWinter : plant.waterFrequencySummer;
+    // On part de la fréquence réellement utilisée (encyclopédie ou fréquence propre)
+    int currentFreq = plant.effectiveWaterFrequency;
+    if (currentFreq <= 0) currentFreq = isWinter ? plant.waterFrequencyWinter : plant.waterFrequencySummer;
     int newFreq = currentFreq + daysAdjustment;
     
     // Sécurité : pas moins de 1 jour, pas plus de 60 jours (pour éviter les bugs)
     if (newFreq < 1) newFreq = 1;
     if (newFreq > 60) newFreq = 60;
 
-    // On prépare la mise à jour
-    Map<String, dynamic> updateData = {};
+    // On prépare la mise à jour : la plante passe en fréquence personnalisée.
+    // L'autre saison reprend la valeur actuellement utilisée (encyclopédie si besoin).
+    Map<String, dynamic> updateData = {
+      'water_custom': 1,
+      'water_freq_summer': plant.seasonFrequency(winter: false),
+      'water_freq_winter': plant.seasonFrequency(winter: true),
+    };
     if (isWinter) {
       updateData['water_freq_winter'] = newFreq;
     } else {
@@ -288,26 +345,8 @@ class DatabaseService {
   Future<void> logEvent(PlantEvent event) async {
     final db = await database;
     
-    // 1. On insère le nouvel événement
+    // On garde TOUT l'historique (les versions précédentes n'en gardaient qu'une partie).
     await db.insert('events', event.toMap());
-
-    // 2. On définit la limite selon le type
-    int limit = 10; // Par défaut (Arrosage)
-    if (event.type == 'fertilizer') limit = 5;
-    if (event.type == 'repot') limit = 2;
-    if (event.type == 'prune') limit = 5;
-
-    // 3. NETTOYAGE : On supprime les vieux enregistrements en trop
-    await db.execute('''
-      DELETE FROM events 
-      WHERE plant_id = ? AND type = ? 
-      AND id NOT IN (
-        SELECT id FROM events 
-        WHERE plant_id = ? AND type = ? 
-        ORDER BY date DESC 
-        LIMIT ?
-      )
-    ''', [event.plantId, event.type, event.plantId, event.type, limit]);
   }
 
   // Récupérer l'historique d'une plante
@@ -341,10 +380,16 @@ class DatabaseService {
     return List.generate(maps.length, (i) => PlantPhoto.fromMap(maps[i]));
   }
 
-  // Supprimer une photo
+  // Supprimer une photo de l'album (et son fichier, s'il ne sert pas de couverture)
   Future<void> deletePhoto(String photoId) async {
     final db = await database;
+    final rows = await db.query('plant_photos', where: 'id = ?', whereArgs: [photoId]);
     await db.delete('plant_photos', where: 'id = ?', whereArgs: [photoId]);
+    if (rows.isEmpty) return;
+    final name = PhotoStorage.nameOf(rows.first['path'] as String);
+    final usedAsCover = await db.query('plants', columns: ['photo_path'], where: 'photo_path IS NOT NULL');
+    final stillUsed = usedAsCover.any((r) => PhotoStorage.nameOf(r['photo_path'] as String) == name);
+    if (!stillUsed) await PhotoStorage.delete(name);
   }
 
   // Supprimer un événement historique

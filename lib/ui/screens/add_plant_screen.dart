@@ -62,7 +62,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
       _selectedSpecies = p.species;
       _selectedImage = p.photoPath;
       _location = p.location;
-      _waterFreqSummer = p.waterFrequencySummer;
+      _waterFreqSummer = p.seasonFrequency(winter: false).clamp(1, 30);
       _lifecycleStage = p.lifecycleStage; // On reprend le stade existant
       _trackWatering = p.trackWatering;
       _trackFertilizer = p.trackFertilizer;
@@ -93,7 +93,10 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
       _selectedSpecies = widget.preSelectedSpecies!;
       // On charge les infos tout de suite
       final data = EncyclopediaService().getData(_selectedSpecies);
-      if (data != null) _foundSpeciesData = data;
+      if (data != null) {
+        _foundSpeciesData = data;
+        if (!_isEditing) _waterFreqSummer = data.waterSummer.clamp(1, 30);
+      }
     }
   }
 
@@ -115,7 +118,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
         _foundSpeciesData = data; 
         
         if (!_isEditing || _selectedSpecies != widget.plantToEdit?.species) {
-          _waterFreqSummer = data.waterSummer;
+          _waterFreqSummer = data.waterSummer.clamp(1, 30);
         }
       }
     });
@@ -135,6 +138,18 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
           ? '${speciesRaw[0].toUpperCase()}${speciesRaw.substring(1)}' 
           : 'Plante inconnue';
 
+      // Fréquence d'arrosage : propre à la plante si on a bougé le curseur
+      // (ou si elle l'était déjà), sinon on suit l'encyclopédie.
+      final previous = widget.plantToEdit;
+      final speciesChanged = previous != null && previous.species != speciesClean;
+      final data = EncyclopediaService().getData(speciesClean);
+      final bool waterCustom = data == null ||
+          (previous != null && previous.waterCustom && !speciesChanged) ||
+          _waterFreqSummer != data.waterSummer.clamp(1, 30);
+      final int waterWinter = (previous != null && previous.waterCustom && !speciesChanged)
+          ? previous.waterFrequencyWinter
+          : (data?.waterWinter ?? _waterFreqSummer * 2);
+
       // 2. Création de l'objet (Nouvel ID ou Ancien ID)
       final plant = Plant(
         // 1. Identifiants et infos de base
@@ -153,7 +168,8 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
 
         // 3. Arrosage (Priorité : Slider actuel > Données encyclopédie > Valeur par défaut)
         waterFrequencySummer: _waterFreqSummer,
-        waterFrequencyWinter: _foundSpeciesData?.waterWinter ?? (_isEditing ? widget.plantToEdit!.waterFrequencyWinter : _waterFreqSummer * 2),
+        waterFrequencyWinter: waterWinter,
+        waterCustom: waterCustom,
         
         // 4. Infos Encyclopédiques (Priorité : Encyclopédie > Existant > Null)
         lightLevel: _foundSpeciesData != null 
@@ -248,7 +264,15 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
                     DropdownMenuItem(value: 'Extérieur', child: Text("Extérieur 🌳")),
                     DropdownMenuItem(value: 'Potager', child: Text("Potager 🥕")),
                   ],
-                  onChanged: (value) => setState(() => _location = value!),
+                  onChanged: (value) => setState(() {
+                    if (value == null || value == _location) return;
+                    _location = value;
+                    // Dehors, la pluie s'en charge et on ne rempote pas la pleine terre.
+                    final inside = value == 'Intérieur';
+                    _trackWatering = inside;
+                    _trackFertilizer = inside;
+                    _trackRepotting = inside;
+                  }),
                 ),
                 const SizedBox(height: 16),
 
