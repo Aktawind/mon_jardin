@@ -21,8 +21,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Une release déjà publiée (ex. compilée à la main) n'est pas refaite.
+  guard:
+    name: Release déjà publiée ?
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      exists: ${{ steps.check.outputs.exists }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then tag="v${INPUT_VERSION#v}"; else tag="$GITHUB_REF_NAME"; fi
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "La release $tag existe déjà : rien à faire."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
   checks:
     name: Analyse et tests
+    needs: guard
+    if: needs.guard.outputs.exists != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -38,6 +61,8 @@ jobs:
 
   build:
     name: Compilation de l'APK
+    needs: guard
+    if: needs.guard.outputs.exists != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
