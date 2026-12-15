@@ -1,51 +1,71 @@
 name: Release
 
-# Publie une version. Deux façons de la lancer :
-# - pousser un tag vX.Y.Z (ex. v2.1.0) ;
-# - Actions → Release → « Run workflow » depuis main, avec le numéro (ex. 2.1.0).
+# Publie une version automatiquement.
+# - À chaque envoi sur main : le numéro est lu dans pubspec.yaml (« version: 2.1.0+… »).
+#   Si la release vX.Y.Z existe déjà, rien ne se passe ; sinon elle est publiée
+#   (le tag vX.Y.Z est posé sur le commit de main).
+# - On peut aussi pousser un tag vX.Y.Z, ou lancer Actions → Release → « Run workflow ».
 # Les vérifications (analyse + tests) et la compilation tournent en parallèle pour aller vite.
 on:
   push:
+    branches: [main]
     tags: ["v*.*.*"]
   workflow_dispatch:
     inputs:
       version:
-        description: "Numéro de version, sans le v (ex. 2.1.0)"
-        required: true
+        description: "Numéro de version, sans le v (ex. 2.1.0). Vide = celui de pubspec.yaml"
+        required: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
   cancel-in-progress: false
 
 jobs:
-  # Une release déjà publiée (ex. compilée à la main) n'est pas refaite.
+  # Quelle version publier, et est-elle déjà publiée ?
   guard:
-    name: Release déjà publiée ?
+    name: Version à publier
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     outputs:
-      exists: ${{ steps.check.outputs.exists }}
+      version: ${{ steps.check.outputs.version }}
+      publish: ${{ steps.check.outputs.publish }}
     steps:
+      - uses: actions/checkout@v5
       - id: check
         env:
           GH_TOKEN: ${{ github.token }}
           INPUT_VERSION: ${{ inputs.version }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then tag="v${INPUT_VERSION#v}"; else tag="$GITHUB_REF_NAME"; fi
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "La release $tag existe déjà : rien à faire."
-            echo "exists=true" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            version="${GITHUB_REF_NAME#v}"
+          elif [ -n "$INPUT_VERSION" ]; then
+            version="${INPUT_VERSION#v}"
           else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
+            version=$(sed -n 's/^version:[[:space:]]*\([0-9][0-9.]*\).*/\1/p' pubspec.yaml)
+          fi
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Numéro de version invalide : '$version'"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "La release v$version existe déjà : rien à faire."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif [ ! -f "docs/releases/v$version.md" ]; then
+            echo "::error::Notes de version manquantes : docs/releases/v$version.md"
+            exit 1
+          else
+            echo "Publication de la v$version."
+            echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
   checks:
     name: Analyse et tests
     needs: guard
-    if: needs.guard.outputs.exists != 'true'
+    if: needs.guard.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -62,9 +82,11 @@ jobs:
   build:
     name: Compilation de l'APK
     needs: guard
-    if: needs.guard.outputs.exists != 'true'
+    if: needs.guard.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      VERSION: ${{ needs.guard.outputs.version }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -79,22 +101,10 @@ jobs:
           cache: true
       - run: flutter pub get
 
-      - name: Version
-        env:
-          INPUT_VERSION: ${{ inputs.version }}
+      - name: Numéro de compilation
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            version="${INPUT_VERSION#v}"
-          else
-            version="${GITHUB_REF_NAME#v}"
-          fi
-          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Numéro de version invalide : $version"
-            exit 1
-          fi
-          IFS=. read -r major minor patch <<< "$version"
+          IFS=. read -r major minor patch <<< "$VERSION"
           # versionCode toujours croissant : 2.1.0 -> 2001000
-          echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "VERSION_CODE=$((major * 1000000 + minor * 1000 + patch))" >> "$GITHUB_ENV"
 
       - name: Clé de signature
@@ -126,9 +136,11 @@ jobs:
 
   publish:
     name: Publication
-    needs: [checks, build]
+    needs: [guard, checks, build]
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      VERSION: ${{ needs.guard.outputs.version }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -137,16 +149,9 @@ jobs:
       - name: Publier la release
         env:
           GH_TOKEN: ${{ github.token }}
-          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            version="${INPUT_VERSION#v}"
-            git tag "v$version" "$GITHUB_SHA"
-            git push origin "v$version"
-          else
-            version="${GITHUB_REF_NAME#v}"
-          fi
-          notes="docs/releases/v$version.md"
-          [ -f "$notes" ] || { echo "::error::Notes de version manquantes : $notes"; exit 1; }
-          gh release create "v$version" "seve-$version.apk" \
-            --title "Sève $version" --notes-file "$notes" --verify-tag
+          # --target pose le tag sur ce commit s'il n'existe pas encore
+          gh release create "v$VERSION" "seve-$VERSION.apk" \
+            --target "$GITHUB_SHA" \
+            --title "Sève $VERSION" \
+            --notes-file "docs/releases/v$VERSION.md"

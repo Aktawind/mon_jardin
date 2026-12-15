@@ -14,8 +14,10 @@ Au premier téléchargement, Android demande d'autoriser l'installation depuis l
 
 ## Publier une version
 - `main` : versions publiées ; `develop` : intégration ; `claude/…` : travail en cours.
-- Notes de la version dans `docs/releases/vX.Y.Z.md`, puis tag `vX.Y.Z` sur `main` :
-  le workflow « Release » vérifie (analyse + tests), compile l'APK signé et publie la release.
+- Pour publier : mettre le numéro dans `pubspec.yaml` (`version: X.Y.Z+…`), écrire
+  `docs/releases/vX.Y.Z.md`, puis envoyer sur `main`. Le workflow « Release » voit que la
+  version n'est pas encore publiée : il vérifie (analyse + tests), compile l'APK signé,
+  pose le tag `vX.Y.Z` et publie la release. Un envoi sur `main` sans nouveau numéro ne publie rien.
 - `versionCode` = majeur × 1 000 000 + mineur × 1 000 + correctif.
 - Signature : secrets GitHub `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
   `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Copie de secours de la clé hors GitHub :
