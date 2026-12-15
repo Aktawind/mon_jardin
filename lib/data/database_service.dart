@@ -12,6 +12,8 @@ import '../models/plant_event.dart';
 import '../models/plant_photo.dart';
 import 'package:flutter/material.dart';
 import '../services/photo_storage.dart';
+import '../services/photo_import.dart';
+import 'package:uuid/uuid.dart';
 
 class DatabaseService {
   // Singleton : on s'assure qu'il n'y a qu'une seule instance de la BDD ouverte
@@ -34,7 +36,7 @@ class DatabaseService {
     // On ouvre la base. Si la version change, on appelle onUpgrade
     return await openDatabase(
       path,
-      version: 8, 
+      version: 9, 
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -166,6 +168,39 @@ class DatabaseService {
 
       // Photos : on ne garde que le nom du fichier (le dossier de l'app peut changer).
       await _keepFileNamesOnly(db);
+    }
+
+    if (oldVersion < 9) {
+      // La photo de couverture fait désormais partie de l'album
+      await _addCoversToAlbums(db);
+    }
+  }
+
+  // Ajoute à l'album chaque couverture qui n'y est pas encore.
+  // Date : prise de vue (EXIF) si le fichier la contient, sinon date d'ajout de la plante.
+  Future<void> _addCoversToAlbums(Database db) async {
+    final plants = await db.query('plants',
+        columns: ['id', 'photo_path', 'date_added'], where: "photo_path IS NOT NULL AND photo_path != ''");
+    for (final row in plants) {
+      final name = PhotoStorage.nameOf(row['photo_path'] as String);
+      final existing = await db.query('plant_photos',
+          where: 'plant_id = ? AND path = ?', whereArgs: [row['id'], name]);
+      if (existing.isNotEmpty) continue;
+
+      DateTime? date;
+      try {
+        final file = PhotoStorage.file(name);
+        if (await file.exists()) date = await PhotoImport.readTakenDate(file);
+      } catch (_) {}
+      date ??= DateTime.tryParse(row['date_added'] as String? ?? '') ?? DateTime.now();
+
+      await db.insert('plant_photos', {
+        'id': const Uuid().v4(),
+        'plant_id': row['id'],
+        'path': name,
+        'date': date.toIso8601String(),
+        'note': '',
+      });
     }
   }
 
@@ -380,16 +415,44 @@ class DatabaseService {
     return List.generate(maps.length, (i) => PlantPhoto.fromMap(maps[i]));
   }
 
-  // Supprimer une photo de l'album (et son fichier, s'il ne sert pas de couverture)
+  // Supprimer une photo de l'album (et son fichier).
+  // Si c'était la couverture, la photo la plus récente de l'album prend sa place.
   Future<void> deletePhoto(String photoId) async {
     final db = await database;
     final rows = await db.query('plant_photos', where: 'id = ?', whereArgs: [photoId]);
-    await db.delete('plant_photos', where: 'id = ?', whereArgs: [photoId]);
     if (rows.isEmpty) return;
+    final plantId = rows.first['plant_id'] as String;
     final name = PhotoStorage.nameOf(rows.first['path'] as String);
-    final usedAsCover = await db.query('plants', columns: ['photo_path'], where: 'photo_path IS NOT NULL');
-    final stillUsed = usedAsCover.any((r) => PhotoStorage.nameOf(r['photo_path'] as String) == name);
-    if (!stillUsed) await PhotoStorage.delete(name);
+    await db.delete('plant_photos', where: 'id = ?', whereArgs: [photoId]);
+
+    final plant = await db.query('plants', columns: ['photo_path'], where: 'id = ?', whereArgs: [plantId]);
+    final cover = plant.isEmpty ? null : plant.first['photo_path'] as String?;
+    if (cover != null && PhotoStorage.nameOf(cover) == name) {
+      final remaining = await db.query('plant_photos',
+          where: 'plant_id = ?', whereArgs: [plantId], orderBy: 'date DESC', limit: 1);
+      await db.update('plants', {'photo_path': remaining.isEmpty ? null : remaining.first['path']},
+          where: 'id = ?', whereArgs: [plantId]);
+    }
+
+    // Le fichier n'est supprimé que si plus rien ne l'utilise
+    final stillUsed = await db.query('plant_photos', where: 'path = ?', whereArgs: [name]);
+    final stillCover = await db.query('plants', where: 'photo_path = ?', whereArgs: [name]);
+    if (stillUsed.isEmpty && stillCover.isEmpty) await PhotoStorage.delete(name);
+  }
+
+  // Choisir la photo de couverture d'une plante
+  Future<void> setCover(String plantId, String photoName) async {
+    final db = await database;
+    await db.update('plants', {'photo_path': PhotoStorage.nameOf(photoName)},
+        where: 'id = ?', whereArgs: [plantId]);
+  }
+
+  // Ajoute une photo à l'album si elle n'y est pas déjà (ex: nouvelle couverture)
+  Future<void> addPhotoIfMissing(PlantPhoto photo) async {
+    final db = await database;
+    final existing = await db.query('plant_photos',
+        where: 'plant_id = ? AND path = ?', whereArgs: [photo.plantId, PhotoStorage.nameOf(photo.path)]);
+    if (existing.isEmpty) await db.insert('plant_photos', photo.toMap());
   }
 
   // Supprimer un événement historique

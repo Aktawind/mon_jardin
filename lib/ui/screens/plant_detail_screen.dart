@@ -40,11 +40,15 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
   }
 
   // --- ACTIONS DU MENU ---
-  void _openAlbum() {
-    Navigator.push(
+  Future<void> _openAlbum() async {
+    await Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => PhotoGalleryScreen(plant: _plant)),
     );
+    // La couverture a pu changer depuis l'album
+    final plants = await DatabaseService().getPlants();
+    final fresh = plants.where((p) => p.id == _plant.id);
+    if (mounted && fresh.isNotEmpty) setState(() => _plant = fresh.first);
   }
 
   Future<void> _editPlant() async {
@@ -328,9 +332,12 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
               ),
               background: Hero(
                 tag: _plant.id, // L'animation Hero !
-                child: _plant.photoPath != null
-                    ? Image.file(PhotoStorage.file(_plant.photoPath!), fit: BoxFit.cover)
-                    : Container(color: Colors.grey[300], child: const Icon(Icons.spa, size: 80, color: Colors.white)),
+                child: GestureDetector(
+                  onTap: _openAlbum, // Toucher la photo ouvre l'album
+                  child: _plant.photoPath != null
+                      ? Image.file(PhotoStorage.file(_plant.photoPath!), fit: BoxFit.cover)
+                      : Container(color: Colors.grey[300], child: const Icon(Icons.spa, size: 80, color: Colors.white)),
+                ),
               ),
             ),
           ),

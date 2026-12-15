@@ -5,11 +5,12 @@
 
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
+import '../../services/photo_import.dart';
 import '../../services/photo_storage.dart';
 
 class ImageInput extends StatefulWidget {
-  final Function(String) onSelectImage;
+  // Nom du fichier enregistré + date de prise de vue (si connue)
+  final void Function(String name, DateTime? takenAt) onSelectImage;
   final String? initialImage; 
   final String? heroTag;     
 
@@ -36,22 +37,15 @@ class _ImageInputState extends State<ImageInput> {
     }
   }
 
-  Future<void> _takePicture(ImageSource source) async {
-    final picker = ImagePicker();
-    final imageFile = await picker.pickImage(
-      source: source,
-      maxWidth: 600,
-      requestFullMetadata: true,
-    );
-
-    if (imageFile == null) return;
+  Future<void> _takePicture({required bool camera}) async {
+    final import = PhotoImport();
+    final photo = camera ? await import.fromCamera() : await import.fromGallery();
+    if (photo == null) return;
 
     setState(() {
-      _storedImage = File(imageFile.path);
+      _storedImage = PhotoStorage.file(photo.name);
     });
-
-    final savedName = await PhotoStorage.save(File(imageFile.path));
-    widget.onSelectImage(savedName);
+    widget.onSelectImage(photo.name, photo.takenAt);
   }
 
 void _showPickerOptions() {
@@ -65,7 +59,7 @@ void _showPickerOptions() {
               title: const Text('Prendre une photo'),
               onTap: () {
                 Navigator.of(ctx).pop();
-                _takePicture(ImageSource.camera);
+                _takePicture(camera: true);
               },
             ),
             ListTile(
@@ -73,7 +67,7 @@ void _showPickerOptions() {
               title: const Text('Choisir dans la galerie'),
               onTap: () {
                 Navigator.of(ctx).pop();
-                _takePicture(ImageSource.gallery);
+                _takePicture(camera: false);
               },
             ),
           ],

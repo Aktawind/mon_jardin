@@ -8,7 +8,7 @@ numéro de correctif (`2.1.1`, `2.1.2`…).
 | Version | Thème | Statut |
 |---|---|---|
 | [2.1](#21--fondations-et-bugs-critiques) | Fondations, migration, bugs critiques | Publiée |
-| [2.2](#22--photos) | Photos | À faire |
+| [2.2](#22--photos) | Photos | Publiée |
 | [2.3](#23--cimetière-et-fin-de-culture) | Cimetière et fin de culture | À faire |
 | [2.4](#24--notification-quotidienne-groupée) | Notification quotidienne groupée | À faire |
 | [2.5](#25--calendrier) | Calendrier | À faire |
@@ -65,10 +65,10 @@ qu'une fois la nouvelle vérifiée.
 ---
 
 ## 2.2 — Photos
-- Date de prise de vue lue automatiquement (EXIF), sinon date du fichier.
+- Date de prise de vue lue automatiquement (EXIF), sinon date du jour (modifiable).
 - Changement de date visible directement dans l'album (aujourd'hui caché dans le plein écran).
 - « Définir comme couverture » sur chaque photo de l'album ; la couverture fait partie de l'album.
-- Qualité relevée (1600 px au lieu de 600 px).
+- Qualité relevée (1600 px au lieu de 600 px), photos compressées en JPEG sans métadonnées GPS.
 - Import de plusieurs photos d'un coup depuis la galerie.
 - Note sur une photo (« Première feuille ! »).
 

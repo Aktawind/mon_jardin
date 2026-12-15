@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 import '../../data/database_service.dart';
 import '../../models/plant.dart';
+import '../../models/plant_photo.dart';
 import '../../services/notification_service.dart';
 import '../common/image_input.dart';
 import 'package:intl/intl.dart';
@@ -36,6 +37,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
   
   String _selectedSpecies = '';
   String? _selectedImage;
+  DateTime? _selectedImageDate; // Date de prise de vue de la nouvelle couverture
   String _location = 'Intérieur'; 
   int _waterFreqSummer = 7;
   PlantSpeciesData? _foundSpeciesData;
@@ -124,9 +126,10 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
     });
   }
 
-  void _selectImage(String pickedImage) {
+  void _selectImage(String pickedImage, DateTime? takenAt) {
     setState(() {
       _selectedImage = pickedImage;
+      _selectedImageDate = takenAt;
     });
   }
 
@@ -205,6 +208,17 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
         await DatabaseService().updatePlant(plant);
       } else {
         await DatabaseService().insertPlant(plant);
+      }
+
+      // La couverture fait aussi partie de l'album
+      if (_selectedImage != null && _selectedImage != widget.plantToEdit?.photoPath) {
+        await DatabaseService().addPhotoIfMissing(PlantPhoto(
+          id: const Uuid().v4(),
+          plantId: plant.id,
+          path: _selectedImage!,
+          date: _selectedImageDate ?? DateTime.now(),
+          note: '',
+        ));
       }
 
       // 4. Notifications (BLOC SÉCURISÉ)

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mon_jardin/data/database_service.dart';
 import 'package:mon_jardin/models/plant_event.dart';
+import 'package:mon_jardin/models/plant_photo.dart';
 import 'package:mon_jardin/services/photo_storage.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -68,8 +69,11 @@ void main() {
     expect(plants['out']!['track_watering'], 0);
     expect(plants['in']!['water_custom'], 0);
 
-    final photos = await db.query('plant_photos');
-    expect(photos.single['path'], 'album.jpg');
+    // v9 : la couverture rejoint l'album, datée de l'ajout de la plante (pas d'EXIF ici)
+    final photos = {for (final r in await db.query('plant_photos')) r['path']: r};
+    expect(photos.keys, unorderedEquals(['album.jpg', 'cover.jpg']));
+    expect(photos['cover.jpg']!['plant_id'], 'in');
+    expect(photos['cover.jpg']!['date'], '2024-01-01T00:00:00.000');
 
     await DatabaseService().cleanOrphans();
     expect(await db.query('events'), isEmpty);
@@ -103,5 +107,38 @@ void main() {
     expect(await db.query('plant_photos'), isEmpty);
     expect(cover.existsSync(), isFalse);
     expect(album.existsSync(), isFalse);
+  });
+
+  test('supprimer la couverture : la photo la plus récente prend sa place', () async {
+    await createV7(dbPath);
+    final service = DatabaseService();
+    final cover = PhotoStorage.file('cover.jpg')..writeAsStringSync('x');
+    final album = PhotoStorage.file('album.jpg')..writeAsStringSync('x');
+    final db = await service.database;
+    final coverRow = (await db.query('plant_photos', where: "path = 'cover.jpg'")).single;
+
+    await service.deletePhoto(coverRow['id'] as String);
+
+    final plant = (await db.query('plants', where: "id = 'in'")).single;
+    expect(plant['photo_path'], 'album.jpg');
+    expect(cover.existsSync(), isFalse);
+    expect(album.existsSync(), isTrue);
+
+    // Puis la dernière photo : plus de couverture
+    await service.deletePhoto('ph1');
+    expect((await db.query('plants', where: "id = 'in'")).single['photo_path'], isNull);
+    expect(album.existsSync(), isFalse);
+  });
+
+  test('choisir la couverture et ne pas dupliquer une photo', () async {
+    await createV7(dbPath);
+    final service = DatabaseService();
+    final db = await service.database;
+    await service.setCover('in', 'album.jpg');
+    expect((await db.query('plants', where: "id = 'in'")).single['photo_path'], 'album.jpg');
+
+    final before = (await db.query('plant_photos')).length;
+    await service.addPhotoIfMissing(PlantPhoto(id: 'x', plantId: 'in', path: 'album.jpg', date: DateTime(2024)));
+    expect(await db.query('plant_photos'), hasLength(before));
   });
 }

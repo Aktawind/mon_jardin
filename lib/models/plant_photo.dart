@@ -21,6 +21,14 @@ class PlantPhoto {
     this.note,
   });
 
+  PlantPhoto copyWith({DateTime? date, String? note}) => PlantPhoto(
+        id: id,
+        plantId: plantId,
+        path: path,
+        date: date ?? this.date,
+        note: note ?? this.note,
+      );
+
   Map<String, dynamic> toMap() {
     return {
       'id': id,

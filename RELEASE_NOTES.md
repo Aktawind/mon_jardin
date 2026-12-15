@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.2.0 - "Photos"
+
+Date de prise de vue lue sur la photo, date modifiable depuis l'album, choix de la couverture,
+import de plusieurs photos, notes sur les photos, meilleure qualité. Détails : `docs/releases/v2.2.0.md`.
+
 ### v2.1.0 - "Fondations"
 
 Nouvel identifiant d'application et nouvelle signature (migration par sauvegarde/restauration),
