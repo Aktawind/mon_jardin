@@ -7,7 +7,7 @@ numéro de correctif (`2.1.1`, `2.1.2`…).
 
 | Version | Thème | Statut |
 |---|---|---|
-| [2.1](#21--fondations-et-bugs-critiques) | Fondations, migration, bugs critiques | Prête, en attente de publication |
+| [2.1](#21--fondations-et-bugs-critiques) | Fondations, migration, bugs critiques | Publiée |
 | [2.2](#22--photos) | Photos | À faire |
 | [2.3](#23--cimetière-et-fin-de-culture) | Cimetière et fin de culture | À faire |
 | [2.4](#24--notification-quotidienne-groupée) | Notification quotidienne groupée | À faire |
