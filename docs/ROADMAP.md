@@ -9,10 +9,11 @@ numéro de correctif (`2.1.1`, `2.1.2`…).
 |---|---|---|
 | [2.1](#21--fondations-et-bugs-critiques) | Fondations, migration, bugs critiques | Publiée |
 | [2.2](#22--photos) | Photos | Publiée |
-| [2.3](#23--cimetière-et-fin-de-culture) | Cimetière et fin de culture | À faire |
-| [2.4](#24--notification-quotidienne-groupée) | Notification quotidienne groupée | À faire |
-| [2.5](#25--calendrier) | Calendrier | À faire |
-| [2.6](#26--mode-sombre) | Mode sombre | À faire |
+| [2.3](#23--accueil--tri-et-filtres) | Accueil : tri et filtres | Publiée |
+| [2.4](#24--cimetière-et-fin-de-culture) | Cimetière et fin de culture | À faire |
+| [2.5](#25--notification-quotidienne-groupée) | Notification quotidienne groupée | À faire |
+| [2.6](#26--calendrier) | Calendrier | À faire |
+| [2.7](#27--mode-sombre) | Mode sombre | À faire |
 | [3.0](#30--synchronisation-google-drive) | Synchronisation Google Drive | À faire |
 | [3.x](#3x--contenus) | Encyclopédie, Docteur, Vacances, Guide d'achat | À faire |
 
@@ -72,7 +73,14 @@ qu'une fois la nouvelle vérifiée.
 - Import de plusieurs photos d'un coup depuis la galerie.
 - Note sur une photo (« Première feuille ! »).
 
-## 2.3 — Cimetière et fin de culture
+## 2.3 — Accueil : tri et filtres
+- Tri mémorisé : à arroser en premier, nom, pièce / zone (avec titres), date d'ajout.
+- Recherche sur le nom, l'espèce et la pièce (sans tenir compte des accents).
+- Filtres par onglet : « À arroser », pièces / zones, étape du potager.
+- Chaque carte affiche la pièce, l'espèce, l'étape (potager) et quand arroser.
+- Tirer vers le bas pour rafraîchir la liste.
+
+## 2.4 — Cimetière et fin de culture
 - Statut de plante : vivante, morte, donnée, culture terminée ; avec date et note.
 - Une plante archivée disparaît des listes, du calendrier et des notifications, mais garde ses
   photos et son journal.
@@ -80,19 +88,19 @@ qu'une fois la nouvelle vérifiée.
 - Potager : étape « Arrachée / fin de culture » après « En terre » ; « Replanter l'an prochain »
   (duplique la fiche, repart au stade Graine).
 
-## 2.4 — Notification quotidienne groupée
+## 2.5 — Notification quotidienne groupée
 - Une seule notification par jour, à l'heure choisie : « 💧 Aujourd'hui : Monstera, Pothos… + 2 en attente ».
 - Inclut arrosages, engrais, rempotages et tâches du calendrier ; les retards sont rappelés.
 - Toucher la notification ouvre la liste du jour.
 - Couper un type de rappel dans les paramètres prend effet immédiatement.
 
-## 2.5 — Calendrier
+## 2.6 — Calendrier
 - Case « Fait » sur chaque tâche : enregistrée dans le journal, la période disparaît.
 - Fréquence par plante pour la taille (tous les 1, 2, 3… ans), idem pour les autres travaux saisonniers.
 - Vue Année corrigée pour les périodes en plusieurs morceaux.
 - Vue du jour : toutes les tâches, pas seulement l'arrosage, avec action directe.
 
-## 2.6 — Mode sombre
+## 2.7 — Mode sombre
 - Thème clair et sombre complet (suppression des couleurs écrites en dur).
 - Choix Auto / Clair / Sombre dans les paramètres.
 

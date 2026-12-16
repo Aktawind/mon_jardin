@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.3.0 - "Accueil"
+
+Tri et filtres sur la page d'accueil : recherche, tri mémorisé, filtres « À arroser », pièce et
+étape du potager, cartes plus parlantes. Détails : `docs/releases/v2.3.0.md`.
+
 ### v2.2.0 - "Photos"
 
 Date de prise de vue lue sur la photo, date modifiable depuis l'album, choix de la couverture,
