@@ -76,7 +76,7 @@ qu'une fois la nouvelle vérifiée.
 ## 2.3 — Accueil : tri et filtres
 - Tri mémorisé : à arroser en premier, nom, pièce / zone (avec titres), date d'ajout.
 - Recherche sur le nom, l'espèce et la pièce (sans tenir compte des accents).
-- Filtres par onglet : « À arroser », pièces / zones, étape du potager.
+- Filtres par onglet, dans un menu discret (2.3.1) : « À arroser », pièces / zones, étape du potager.
 - Chaque carte affiche la pièce, l'espèce, l'étape (potager) et quand arroser.
 - Tirer vers le bas pour rafraîchir la liste.
 

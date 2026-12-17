@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:mon_jardin/data/database_service.dart';
 import 'package:mon_jardin/models/plant.dart';
 import 'package:mon_jardin/services/encyclopedia_service.dart';
@@ -32,7 +33,8 @@ List<String> visibleNames(WidgetTester tester) => tester
     .toList();
 
 void main() {
-  setUpAll(() {
+  setUpAll(() async {
+    await initializeDateFormatting('fr_FR', null);
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   });
@@ -61,18 +63,34 @@ void main() {
     expect(visibleNames(tester), ['Calathea', 'Begonia', 'Ficus']);
     expect(find.text('Soif depuis 3 j'), findsOneWidget);
 
-    // Filtre « À arroser »
-    await tester.tap(find.text('À arroser (2)'));
-    await tester.pump();
+    // Filtre « À arroser », via le menu Filtrer
+    await tester.tap(find.byIcon(Icons.filter_list));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(CheckedPopupMenuItem<String>, 'À arroser seulement (2)'));
+    await tester.pumpAndSettle();
     expect(visibleNames(tester), ['Calathea', 'Begonia']);
     expect(find.text('2 sur 3'), findsOneWidget);
 
     // Tout afficher, puis recherche
     await tester.tap(find.text('Tout afficher'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'salon');
     await tester.pump();
     expect(visibleNames(tester), ['Begonia', 'Ficus']);
+
+    // Ouvrir une plante puis revenir : le curseur ne revient pas dans la recherche (pas de clavier)
+    final field = find.byType(EditableText);
+    expect(tester.widget<EditableText>(field).focusNode.hasFocus, isTrue);
+    await tester.tap(find.text('Ficus'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 100)));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(tester.widget<EditableText>(field).focusNode.hasFocus, isFalse);
+    expect(visibleNames(tester), ['Begonia', 'Ficus']); // La recherche, elle, est gardée
 
     // Tri par nom
     await tester.enterText(find.byType(TextField), '');

@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.3.1 - "Accueil, retouches"
+
+Filtres rangés dans un menu discret ; le clavier ne s'ouvre plus tout seul en revenant sur
+l'accueil. Détails : `docs/releases/v2.3.1.md`.
+
 ### v2.3.0 - "Accueil"
 
 Tri et filtres sur la page d'accueil : recherche, tri mémorisé, filtres « À arroser », pièce et

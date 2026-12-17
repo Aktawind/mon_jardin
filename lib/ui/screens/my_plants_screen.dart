@@ -17,6 +17,10 @@ import 'plant_detail_screen.dart';
 import 'settings_screen.dart';
 
 const _locations = ['Intérieur', 'Extérieur', 'Potager'];
+
+/// Ferme le clavier et retire le curseur de la recherche. À appeler avant d'ouvrir un autre
+/// écran : sinon, au retour, Flutter remet le curseur dans la recherche et rouvre le clavier.
+void _hideKeyboard() => FocusManager.instance.primaryFocus?.unfocus();
 const _sortPrefKey = 'home_sort';
 
 class MyPlantsScreen extends StatefulWidget {
@@ -57,6 +61,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> with SingleTickerProvid
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: const MainDrawer(currentIndex: 0),
+      onDrawerChanged: (_) => _hideKeyboard(),
       appBar: AppBar(
         title: const Text("Sève"),
         centerTitle: true,
@@ -66,6 +71,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> with SingleTickerProvid
           PopupMenuButton<PlantSort>(
             icon: const Icon(Icons.sort),
             tooltip: "Trier",
+            onOpened: _hideKeyboard,
             onSelected: _setSort,
             itemBuilder: (_) => [
               for (final sort in PlantSort.values)
@@ -75,6 +81,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> with SingleTickerProvid
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {
+              _hideKeyboard();
               Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsScreen()));
             },
           ),
@@ -106,6 +113,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> with SingleTickerProvid
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
+          _hideKeyboard();
           final result = await Navigator.push(
             context,
             MaterialPageRoute(
@@ -174,9 +182,6 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
     _update(const PlantFilter());
   }
 
-  Set<T> _toggle<T>(Set<T> set, T value) =>
-      set.contains(value) ? (Set.of(set)..remove(value)) : {...set, value};
-
   Future<void> _waterPlant(Plant plant) async {
     await DatabaseService().updatePlantWatering(plant.id);
 
@@ -218,8 +223,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
 
     return Column(
       children: [
-        _buildSearchBar(),
-        _buildChips(all),
+        _buildSearchBar(all),
         if (_filter.isActive)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
@@ -242,10 +246,20 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
     );
   }
 
-  Widget _buildSearchBar() {
+  Widget _buildSearchBar(List<Plant> all) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-      child: TextField(
+      padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+      child: Row(
+        children: [
+          Expanded(child: _buildSearchField()),
+          _buildFilterButton(all),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSearchField() {
+    return TextField(
         controller: _search,
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
@@ -265,46 +279,67 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
         ),
         onChanged: (text) => _update(_filter.copyWith(query: text)),
-      ),
+        onTapOutside: (_) => _hideKeyboard(),
+        onSubmitted: (_) => _hideKeyboard(),
     );
   }
 
-  Widget _buildChips(List<Plant> all) {
+  // Menu « Filtrer » : à arroser, étape (potager), pièce / zone. Un choix par catégorie.
+  Widget _buildFilterButton(List<Plant> all) {
     final rooms = roomsIn(all);
     final thirsty = all.where(isThirsty).length;
-    final chips = <Widget>[
-      FilterChip(
-        avatar: const Icon(Icons.water_drop, size: 18),
-        label: Text("À arroser ($thirsty)"),
-        selected: _filter.onlyThirsty,
-        onSelected: (v) => _update(_filter.copyWith(onlyThirsty: v)),
-      ),
-      if (widget.location == 'Potager')
-        for (final stage in potagerStages.entries)
-          FilterChip(
-            label: Text(stage.value),
-            selected: _filter.stages.contains(stage.key),
-            onSelected: (_) => _update(_filter.copyWith(stages: _toggle(_filter.stages, stage.key))),
-          ),
-      // Une seule pièce : le filtre ne servirait à rien
-      if (rooms.length > 1)
-        for (final room in rooms)
-          FilterChip(
-            label: Text(room),
-            selected: _filter.rooms.contains(room),
-            onSelected: (_) => _update(_filter.copyWith(rooms: _toggle(_filter.rooms, room))),
-          ),
-    ];
+    final active = (_filter.onlyThirsty ? 1 : 0) + _filter.rooms.length + _filter.stages.length;
+    final potager = widget.location == 'Potager';
 
-    return SizedBox(
-      height: 48,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        itemCount: chips.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
-        itemBuilder: (_, i) => chips[i],
+    PopupMenuItem<String> header(String text) => PopupMenuItem<String>(
+          enabled: false,
+          height: 32,
+          child: Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey[600])),
+        );
+    PopupMenuItem<String> choice(String value, String label, bool checked) =>
+        CheckedPopupMenuItem<String>(value: value, checked: checked, child: Text(label));
+
+    return PopupMenuButton<String>(
+      tooltip: "Filtrer",
+      onOpened: _hideKeyboard,
+      icon: Badge(
+        isLabelVisible: active > 0,
+        label: Text('$active'),
+        child: Icon(Icons.filter_list, color: active > 0 ? Theme.of(context).colorScheme.primary : null),
       ),
+      onSelected: (value) {
+        if (value == 'clear') return _clearFilters();
+        if (value == 'thirsty') return _update(_filter.copyWith(onlyThirsty: !_filter.onlyThirsty));
+        if (value.startsWith('stage:')) {
+          final stage = value.substring(6);
+          return _update(_filter.copyWith(stages: stage.isEmpty ? {} : {stage}));
+        }
+        if (value.startsWith('room:')) {
+          final room = value.substring(5);
+          return _update(_filter.copyWith(rooms: room.isEmpty ? {} : {room}));
+        }
+      },
+      itemBuilder: (_) => [
+        choice('thirsty', "À arroser seulement ($thirsty)", _filter.onlyThirsty),
+        if (potager) ...[
+          const PopupMenuDivider(),
+          header("ÉTAPE"),
+          choice('stage:', "Toutes", _filter.stages.isEmpty),
+          for (final stage in potagerStages.entries)
+            choice('stage:${stage.key}', stage.value, _filter.stages.contains(stage.key)),
+        ],
+        // Une seule pièce : le filtre ne servirait à rien
+        if (rooms.length > 1) ...[
+          const PopupMenuDivider(),
+          header(potager ? "ZONE" : "PIÈCE / ZONE"),
+          choice('room:', "Toutes", _filter.rooms.isEmpty),
+          for (final room in rooms) choice('room:$room', room, _filter.rooms.contains(room)),
+        ],
+        if (_filter.isActive) ...[
+          const PopupMenuDivider(),
+          const PopupMenuItem<String>(value: 'clear', child: Text("Tout afficher")),
+        ],
+      ],
     );
   }
 
@@ -322,6 +357,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
 
     return ListView.builder(
       physics: const AlwaysScrollableScrollPhysics(),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag, // Faire défiler ferme le clavier
       padding: const EdgeInsets.only(bottom: 88), // Place pour le bouton « Ajouter »
       itemCount: items.length,
       itemBuilder: (context, index) {
@@ -397,6 +433,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
               )
             : const Icon(Icons.nature, color: Colors.grey),
         onTap: () async {
+          _hideKeyboard();
           await Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => PlantDetailScreen(plant: plant)),
