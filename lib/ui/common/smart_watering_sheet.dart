@@ -64,9 +64,8 @@ class SmartWateringSheet extends StatelessWidget {
   }
 
   Future<void> _reschedule(Plant p) async {
-    final plants = await DatabaseService().getPlants();
-    final updatedPlant = plants.firstWhere((pl) => pl.id == p.id);
-    await NotificationService().scheduleAllNotifications(updatedPlant);
+    final updatedPlant = await DatabaseService().getPlant(p.id);
+    if (updatedPlant != null) await NotificationService().scheduleAllNotifications(updatedPlant);
   }
 
   void _showSnack(BuildContext context, String msg) {

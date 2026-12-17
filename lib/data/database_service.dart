@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import '../services/photo_storage.dart';
 import '../services/photo_import.dart';
 import 'package:uuid/uuid.dart';
+import '../models/plant_status.dart';
 
 class DatabaseService {
   // Singleton : on s'assure qu'il n'y a qu'une seule instance de la BDD ouverte
@@ -36,7 +37,7 @@ class DatabaseService {
     // On ouvre la base. Si la version change, on appelle onUpgrade
     return await openDatabase(
       path,
-      version: 9, 
+      version: 10,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -71,7 +72,10 @@ class DatabaseService {
         track_watering INTEGER,
         track_repotting INTEGER,
         track_fertilizer INTEGER,
-        water_custom INTEGER DEFAULT 0
+        water_custom INTEGER DEFAULT 0,
+        status TEXT DEFAULT 'alive',
+        status_date TEXT,
+        status_note TEXT
       )
     ''');
 
@@ -174,6 +178,13 @@ class DatabaseService {
       // La photo de couverture fait désormais partie de l'album
       await _addCoversToAlbums(db);
     }
+
+    if (oldVersion < 10) {
+      // Fin de vie : morte, donnée, culture terminée (écran « Souvenirs »)
+      await db.execute("ALTER TABLE plants ADD COLUMN status TEXT DEFAULT 'alive'");
+      await db.execute("ALTER TABLE plants ADD COLUMN status_date TEXT");
+      await db.execute("ALTER TABLE plants ADD COLUMN status_note TEXT");
+    }
   }
 
   // Ajoute à l'album chaque couverture qui n'y est pas encore.
@@ -234,10 +245,83 @@ class DatabaseService {
     );
   }
 
+  // Plantes vivantes : les seules affichées dans les listes, le calendrier et les rappels
   Future<List<Plant>> getPlants() async {
     final db = await database;
-    final List<Map<String, dynamic>> maps = await db.query('plants');
+    final List<Map<String, dynamic>> maps =
+        await db.query('plants', where: "status IS NULL OR status = 'alive'");
     return List.generate(maps.length, (i) => Plant.fromMap(maps[i]));
+  }
+
+  // Une plante, quel que soit son statut (null si elle n'existe plus)
+  Future<Plant?> getPlant(String id) async {
+    final db = await database;
+    final maps = await db.query('plants', where: 'id = ?', whereArgs: [id]);
+    return maps.isEmpty ? null : Plant.fromMap(maps.first);
+  }
+
+  // Souvenirs : plantes mortes, données ou dont la culture est terminée (les plus récentes d'abord)
+  Future<List<Plant>> getArchivedPlants() async {
+    final db = await database;
+    final maps = await db.query('plants',
+        where: "status IS NOT NULL AND status != 'alive'", orderBy: 'status_date DESC');
+    return maps.map(Plant.fromMap).toList();
+  }
+
+  // Fin de vie d'une plante. Elle garde ses photos et son journal.
+  Future<void> archivePlant(String id, PlantStatus status, DateTime date, String? note) async {
+    final db = await database;
+    final cleanNote = (note == null || note.trim().isEmpty) ? null : note.trim();
+    await db.update('plants', {
+      'status': status.code,
+      'status_date': date.toIso8601String(),
+      'status_note': cleanNote,
+    }, where: 'id = ?', whereArgs: [id]);
+    await logEvent(PlantEvent(
+      plantId: id,
+      type: 'end',
+      date: date,
+      note: cleanNote == null ? status.label : '${status.label} : $cleanNote',
+    ));
+  }
+
+  // Annule une fin de vie (erreur) : la plante revient dans les listes
+  Future<void> restorePlant(String id) async {
+    final db = await database;
+    await db.update('plants', {'status': PlantStatus.alive.code, 'status_date': null, 'status_note': null},
+        where: 'id = ?', whereArgs: [id]);
+    await db.delete('events', where: "plant_id = ? AND type = 'end'", whereArgs: [id]);
+  }
+
+  // « Replanter l'an prochain » : nouvelle fiche, même espèce et réglages, au stade Graine.
+  // Photos et journal restent avec l'ancienne culture.
+  Future<Plant> replant(Plant old) async {
+    final fresh = Plant(
+      id: const Uuid().v4(),
+      name: old.name,
+      species: old.species,
+      location: old.location,
+      room: old.room,
+      waterFrequencySummer: old.waterFrequencySummer,
+      waterFrequencyWinter: old.waterFrequencyWinter,
+      lightLevel: old.lightLevel,
+      temperatureInfo: old.temperatureInfo,
+      humidityPref: old.humidityPref,
+      soilType: old.soilType,
+      pruningInfo: old.pruningInfo,
+      careInfo: old.careInfo,
+      generalInfo: old.generalInfo,
+      fertilizerFreq: old.fertilizerFreq,
+      repottingFreq: old.repottingFreq,
+      dateAdded: DateTime.now(),
+      lifecycleStage: old.location == 'Potager' ? 'seed' : 'planted',
+      trackWatering: old.trackWatering,
+      trackRepotting: old.trackRepotting,
+      trackFertilizer: old.trackFertilizer,
+      waterCustom: old.waterCustom,
+    );
+    await insertPlant(fresh);
+    return fresh;
   }
 
   // Valider l'arrosage

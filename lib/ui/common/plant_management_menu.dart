@@ -14,6 +14,9 @@ class PlantManagementMenu extends StatelessWidget {
   final VoidCallback onHistory;
   final VoidCallback onAlbum;
   final VoidCallback onEncyclopedia;
+  final VoidCallback onEndOfLife; // Morte, donnée, culture terminée
+  final VoidCallback onRestore; // Annuler une fin de vie
+  final VoidCallback onReplant; // Nouvelle culture de la même plante
 
   const PlantManagementMenu({
     super.key,
@@ -23,7 +26,21 @@ class PlantManagementMenu extends StatelessWidget {
     required this.onHistory,
     required this.onAlbum,
     required this.onEncyclopedia,
+    required this.onEndOfLife,
+    required this.onRestore,
+    required this.onReplant,
   });
+
+  Widget _item(BuildContext context, IconData icon, Color color, String text, VoidCallback action) {
+    return ListTile(
+      leading: Icon(icon, color: color),
+      title: Text(text),
+      onTap: () {
+        Navigator.pop(context);
+        action();
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +79,13 @@ class PlantManagementMenu extends StatelessWidget {
               },
             ),
             const Divider(),
+            if (!plant.isArchived)
+              _item(context, Icons.sentiment_dissatisfied, Colors.brown,
+                  plant.location == 'Potager' ? "Fin de culture / fin de vie" : "Fin de vie (morte, donnée…)", onEndOfLife),
+            if (plant.isArchived)
+              _item(context, Icons.undo, Colors.green, "Ramener parmi mes plantes", onRestore),
+            if (plant.location == 'Potager')
+              _item(context, Icons.replay, Colors.green, "Replanter l'an prochain", onReplant),
             ListTile(
               leading: const Icon(Icons.edit, color: Colors.grey),
               title: const Text("Modifier la fiche"),
@@ -72,7 +96,10 @@ class PlantManagementMenu extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.delete, color: Colors.redAccent),
-              title: const Text("Supprimer la plante", style: TextStyle(color: Colors.redAccent)),
+              title: Text(
+                plant.isArchived ? "Supprimer définitivement" : "Supprimer la plante",
+                style: const TextStyle(color: Colors.redAccent),
+              ),
               onTap: () {
                 Navigator.pop(context);
                 onDelete();

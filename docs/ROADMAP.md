@@ -10,7 +10,7 @@ numéro de correctif (`2.1.1`, `2.1.2`…).
 | [2.1](#21--fondations-et-bugs-critiques) | Fondations, migration, bugs critiques | Publiée |
 | [2.2](#22--photos) | Photos | Publiée |
 | [2.3](#23--accueil--tri-et-filtres) | Accueil : tri et filtres | Publiée |
-| [2.4](#24--cimetière-et-fin-de-culture) | Cimetière et fin de culture | À faire |
+| [2.4](#24--cimetière-et-fin-de-culture) | Cimetière et fin de culture | Publiée |
 | [2.5](#25--notification-quotidienne-groupée) | Notification quotidienne groupée | À faire |
 | [2.6](#26--calendrier) | Calendrier | À faire |
 | [2.7](#27--mode-sombre) | Mode sombre | À faire |

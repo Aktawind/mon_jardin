@@ -40,8 +40,8 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
   Future<void> _load() async {
     final db = DatabaseService();
     final photos = await db.getPhotosForPlant(widget.plant.id);
-    final plants = await db.getPlants();
-    final plant = plants.where((p) => p.id == widget.plant.id);
+    final fresh = await db.getPlant(widget.plant.id);
+    final plant = fresh == null ? const <Plant>[] : [fresh];
     if (!mounted) return;
     setState(() {
       _photos = photos;

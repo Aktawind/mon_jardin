@@ -59,6 +59,7 @@ class NotificationService {
   Future<void> scheduleAllNotifications(Plant plant) async {
     // On repart de zéro pour cette plante : un suivi désactivé ne doit plus sonner.
     await cancelAllNotifications(plant);
+    if (plant.isArchived) return; // Morte, donnée, culture terminée : plus de rappels
     await _scheduleWater(plant);
     await _scheduleFertilizer(plant);
     await _scheduleRepot(plant);

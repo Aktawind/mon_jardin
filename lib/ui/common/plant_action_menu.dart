@@ -47,10 +47,9 @@ class PlantActionMenu extends StatelessWidget {
 
     // On reprogramme les notifs
     // (Astuce : on recharge la plante fraiche pour avoir les nouvelles dates)
-    final plants = await db.getPlants();
-    final updatedPlant = plants.firstWhere((p) => p.id == plant.id);
+    final updatedPlant = await db.getPlant(plant.id);
     try {
-      await NotificationService().scheduleAllNotifications(updatedPlant);
+      if (updatedPlant != null) await NotificationService().scheduleAllNotifications(updatedPlant);
     } catch (e) {
       // En cas d'erreur de notif, on l'ignore pour ne pas bloquer l'utilisateur
       // (ex: permissions refusées)

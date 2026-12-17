@@ -3,6 +3,7 @@ import 'package:uuid/uuid.dart';
 import '../../data/database_service.dart';
 import '../../models/plant.dart';
 import '../../models/plant_photo.dart';
+import '../../models/plant_status.dart';
 import '../../services/notification_service.dart';
 import '../common/image_input.dart';
 import 'package:intl/intl.dart';
@@ -173,6 +174,11 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
         waterFrequencySummer: _waterFreqSummer,
         waterFrequencyWinter: waterWinter,
         waterCustom: waterCustom,
+
+        // Modifier la fiche d'une plante archivée ne la ramène pas parmi les vivantes
+        status: widget.plantToEdit?.status ?? PlantStatus.alive,
+        statusDate: widget.plantToEdit?.statusDate,
+        statusNote: widget.plantToEdit?.statusNote,
         
         // 4. Infos Encyclopédiques (Priorité : Encyclopédie > Existant > Null)
         lightLevel: _foundSpeciesData != null 

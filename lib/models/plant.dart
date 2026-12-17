@@ -5,6 +5,7 @@
 */
 
 import '../services/encyclopedia_service.dart';
+import 'plant_status.dart';
 
 class Plant {
   final String id;
@@ -45,6 +46,11 @@ class Plant {
   final bool trackFertilizer;   // true = on gère
   final bool waterCustom;       // true = fréquence propre à la plante (prioritaire sur l'encyclopédie)
 
+  // Fin de vie (2.4) : morte, donnée, culture terminée. 'alive' sinon.
+  final PlantStatus status;
+  final DateTime? statusDate;
+  final String? statusNote;
+
   Plant({
     required this.id,
     required this.name,
@@ -72,7 +78,13 @@ class Plant {
     this.trackRepotting = true,
     this.trackFertilizer = true,
     this.waterCustom = false,
+    this.status = PlantStatus.alive,
+    this.statusDate,
+    this.statusNote,
   });
+
+  /// La plante n'est plus suivie (morte, donnée, culture terminée).
+  bool get isArchived => status != PlantStatus.alive;
 
    bool get _isWinter {
     final month = DateTime.now().month;
@@ -190,6 +202,9 @@ class Plant {
     bool? trackWatering,
     bool? trackFertilizer,
     bool? trackRepotting,
+    PlantStatus? status,
+    DateTime? statusDate,
+    String? statusNote,
   }) {
     return Plant(
       id: id,
@@ -218,6 +233,9 @@ class Plant {
       trackFertilizer: trackFertilizer ?? this.trackFertilizer,
       trackRepotting: trackRepotting ?? this.trackRepotting,
       waterCustom: waterCustom,
+      status: status ?? this.status,
+      statusDate: statusDate ?? this.statusDate,
+      statusNote: statusNote ?? this.statusNote,
     );
   }
 
@@ -254,6 +272,10 @@ class Plant {
       generalInfo: map['general_info'],
       // Mapping V8
       waterCustom: map['water_custom'] == 1,
+      // Mapping V10
+      status: PlantStatus.fromCode(map['status']),
+      statusDate: map['status_date'] != null ? DateTime.tryParse(map['status_date']) : null,
+      statusNote: map['status_note'],
     );
   }
 
@@ -289,6 +311,10 @@ class Plant {
       'track_repotting': trackRepotting ? 1 : 0,
       // Mapping V8
       'water_custom': waterCustom ? 1 : 0,
+      // Mapping V10
+      'status': status.code,
+      'status_date': statusDate?.toIso8601String(),
+      'status_note': statusNote,
     };
   }
 }

@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mon_jardin/data/database_service.dart';
 import 'package:mon_jardin/models/plant_event.dart';
+import 'package:mon_jardin/models/plant.dart';
 import 'package:mon_jardin/models/plant_photo.dart';
+import 'package:mon_jardin/models/plant_status.dart';
 import 'package:mon_jardin/services/photo_storage.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -70,6 +72,9 @@ void main() {
     expect(plants['in']!['track_watering'], 1);
     expect(plants['out']!['track_watering'], 0);
     expect(plants['in']!['water_custom'], 0);
+    // v10 : toutes les plantes existantes sont vivantes
+    expect(plants['in']!['status'], 'alive');
+    expect(await DatabaseService().getPlants(), hasLength(2));
 
     // v9 : la couverture rejoint l'album, datée de l'ajout de la plante (pas d'EXIF ici)
     final photos = {for (final r in await db.query('plant_photos')) r['path']: r};
@@ -142,5 +147,59 @@ void main() {
     final before = (await db.query('plant_photos')).length;
     await service.addPhotoIfMissing(PlantPhoto(id: 'x', plantId: 'in', path: 'album.jpg', date: DateTime(2024)));
     expect(await db.query('plant_photos'), hasLength(before));
+  });
+
+  test('fin de vie : la plante quitte les listes mais garde album et journal', () async {
+    await createV7(dbPath);
+    final service = DatabaseService();
+    final db = await service.database;
+
+    await service.archivePlant('in', PlantStatus.dead, DateTime(2026, 3, 3), '  trop arrosée ');
+
+    expect((await service.getPlants()).map((p) => p.id), ['out']);
+    final archived = await service.getArchivedPlants();
+    expect(archived.single.id, 'in');
+    expect(archived.single.status, PlantStatus.dead);
+    expect(archived.single.statusDate, DateTime(2026, 3, 3));
+    expect(archived.single.statusNote, 'trop arrosée');
+    expect(archived.single.isArchived, isTrue);
+    expect(await service.getPhotosForPlant('in'), isNotEmpty);
+    final events = await service.getEventsForPlant('in');
+    expect(events.single.type, 'end');
+    expect(events.single.note, 'Morte : trop arrosée');
+
+    // Modifier la fiche (toMap complet) ne la ramène pas à la vie
+    final plant = (await service.getPlant('in'))!;
+    await service.updatePlant(plant.copyWith(name: 'Pépette II'));
+    expect((await service.getPlant('in'))!.status, PlantStatus.dead);
+
+    // Erreur : on la ramène
+    await service.restorePlant('in');
+    expect((await service.getPlants()).map((p) => p.id), containsAll(['in', 'out']));
+    expect(await service.getArchivedPlants(), isEmpty);
+    expect(await db.query('events', where: "type = 'end'"), isEmpty);
+  });
+
+  test('replanter : nouvelle fiche au stade Graine, l\'ancienne garde ses souvenirs', () async {
+    final service = DatabaseService();
+    final tomate = Plant(
+      id: 'tomate', name: 'Cœur de bœuf', species: 'Tomate', location: 'Potager', room: 'Carré 1',
+      dateAdded: DateTime(2025, 3, 1), lastWatered: DateTime(2025, 9, 1), photoPath: 'tomate.jpg',
+      lifecycleStage: 'planted', waterCustom: true, waterFrequencySummer: 2,
+    );
+    await service.insertPlant(tomate);
+    await service.archivePlant('tomate', PlantStatus.finished, DateTime(2025, 10, 1), null);
+
+    final fresh = await service.replant((await service.getPlant('tomate'))!);
+
+    expect(fresh.id, isNot('tomate'));
+    expect(fresh.lifecycleStage, 'seed');
+    expect(fresh.status, PlantStatus.alive);
+    expect(fresh.photoPath, isNull);
+    expect(fresh.lastWatered, isNull);
+    expect(fresh.room, 'Carré 1');
+    expect(fresh.waterFrequencySummer, 2);
+    expect((await service.getPlants()).single.id, fresh.id);
+    expect((await service.getArchivedPlants()).single.id, 'tomate');
   });
 }

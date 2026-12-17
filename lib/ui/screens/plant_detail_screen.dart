@@ -20,6 +20,8 @@ import '../../models/plant_event.dart';
 import '../../services/encyclopedia_service.dart';
 import '../../models/enums.dart';
 import 'encyclopedia_detail_screen.dart';
+import '../../models/plant_status.dart';
+import '../common/end_of_life_sheet.dart';
 
 class PlantDetailScreen extends StatefulWidget {
   final Plant plant;
@@ -46,9 +48,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
       MaterialPageRoute(builder: (context) => PhotoGalleryScreen(plant: _plant)),
     );
     // La couverture a pu changer depuis l'album
-    final plants = await DatabaseService().getPlants();
-    final fresh = plants.where((p) => p.id == _plant.id);
-    if (mounted && fresh.isNotEmpty) setState(() => _plant = fresh.first);
+    await _reload();
   }
 
   Future<void> _editPlant() async {
@@ -59,8 +59,92 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
     );
 
     // Au retour, on recharge les données fraiches depuis la BDD
-    final updatedList = await DatabaseService().getPlants();
-    final updatedPlant = updatedList.firstWhere((p) => p.id == _plant.id);
+    await _reload();
+  }
+
+  // Fin de vie : morte, donnée, culture terminée
+  Future<void> _endOfLife({PlantStatus? initial}) async {
+    final done = await showEndOfLifeSheet(context, _plant, initial: initial);
+    if (!done) return;
+    await _reload();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("${_plant.displayName} rejoint tes souvenirs.")),
+    );
+  }
+
+  // Annule une fin de vie (erreur de manipulation)
+  Future<void> _restore() async {
+    await DatabaseService().restorePlant(_plant.id);
+    await _reload();
+    try {
+      await NotificationService().scheduleAllNotifications(_plant);
+    } catch (_) {}
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("${_plant.displayName} est de retour parmi tes plantes 🌱")),
+    );
+  }
+
+  // Nouvelle culture de la même plante, au stade Graine (photos et journal restent ici)
+  Future<void> _replant() async {
+    final fresh = await DatabaseService().replant(_plant);
+    try {
+      await NotificationService().scheduleAllNotifications(fresh);
+    } catch (_) {}
+    if (!mounted) return;
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => PlantDetailScreen(plant: fresh)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Nouvelle culture de ${fresh.displayName}, au stade Graine.")),
+    );
+  }
+
+  // Bandeau d'une plante archivée : statut, date, note, durée
+  Widget _buildArchivedBanner() {
+    final status = _plant.status;
+    final date = _plant.statusDate;
+    final note = _plant.statusNote;
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: status.color.withValues(alpha: 0.08),
+        border: Border.all(color: status.color.withValues(alpha: 0.3)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(status.icon, color: status.color[700]),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  date == null ? status.label : "${status.label} le ${DateFormat('d MMMM yyyy', 'fr_FR').format(date)}",
+                  style: TextStyle(fontWeight: FontWeight.bold, color: status.color[800]),
+                ),
+                if (date != null)
+                  Text(durationText(_plant.dateAdded, date), style: TextStyle(color: Colors.grey[700], fontSize: 13)),
+                if (note != null && note.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(note, style: const TextStyle(fontStyle: FontStyle.italic)),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Recharge la plante depuis la base (quel que soit son statut)
+  Future<void> _reload() async {
+    final updatedPlant = await DatabaseService().getPlant(_plant.id);
+    if (!mounted || updatedPlant == null) return;
 
     setState(() {
       _plant = updatedPlant;
@@ -149,6 +233,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
     int currentStep = 0;
     if (_plant.lifecycleStage == 'seedling') currentStep = 1;
     if (_plant.lifecycleStage == 'planted') currentStep = 2;
+    if (_plant.status == PlantStatus.finished) currentStep = 3;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,12 +255,14 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
               _buildStepIcon('seedling', Icons.spa, "Semis", currentStep >= 1, currentStep == 1),
               _buildArrow(),
               _buildStepIcon('planted', Icons.grass, "En terre", currentStep >= 2, currentStep == 2),
+              _buildArrow(),
+              _buildStepIcon('finished', Icons.agriculture, "Terminée", currentStep >= 3, currentStep == 3),
             ],
           ),
         ),
         
         // Bouton d'action pour avancer
-        if (currentStep < 2)
+        if (currentStep < 2 && !_plant.isArchived)
           Padding(
             padding: const EdgeInsets.only(top: 12),
             child: ElevatedButton.icon(
@@ -185,6 +272,19 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green[100],
                 foregroundColor: Colors.green[900],
+              ),
+            ),
+          ),
+        if (currentStep == 2 && !_plant.isArchived)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: ElevatedButton.icon(
+              onPressed: () => _endOfLife(initial: PlantStatus.finished),
+              icon: const Icon(Icons.agriculture),
+              label: const Text("Culture terminée (arrachée)"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange[100],
+                foregroundColor: Colors.orange[900],
               ),
             ),
           ),
@@ -302,6 +402,9 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                             }
                           },
                           onAlbum: _openAlbum,
+                          onEndOfLife: _endOfLife,
+                          onRestore: _restore,
+                          onReplant: _replant,
                         ),
                       );
                     },
@@ -367,15 +470,18 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                   
                   const Divider(height: 32),
 
+                  if (_plant.isArchived) _buildArchivedBanner(),
+
                   // CYCLE DE VIE
                   _buildLifecycleStepper(),
                   const SizedBox(height: 16),
 
                   // BESOINS ACTUELS
-                  if (_plant.lifecycleStage != 'seed') 
+                  if (_plant.lifecycleStage != 'seed' && !_plant.isArchived)
                      _buildSectionTitle("Besoins actuels"),
 
                   // PLANNING (Prochaines actions)
+                  if (!_plant.isArchived)
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -467,7 +573,8 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
       ),
       
       // Petit bouton flottant pour valider l'arrosage rapidement
-      floatingActionButton: FloatingActionButton.extended(
+      // Plus de soins pour une plante archivée
+      floatingActionButton: _plant.isArchived ? null : FloatingActionButton.extended(
         onPressed: () {
           showModalBottomSheet(
             context: context,
@@ -476,11 +583,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
               plant: _plant,
               onSuccess: () async {
                 // Rafraichissement
-                final updatedList = await DatabaseService().getPlants();
-                final updatedPlant = updatedList.firstWhere((p) => p.id == _plant.id);
-                setState(() {
-                  _plant = updatedPlant;
-                });
+                await _reload();
               },
             ),
           );
@@ -532,4 +635,19 @@ class _StatusBadge extends StatelessWidget {
       ),
     );
   }
+}
+
+/// « Après 2 ans et 3 mois avec toi », « après 5 mois », « après 12 jours ».
+String durationText(DateTime from, DateTime to) {
+  var months = (to.year - from.year) * 12 + to.month - from.month;
+  if (to.day < from.day) months--;
+  if (months <= 0) {
+    final days = to.difference(from).inDays;
+    return days <= 1 ? "le jour même de son arrivée" : "après $days jours avec toi";
+  }
+  final years = months ~/ 12;
+  final rest = months % 12;
+  final y = years == 0 ? "" : (years == 1 ? "1 an" : "$years ans");
+  final m = rest == 0 ? "" : "$rest mois";
+  return "après ${[y, m].where((e) => e.isNotEmpty).join(' et ')} avec toi";
 }

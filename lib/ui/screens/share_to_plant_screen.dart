@@ -96,10 +96,10 @@ class _ShareToPlantScreenState extends State<ShareToPlantScreen> {
     if (!mounted) return;
 
     if (choice == 'album') {
-      final fresh = (await DatabaseService().getPlants()).where((p) => p.id == plant.id);
+      final fresh = await DatabaseService().getPlant(plant.id);
       if (!mounted) return;
       Navigator.of(context).pushReplacement(MaterialPageRoute(
-        builder: (_) => PhotoGalleryScreen(plant: fresh.isNotEmpty ? fresh.first : plant),
+        builder: (_) => PhotoGalleryScreen(plant: fresh ?? plant),
       ));
     } else {
       _leave();

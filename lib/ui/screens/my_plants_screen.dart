@@ -185,9 +185,8 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
   Future<void> _waterPlant(Plant plant) async {
     await DatabaseService().updatePlantWatering(plant.id);
 
-    final plants = await DatabaseService().getPlants();
-    final updated = plants.firstWhere((p) => p.id == plant.id);
-    await NotificationService().scheduleAllNotifications(updated);
+    final updated = await DatabaseService().getPlant(plant.id);
+    if (updated != null) await NotificationService().scheduleAllNotifications(updated);
     await _load();
 
     if (mounted) {

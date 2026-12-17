@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.4.0 - "Souvenirs"
+
+Fin de vie d'une plante (morte, donnée, culture terminée) avec date et note ; écran « Souvenirs » ;
+étape « Terminée » au potager et « Replanter l'an prochain ». Détails : `docs/releases/v2.4.0.md`.
+
 ### v2.3.2 - "Partager vers Sève"
 
 Depuis la galerie : Partager → Sève → choisir la plante, la photo rejoint son album.
