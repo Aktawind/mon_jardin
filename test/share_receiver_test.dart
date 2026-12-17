@@ -23,9 +23,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory shared;
 
-  setUpAll(() {
+  setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
+    // Une base par fichier de test : les fichiers tournent en parallèle sur GitHub
+    await databaseFactory.setDatabasesPath(Directory.systemTemp.createTempSync('seve_db').path);
   });
 
   setUp(() async {

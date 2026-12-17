@@ -37,6 +37,8 @@ void main() {
     await initializeDateFormatting('fr_FR', null);
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
+    // Une base par fichier de test : les fichiers tournent en parallèle sur GitHub
+    await databaseFactory.setDatabasesPath(Directory.systemTemp.createTempSync('seve_db').path);
   });
 
   testWidgets('accueil : recherche, filtre « À arroser », tri par nom', (tester) async {

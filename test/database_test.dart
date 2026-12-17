@@ -44,9 +44,11 @@ Future<void> createV7(String path) async {
 void main() {
   late String dbPath;
 
-  setUpAll(() {
+  setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
+    // Une base par fichier de test : les fichiers tournent en parallèle sur GitHub
+    await databaseFactory.setDatabasesPath(Directory.systemTemp.createTempSync('seve_db').path);
   });
 
   setUp(() async {
