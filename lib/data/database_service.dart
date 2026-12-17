@@ -37,7 +37,7 @@ class DatabaseService {
     // On ouvre la base. Si la version change, on appelle onUpgrade
     return await openDatabase(
       path,
-      version: 10,
+      version: 11,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -75,7 +75,8 @@ class DatabaseService {
         water_custom INTEGER DEFAULT 0,
         status TEXT DEFAULT 'alive',
         status_date TEXT,
-        status_note TEXT
+        status_note TEXT,
+        prune_every INTEGER DEFAULT 1
       )
     ''');
 
@@ -185,6 +186,11 @@ class DatabaseService {
       await db.execute("ALTER TABLE plants ADD COLUMN status_date TEXT");
       await db.execute("ALTER TABLE plants ADD COLUMN status_note TEXT");
     }
+
+    if (oldVersion < 11) {
+      // Taille tous les N ans (1 = chaque année, 0 = jamais)
+      await db.execute("ALTER TABLE plants ADD COLUMN prune_every INTEGER DEFAULT 1");
+    }
   }
 
   // Ajoute à l'album chaque couverture qui n'y est pas encore.
@@ -253,6 +259,26 @@ class DatabaseService {
     return List.generate(maps.length, (i) => Plant.fromMap(maps[i]));
   }
 
+  // Date de la dernière fois que chaque action a été faite : { plante : { type : date } }
+  // Sert au calendrier pour savoir si une tâche de saison est déjà faite.
+  Future<Map<String, Map<String, DateTime>>> getLastEventDates() async {
+    final db = await database;
+    final rows = await db.rawQuery('SELECT plant_id, type, MAX(date) AS last FROM events GROUP BY plant_id, type');
+    final result = <String, Map<String, DateTime>>{};
+    for (final row in rows) {
+      final date = DateTime.tryParse(row['last'] as String? ?? '');
+      if (date == null) continue;
+      result.putIfAbsent(row['plant_id'] as String, () => {})[row['type'] as String] = date;
+    }
+    return result;
+  }
+
+  // Fréquence de taille d'une plante (tous les N ans, 0 = jamais)
+  Future<void> setPruneEvery(String plantId, int years) async {
+    final db = await database;
+    await db.update('plants', {'prune_every': years}, where: 'id = ?', whereArgs: [plantId]);
+  }
+
   // Une plante, quel que soit son statut (null si elle n'existe plus)
   Future<Plant?> getPlant(String id) async {
     final db = await database;
@@ -319,6 +345,7 @@ class DatabaseService {
       trackRepotting: old.trackRepotting,
       trackFertilizer: old.trackFertilizer,
       waterCustom: old.waterCustom,
+      pruneEveryYears: old.pruneEveryYears,
     );
     await insertPlant(fresh);
     return fresh;

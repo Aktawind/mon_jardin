@@ -1,93 +1,142 @@
 /*
-* Service pour gérer les tâches liées aux plantes.
-* Génère les tâches d'entretien basées sur les données encyclopédiques et l'état des plantes.
+* Calcul des tâches du calendrier.
+*
+* Deux sortes de tâches :
+* - à date précise, calculées (arrosage, engrais, rempotage) ;
+* - de saison, issues de l'encyclopédie (semis, mise en terre, récolte, taille, période de rempotage).
+*
+* Une tâche de saison se déroule sur une « période » : une suite de mois consécutifs, qui peut
+* passer d'une année à l'autre (novembre → février) et une espèce peut en avoir plusieurs
+* (février-mars et septembre-octobre). Une tâche faite (journal) disparaît jusqu'à la période
+* suivante ; pour la taille, jusqu'à la période située N ans plus tard (fréquence de la plante).
 */
 
-import '../models/plant.dart';
 import '../models/calendar_task.dart';
-import '../services/encyclopedia_service.dart';
+import '../models/plant.dart';
+import 'encyclopedia_service.dart';
+
+/// Date de la dernière fois que chaque action a été faite : { idPlante : { type : date } }.
+typedef LastDone = Map<String, Map<String, DateTime>>;
 
 class TaskService {
-  
-  // Génère toutes les tâches pour un mois donné (ex: Avril 2024)
-  List<CalendarTask> getTasksForMonth(List<Plant> myPlants, int month, int year) {
-    List<CalendarTask> tasks = [];
+  // --- PÉRIODES DE SAISON ---
 
-    for (var plant in myPlants) {
-      // 1. Récupérer les infos encyclopédiques
-      final speciesData = EncyclopediaService().getData(plant.species);
-      if (speciesData == null) continue; // Si pas d'info, on passe
+  /// Découpe une liste de mois en périodes consécutives, en tenant compte du passage
+  /// décembre → janvier. Ex : [1, 2, 11, 12] → [[11, 12, 1, 2]] ; [2, 3, 9, 10] → [[2, 3], [9, 10]].
+  static List<List<int>> monthRuns(List<int> months) {
+    final set = months.where((m) => m >= 1 && m <= 12).toSet();
+    if (set.isEmpty) return [];
+    if (set.length == 12) return [List.generate(12, (i) => i + 1)];
+    int prev(int m) => m == 1 ? 12 : m - 1;
+    int next(int m) => m == 12 ? 1 : m + 1;
+    final starts = set.where((m) => !set.contains(prev(m))).toList()..sort();
+    return [
+      for (final start in starts)
+        [for (var m = start; set.contains(m); m = next(m)) m],
+    ];
+  }
 
-      // --- LOGIQUE POTAGER ---
-      // 1. SEMIS : Seulement si on est au stade 'seed'
+  /// Période contenant [month], ou null.
+  static List<int>? runContaining(List<int> months, int month) {
+    for (final run in monthRuns(months)) {
+      if (run.contains(month)) return run;
+    }
+    return null;
+  }
+
+  /// Début (1er jour) de l'occurrence de [run] qui contient le mois [month] de l'année [year].
+  static DateTime runStart(List<int> run, int month, int year) {
+    final start = run.first;
+    // Période à cheval sur deux années : en janvier, elle a commencé l'année d'avant
+    return start <= month ? DateTime(year, start) : DateTime(year - 1, start);
+  }
+
+  /// Une tâche de saison est-elle à faire pour l'occurrence qui commence à [start] ?
+  /// [everyYears] : 1 = chaque année, 2 = une année sur deux… ; 0 = jamais.
+  static bool seasonalDue(DateTime? lastDone, DateTime start, {int everyYears = 1}) {
+    if (everyYears <= 0) return false;
+    if (lastDone == null) return true;
+    // Faite pendant cette période, ou moins de N ans avant : pas encore
+    return lastDone.isBefore(DateTime(start.year - (everyYears - 1), start.month));
+  }
+
+  static DateTime? _last(LastDone lastDone, Plant plant, String type) => lastDone[plant.id]?[type];
+
+  static const List<String> _monthNames = [
+    "janvier", "février", "mars", "avril", "mai", "juin",
+    "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+  ];
+
+  /// « jusqu'en octobre », ou « en mars » pour une période d'un seul mois.
+  static String periodText(List<int> run) =>
+      run.length == 1 ? "En ${_monthNames[run.first - 1]}" : "Jusqu'en ${_monthNames[run.last - 1]}";
+
+  // --- TÂCHES DE SAISON D'UN MOIS ---
+
+  /// Semis, mise en terre, récolte, taille et période de rempotage à faire pendant ce mois.
+  List<CalendarTask> seasonalTasks(List<Plant> plants, int month, int year, {LastDone lastDone = const {}}) {
+    final tasks = <CalendarTask>[];
+    final endOfMonth = DateTime(year, month + 1, 0);
+
+    for (final plant in plants) {
+      if (plant.isArchived) continue;
+      final data = EncyclopediaService().getData(plant.species);
+      if (data == null) continue;
+
+      // Graine : seul le semis compte
       if (plant.lifecycleStage == 'seed') {
-        if (speciesData.sowingMonths.contains(month)) {
-          tasks.add(CalendarTask(
-            plant: plant,
-            type: TaskType.sow,
-            title: "Semis",
-            subtitle: "C'est le moment de semer !",
-          ));
+        final run = runContaining(data.sowingMonths, month);
+        if (run != null) {
+          tasks.add(CalendarTask(plant: plant, type: TaskType.sow, title: "Semis", subtitle: periodText(run)));
         }
-        // Si c'est une graine, on n'affiche PAS le reste (Taille, Récolte, Arrosage)
-        continue; // On passe à la plante suivante
+        continue;
       }
 
-      // 2. RECOLTE : Seulement si on est 'planted' (ou 'seedling' avancé ?)
-      // Disons qu'on affiche la période de récolte dès qu'on a dépassé le stade graine, pour info.
-      if (plant.lifecycleStage == 'planted') {
-         if (speciesData.harvestMonths.contains(month)) {
-          tasks.add(CalendarTask(
-            plant: plant,
-            type: TaskType.harvest,
-            title: "Récolte",
-            subtitle: "Période de récolte.",
-          ));
-        }
-      }
-
-      // 3. MISE EN TERRE (Repiquage)
-      // On l'affiche si on est au stade 'seedling' (Semis) OU 'seed' (pour anticiper)
-      // Mais surtout pas si on est déjà 'planted'.
+      // Mise en terre : potager, pas encore en terre
       if (plant.location == 'Potager' && plant.lifecycleStage != 'planted') {
-        if (speciesData.plantingMonths.contains(month)) {
-          tasks.add(CalendarTask(
-            plant: plant,
-            type: TaskType.planting,
-            title: "Mise en pleine terre",
-            subtitle: "Les Saints de Glace sont passés ?",
-          ));
+        final run = runContaining(data.plantingMonths, month);
+        if (run != null) {
+          tasks.add(CalendarTask(plant: plant, type: TaskType.planting, title: "Mise en pleine terre", subtitle: periodText(run)));
         }
       }
 
-      // Taille
-      if (speciesData.pruningMonths.contains(month)) {
-        tasks.add(CalendarTask(
-          plant: plant,
-          type: TaskType.prune,
-          title: "Taille",
-          subtitle: "C'est la période idéale pour tailler.",
-        ));
-      }
-    
-      // Rempotage 
-      if (plant.repottingFreq > 0) {
-        if (speciesData.repottingMonths.contains(month) && plant.trackRepotting) {
-          // Logique simplifiée : on le propose si c'est la saison
-          tasks.add(CalendarTask(
-            plant: plant,
-            type: TaskType.repot,
-            title: "Période de Rempotage",
-            subtitle: "Vérifiez si les racines sortent du pot.",
-          ));
+      // Récolte : en terre, pas encore notée pour cette période
+      if (plant.lifecycleStage == 'planted') {
+        final run = runContaining(data.harvestMonths, month);
+        if (run != null && seasonalDue(_last(lastDone, plant, 'harvest'), runStart(run, month, year))) {
+          tasks.add(CalendarTask(plant: plant, type: TaskType.harvest, title: "Récolte", subtitle: periodText(run)));
         }
       }
 
-      // --- B. Tâches basées sur le Calcul (Dates précises) ---
-      
-      // Arrosage : On regarde si la prochaine date tombe dans ce mois
-      // (C'est approximatif pour la vue Mois, mais utile)
-      if (plant.nextWateringDate.month == month && plant.nextWateringDate.year == year && plant.trackWatering) {
+      // Taille : selon la fréquence de la plante (tous les N ans)
+      final prune = runContaining(data.pruningMonths, month);
+      if (prune != null &&
+          seasonalDue(_last(lastDone, plant, 'prune'), runStart(prune, month, year), everyYears: plant.pruneEveryYears)) {
+        tasks.add(CalendarTask(plant: plant, type: TaskType.prune, title: "Taille", subtitle: periodText(prune)));
+      }
+
+      // Période de rempotage : seulement si le rempotage est dû (fréquence de la plante)
+      if (plant.trackRepotting && plant.repottingFreq > 0 && !plant.nextRepottingDate.isAfter(endOfMonth)) {
+        final run = runContaining(data.repottingMonths, month);
+        if (run != null) {
+          tasks.add(CalendarTask(plant: plant, type: TaskType.repot, title: "Rempotage", subtitle: periodText(run)));
+        }
+      }
+    }
+    return tasks;
+  }
+
+  // --- VUE MOIS ---
+
+  // Tâches de saison + engrais / rempotage datés tombant dans le mois
+  List<CalendarTask> getTasksForMonth(List<Plant> myPlants, int month, int year, {LastDone lastDone = const {}}) {
+    final tasks = seasonalTasks(myPlants, month, year, lastDone: lastDone);
+    final seasonalRepot = tasks.where((t) => t.type == TaskType.repot).map((t) => t.plant.id).toSet();
+
+    for (final plant in myPlants) {
+      if (plant.isArchived || plant.lifecycleStage == 'seed') continue;
+
+      if (plant.trackWatering && _inMonth(plant.nextWateringDate, month, year)) {
         tasks.add(CalendarTask(
           plant: plant,
           type: TaskType.water,
@@ -96,184 +145,166 @@ class TaskService {
           specificDate: plant.nextWateringDate,
         ));
       }
-
-      // Engrais : Si c'est pas l'hiver et que c'est le moment
-      if (plant.nextFertilizingDate.month == month && plant.nextFertilizingDate.year == year && plant.trackFertilizer) {
-        if (plant.fertilizerFreq > 0) {
-           tasks.add(CalendarTask(
-            plant: plant,
-            type: TaskType.fertilizer,
-            title: "Apport d'engrais",
-            subtitle: "Pour soutenir la croissance.",
-            specificDate: plant.nextFertilizingDate,
-          ));
-        }
+      if (plant.trackFertilizer && plant.fertilizerFreq > 0 && _inMonth(plant.nextFertilizingDate, month, year)) {
+        tasks.add(CalendarTask(
+          plant: plant,
+          type: TaskType.fertilizer,
+          title: "Apport d'engrais",
+          subtitle: "Pour soutenir la croissance.",
+          specificDate: plant.nextFertilizingDate,
+        ));
+      }
+      // Rempotage daté, si l'espèce n'a pas de période conseillée
+      if (plant.trackRepotting &&
+          plant.repottingFreq > 0 &&
+          !seasonalRepot.contains(plant.id) &&
+          _inMonth(plant.nextRepottingDate, month, year)) {
+        tasks.add(CalendarTask(
+          plant: plant,
+          type: TaskType.repot,
+          title: "Rempotage",
+          subtitle: "Prévu ce mois-ci",
+          specificDate: plant.nextRepottingDate,
+        ));
       }
     }
-    
-    // On peut trier les tâches : Celles avec date précise en premier, puis par type
-    tasks.sort((a, b) {
-      if (a.specificDate != null && b.specificDate != null) {
-        return a.specificDate!.compareTo(b.specificDate!);
-      }
-      return 0; // On garde l'ordre par défaut pour les tâches "du mois"
-    });
 
+    // Tâches datées d'abord, par date
+    tasks.sort((a, b) {
+      if (a.specificDate != null && b.specificDate != null) return a.specificDate!.compareTo(b.specificDate!);
+      if (a.specificDate != null) return -1;
+      if (b.specificDate != null) return 1;
+      return 0;
+    });
     return tasks;
   }
 
-  // Pour la vue SEMAINE : On veut surtout les arrosages jour par jour
-  List<CalendarTask> getTasksForDay(List<Plant> myPlants, DateTime date) {
-    List<CalendarTask> tasks = [];
-    
-    for (var plant in myPlants) {
-      if (plant.lifecycleStage == 'seed') continue; // Pas d'arrosage si graine
-      // Arrosage ce jour là ?
-      if (isSameDay(plant.nextWateringDate, date) && plant.trackWatering) {
+  // --- VUE JOUR / SEMAINE ---
+
+  /// Tâches datées de ce jour. Pour aujourd'hui, ajoute les retards et les tâches de saison du mois.
+  List<CalendarTask> getTasksForDay(List<Plant> myPlants, DateTime date, {LastDone lastDone = const {}}) {
+    final tasks = <CalendarTask>[];
+    final day = DateTime(date.year, date.month, date.day);
+    final now = DateTime.now();
+    final isToday = isSameDay(day, now);
+
+    String when(DateTime due) {
+      final late = day.difference(DateTime(due.year, due.month, due.day)).inDays;
+      return late > 0 ? "En retard de $late j" : "Prévu aujourd'hui";
+    }
+
+    bool dueOn(DateTime due) {
+      final d = DateTime(due.year, due.month, due.day);
+      return isToday ? !d.isAfter(day) : d == day;
+    }
+
+    for (final plant in myPlants) {
+      if (plant.isArchived || plant.lifecycleStage == 'seed') continue;
+
+      if (plant.trackWatering && plant.effectiveWaterFrequency > 0 && dueOn(plant.nextWateringDate)) {
         tasks.add(CalendarTask(
           plant: plant,
           type: TaskType.water,
           title: "Arrosage",
-          subtitle: "Cycle de ${plant.effectiveWaterFrequency} jours",
+          subtitle: isToday ? when(plant.nextWateringDate) : "Cycle de ${plant.effectiveWaterFrequency} jours",
           specificDate: plant.nextWateringDate,
         ));
       }
+      if (plant.trackFertilizer && plant.fertilizerFreq > 0 && dueOn(plant.nextFertilizingDate)) {
+        tasks.add(CalendarTask(
+          plant: plant,
+          type: TaskType.fertilizer,
+          title: "Engrais",
+          subtitle: isToday ? when(plant.nextFertilizingDate) : "Prévu ce jour",
+          specificDate: plant.nextFertilizingDate,
+        ));
+      }
+      if (plant.trackRepotting && plant.repottingFreq > 0 && dueOn(plant.nextRepottingDate)) {
+        tasks.add(CalendarTask(
+          plant: plant,
+          type: TaskType.repot,
+          title: "Rempotage",
+          subtitle: isToday ? when(plant.nextRepottingDate) : "Prévu ce jour",
+          specificDate: plant.nextRepottingDate,
+        ));
+      }
+    }
+
+    // Aujourd'hui : aussi les travaux de saison du mois (sauf rempotage, déjà compté ci-dessus)
+    if (isToday) {
+      final repotted = tasks.where((t) => t.type == TaskType.repot).map((t) => t.plant.id).toSet();
+      tasks.addAll(seasonalTasks(myPlants, day.month, day.year, lastDone: lastDone)
+          .where((t) => !(t.type == TaskType.repot && repotted.contains(t.plant.id))));
     }
     return tasks;
   }
 
-  // Pour la vue ANNEE : On veut juste les gros travaux (Rempotage, Hivernage)
-  // On retourne une Map : { Mois (1..12) : [Tâches] }
-  Map<int, List<CalendarTask>> getTasksForYear(List<Plant> myPlants, int year) {
-    Map<int, List<CalendarTask>> yearMap = {};
+  // --- VUE ANNÉE ---
 
-    // On initialise la map
-    for (int i = 1; i <= 12; i++) {
-      yearMap[i] = [];
+  /// { mois : tâches qui commencent ce mois-là }. Chaque période apparaît à son mois de début.
+  Map<int, List<CalendarTask>> getTasksForYear(List<Plant> myPlants, int year, {LastDone lastDone = const {}}) {
+    final yearMap = {for (var i = 1; i <= 12; i++) i: <CalendarTask>[]};
+
+    void addRuns(Plant plant, List<int> months, TaskType type, String title, {bool Function(List<int> run, DateTime start)? due}) {
+      for (final run in monthRuns(months)) {
+        // Occurrence qui commence pendant l'année affichée
+        final start = DateTime(year, run.first);
+        if (due != null && !due(run, start)) continue;
+        yearMap[run.first]!.add(CalendarTask(plant: plant, type: type, title: title, subtitle: periodText(run)));
+      }
     }
 
-    for (var plant in myPlants) {
-      final speciesData = EncyclopediaService().getData(plant.species);
-      if (speciesData == null) continue;
+    for (final plant in myPlants) {
+      if (plant.isArchived) continue;
+      final data = EncyclopediaService().getData(plant.species);
+      if (data == null) continue;
 
-      // 1. REMPOTAGE (Seulement le mois de DÉBUT)
-      // On vérifie si on doit rempoter cette année (selon la fréquence)
-      // Simplification : On affiche la période idéale si elle commence cette année
+      // Rempotage : l'année où il est dû, à la période conseillée (ou au mois calculé)
       if (plant.trackRepotting && plant.repottingFreq > 0) {
-         // On calcule la vraie date cible pour cette plante
-         final nextDate = plant.nextRepottingDate;
-         
-         // On vérifie si ça tombe cette année-là
-         if (nextDate.year == year) {
-            // On récupère le mois idéal de l'encyclopédie pour l'affichage "période"
-            // (Si pas d'encyclo, on prend le mois calculé)
-            int displayMonth = nextDate.month;
-            String subtitle = "";
-
-            if (speciesData.repottingMonths.isNotEmpty) {
-               displayMonth = speciesData.repottingMonths.first;
-               // Petite sécurité : si la date calculée est bien plus tard que le début de période
-               // on peut ajuster, mais gardons la logique "Début de saison"
-               int endMonth = speciesData.repottingMonths.last;
-               subtitle = "Possible jusqu'en ${_getMonthName(endMonth)}";
-            }
-
-            yearMap[displayMonth]!.add(CalendarTask(
-              plant: plant,
-              type: TaskType.repot,
-              title: "Rempotage",
-              subtitle: subtitle,
-            ));
-         }
+        final next = plant.nextRepottingDate;
+        if (data.repottingMonths.isNotEmpty) {
+          final currentYear = DateTime.now().year;
+          addRuns(plant, data.repottingMonths, TaskType.repot, "Rempotage", due: (run, start) {
+            final runEnd = DateTime(year, run.first + run.length, 0);
+            // Dû cette année-là ; un retard des années passées s'affiche sur l'année en cours
+            return !next.isAfter(runEnd) && (next.year == year || (next.year < year && year == currentYear));
+          });
+        } else if (next.year == year) {
+          yearMap[next.month]!.add(CalendarTask(plant: plant, type: TaskType.repot, title: "Rempotage", subtitle: "Prévu ce mois-ci"));
+        }
       }
 
-      // 2. TAILLE (Idem, mois de début)
-      if (speciesData.pruningMonths.isNotEmpty) {
-        int startMonth = speciesData.pruningMonths.first;
-        int endMonth = speciesData.pruningMonths.last;
-        
-        yearMap[startMonth]!.add(CalendarTask(
-          plant: plant,
-          type: TaskType.prune,
-          title: "Taille",
-          subtitle: "Jusqu'en ${_getMonthName(endMonth)}",
-        ));
-      }
-      
-      // 3. SEMIS (Si graine)
-      if (plant.lifecycleStage == 'seed' && speciesData.sowingMonths.isNotEmpty) {
-         int startMonth = speciesData.sowingMonths.first;
-         yearMap[startMonth]!.add(CalendarTask(
-          plant: plant,
-          type: TaskType.sow,
-          title: "Semis",
-          subtitle: "Début de la période",
-        ));
-      }
+      // Taille : selon la fréquence et la dernière taille
+      addRuns(plant, data.pruningMonths, TaskType.prune, "Taille",
+          due: (run, start) => seasonalDue(_last(lastDone, plant, 'prune'), start, everyYears: plant.pruneEveryYears));
 
-       // 4. RÉCOLTE (Potager)
-      // On l'affiche si la plante n'est PAS une graine (on peut prévoir à l'avance)
-      if (plant.location == 'Potager' && speciesData.harvestMonths.isNotEmpty) {
-        int start = speciesData.harvestMonths.first;
-        int end = speciesData.harvestMonths.last;
-        
-        yearMap[start]!.add(CalendarTask(
-          plant: plant,
-          type: TaskType.harvest,
-          title: "Début des récoltes",
-          subtitle: "Jusqu'en ${_getMonthName(end)}",
-        ));
+      if (plant.lifecycleStage == 'seed') {
+        addRuns(plant, data.sowingMonths, TaskType.sow, "Semis");
       }
-      
-      // 5. MISE EN TERRE (Repiquage)
-      // C'est souvent le repottingMonths pour les légumes ? Ou on utilise une logique spécifique ?
-      // Dans notre modèle actuel, on n'a pas de champ "plantingMonths" spécifique.
-      // Souvent "repottingMonths" est utilisé pour la mise en terre des légumes (Mars/Avril/Mai).
-      // 5. MISE EN TERRE (Vue Année)
-      if (plant.location == 'Potager' && speciesData.plantingMonths.isNotEmpty) {
-         int start = speciesData.plantingMonths.first;
-         int end = speciesData.plantingMonths.last;
-         
-         // On ne l'affiche que si ce n'est pas déjà fait
-         if (plant.lifecycleStage != 'planted') {
-            yearMap[start]!.add(CalendarTask(
-              plant: plant,
-              type: TaskType.planting,
-              title: "Mise en terre",
-              subtitle: "Jusqu'en ${_getMonthName(end)}",
-            ));
-         }
+      if (plant.location == 'Potager') {
+        if (plant.lifecycleStage != 'planted') {
+          addRuns(plant, data.plantingMonths, TaskType.planting, "Mise en terre");
+        }
+        addRuns(plant, data.harvestMonths, TaskType.harvest, "Récoltes",
+            due: (run, start) => seasonalDue(_last(lastDone, plant, 'harvest'), start));
       }
     }
     return yearMap;
   }
 
-  String _getMonthName(int month) {
-    // Petit helper rapide (ou utiliser DateFormat)
-    const months = ["Jan", "Fév", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"];
-    return months[month - 1];
-  }
+  // --- RETARDS ---
 
-  // Petit helper pour comparer deux dates
-  bool isSameDay(DateTime a, DateTime b) {
-    return a.year == b.year && a.month == b.month && a.day == b.day;
-  }
-
-  // Récupère tout ce qui est en retard (tous types confondus, ou juste arrosage ?)
-  // Disons Arrosage surtout.
+  // Arrosages en retard (avant aujourd'hui)
   List<CalendarTask> getOverdueTasks(List<Plant> myPlants) {
-    List<CalendarTask> overdue = [];
+    final overdue = <CalendarTask>[];
     final now = DateTime.now();
-    // On normalise "aujourd'hui" à minuit pour comparer les dates pures
     final todayMidnight = DateTime(now.year, now.month, now.day);
 
-    for (var plant in myPlants) {
-      // Plantes non suivies (ex: extérieur) ou encore en graine : rien à réclamer
-      if (!plant.trackWatering || plant.lifecycleStage == 'seed') continue;
-      // Si la date d'arrosage est strictement AVANT aujourd'hui
+    for (final plant in myPlants) {
+      // Plantes non suivies (ex: extérieur), en graine ou en souvenir : rien à réclamer
+      if (plant.isArchived || !plant.trackWatering || plant.lifecycleStage == 'seed') continue;
       if (plant.nextWateringDate.isBefore(todayMidnight)) {
         final daysLate = todayMidnight.difference(plant.nextWateringDate).inDays;
-        
         overdue.add(CalendarTask(
           plant: plant,
           type: TaskType.water,
@@ -285,4 +316,8 @@ class TaskService {
     }
     return overdue;
   }
+
+  bool isSameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
+
+  static bool _inMonth(DateTime d, int month, int year) => d.month == month && d.year == year;
 }

@@ -179,6 +179,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
         status: widget.plantToEdit?.status ?? PlantStatus.alive,
         statusDate: widget.plantToEdit?.statusDate,
         statusNote: widget.plantToEdit?.statusNote,
+        pruneEveryYears: widget.plantToEdit?.pruneEveryYears ?? 1,
         
         // 4. Infos Encyclopédiques (Priorité : Encyclopédie > Existant > Null)
         lightLevel: _foundSpeciesData != null 

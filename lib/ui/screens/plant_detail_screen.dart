@@ -22,6 +22,8 @@ import '../../models/enums.dart';
 import 'encyclopedia_detail_screen.dart';
 import '../../models/plant_status.dart';
 import '../common/end_of_life_sheet.dart';
+import '../common/task_done.dart';
+import '../../services/task_actions.dart';
 
 class PlantDetailScreen extends StatefulWidget {
   final Plant plant;
@@ -139,6 +141,17 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
         ],
       ),
     );
+  }
+
+  // Taille tous les N ans (calendrier et résumé du jour)
+  Future<void> _editPruneFrequency() async {
+    final years = await showPruneFrequencyDialog(context, _plant.pruneEveryYears);
+    if (years == null) return;
+    await DatabaseService().setPruneEvery(_plant.id, years);
+    await _reload();
+    try {
+      await NotificationService().rescheduleAll();
+    } catch (_) {}
   }
 
   // Recharge la plante depuis la base (quel que soit son statut)
@@ -539,6 +552,15 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                   _buildSectionTitle("Soins & Entretien"),
                   _buildInfoRow(Icons.grass, "Terreau recommandé", speciesData?.soilInfo ?? "Non renseigné"),
                   _buildInfoRow(Icons.content_cut, "Taille", speciesData?.pruningInfo ?? "Non renseigné"),
+                  if ((speciesData?.pruningMonths.isNotEmpty ?? false) && !_plant.isArchived)
+                    ListTile(
+                      contentPadding: const EdgeInsets.only(left: 32),
+                      dense: true,
+                      title: const Text("Fréquence de taille"),
+                      subtitle: Text(pruneFrequencies[_plant.pruneEveryYears] ?? "Tous les ${_plant.pruneEveryYears} ans"),
+                      trailing: const Icon(Icons.edit, size: 18),
+                      onTap: _editPruneFrequency,
+                    ),
                   _buildInfoRow(Icons.volunteer_activism, "Conseils de soin", speciesData?.careInfo ?? "Non renseigné"),
                   _buildInfoRow(Icons.info_outline, "Informations générales", speciesData?.generalInfo ?? "Non renseigné"),
                   

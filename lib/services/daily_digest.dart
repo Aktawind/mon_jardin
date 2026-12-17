@@ -116,6 +116,7 @@ DailyDigest buildDigest(
   bool repot = true,
   bool monthTasks = true,
   bool forceMonthTasks = false, // Écran « Aujourd'hui » : toujours afficher les tâches du mois
+  LastDone lastDone = const {}, // Journal : tâches de saison déjà faites
 }) {
   final today = _dateOnly(day);
   final weekly = isWeeklyReminderDay(today);
@@ -162,7 +163,7 @@ DailyDigest buildDigest(
   if (monthTasks && (weekly || forceMonthTasks)) {
     const kinds = {TaskType.sow, TaskType.planting, TaskType.harvest, TaskType.prune};
     month = TaskService()
-        .getTasksForMonth(plants.where((p) => !p.isArchived).toList(), today.month, today.year)
+        .seasonalTasks(plants, today.month, today.year, lastDone: lastDone)
         .where((t) => kinds.contains(t.type))
         .toList();
   }

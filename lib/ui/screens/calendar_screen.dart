@@ -15,6 +15,30 @@ import '../../models/calendar_task.dart';
 import '../../services/task_service.dart';
 import 'plant_detail_screen.dart';
 import '../common/main_drawer.dart';
+import '../common/task_done.dart';
+
+// Couleur et icône de chaque type de tâche
+Color taskColor(TaskType type) => switch (type) {
+      TaskType.water => Colors.blue,
+      TaskType.fertilizer => Colors.purple,
+      TaskType.repot => Colors.orange,
+      TaskType.prune => Colors.green,
+      TaskType.harvest => Colors.redAccent,
+      TaskType.planting => Colors.brown,
+      TaskType.sow => Colors.lime.shade800,
+      TaskType.wintering => Colors.blueGrey,
+    };
+
+IconData taskIcon(TaskType type) => switch (type) {
+      TaskType.water => Icons.water_drop,
+      TaskType.fertilizer => Icons.science,
+      TaskType.repot => Icons.change_circle,
+      TaskType.prune => Icons.content_cut,
+      TaskType.harvest => Icons.shopping_basket,
+      TaskType.sow => Icons.grass,
+      TaskType.planting => Icons.agriculture,
+      TaskType.wintering => Icons.ac_unit,
+    };
 
 // Enum pour savoir sur quelle vue on est
 enum CalendarView { week, month, year }
@@ -34,6 +58,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   DateTime _monthDate = DateTime.now(); // Pour la vue Mois
   DateTime _yearDate = DateTime.now();  // Pour la vue Année
   List<Plant> _plants = [];
+  LastDone _lastDone = const {}; // Dernière fois que chaque action a été faite (journal)
   
   @override
   void initState() {
@@ -43,9 +68,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   Future<void> _loadPlants() async {
     final plants = await DatabaseService().getPlants();
+    final lastDone = await DatabaseService().getLastEventDates();
     if (mounted) {
       setState(() {
         _plants = plants;
+        _lastDone = lastDone;
       });
     }
   }
@@ -218,7 +245,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
 
         final isToday = TaskService().isSameDay(dayDate, DateTime.now());
-        final tasks = TaskService().getTasksForDay(_plants, dayDate);
+        final tasks = TaskService().getTasksForDay(_plants, dayDate, lastDone: _lastDone);
 
         return Card(
           margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -262,9 +289,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   ...tasks.map((task) => ListTile(
                     contentPadding: EdgeInsets.zero,
                     visualDensity: VisualDensity.compact,
-                    leading: Icon(Icons.water_drop, color: Colors.blue[300]), // Surtout de l'arrosage ici
-                    title: Text(task.plant.displayName),
-                    trailing: const Icon(Icons.chevron_right, size: 16),
+                    leading: Icon(taskIcon(task.type), color: taskColor(task.type)),
+                    title: Text("${task.title} · ${task.plant.displayName}"),
+                    subtitle: task.subtitle.isEmpty ? null : Text(task.subtitle, style: const TextStyle(fontSize: 12)),
+                    // « Fait » seulement pour aujourd'hui ; les jours suivants, on ouvre la fiche
+                    trailing: isToday
+                        ? TaskDoneButton(task: task, onDone: _loadPlants)
+                        : const Icon(Icons.chevron_right, size: 16),
                     onTap: () => _goToDetail(task.plant),
                   )),
               ],
@@ -277,7 +308,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   // --- VUE MOIS (Celle qu'on avait avant, avec les Groupes) ---
   Widget _buildMonthView() {
-    final allTasks = TaskService().getTasksForMonth(_plants, _monthDate.month, _monthDate.year);
+    final allTasks = TaskService().getTasksForMonth(_plants, _monthDate.month, _monthDate.year, lastDone: _lastDone);
     // Filtre : pas d'arrosage
     final tasks = allTasks.where((t) => t.type != TaskType.water).toList();
 
@@ -308,6 +339,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       itemBuilder: (context, index) {
         final type = sortedKeys[index];
         return _TaskGroupCard( // On réutilise notre widget existant (il est défini plus bas)
+          key: ValueKey(type),
           type: type,
           tasks: groupedTasks[type]!,
           onPlantTap: _loadPlants,
@@ -318,7 +350,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   // --- VUE ANNEE (Liste compacte mois par mois) ---
   Widget _buildYearView() {
-    final yearTasks = TaskService().getTasksForYear(_plants, _yearDate.year);
+    final yearTasks = TaskService().getTasksForYear(_plants, _yearDate.year, lastDone: _lastDone);
 
     return ListView.builder(
       padding: const EdgeInsets.all(16),
@@ -353,7 +385,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     Container(
                       width: 8, height: 8,
                       decoration: BoxDecoration(
-                        color: (task.type == TaskType.prune || task.type == TaskType.planting) ? Colors.green : Colors.orange,
+                        color: taskColor(task.type),
                         shape: BoxShape.circle
                       ),
                     ),
@@ -397,6 +429,7 @@ class _TaskGroupCard extends StatefulWidget {
   final VoidCallback onPlantTap;
 
   const _TaskGroupCard({
+    super.key,
     required this.type,
     required this.tasks,
     required this.onPlantTap,
@@ -416,32 +449,8 @@ class _TaskGroupCardState extends State<_TaskGroupCard> {
     _isExpanded = widget.tasks.length < 5; 
   }
 
-  // --- Helpers de couleurs copiés ici pour être autonomes ---
-  Color _getTypeColor(TaskType type) {
-    switch (type) {
-      case TaskType.water: return Colors.blue;
-      case TaskType.fertilizer: return Colors.purple;
-      case TaskType.repot: return Colors.orange;
-      case TaskType.prune: return Colors.green;
-      case TaskType.harvest: return Colors.redAccent;
-      case TaskType.planting: return Colors.brown;
-      case TaskType.sow: return Colors.lime[800]!; 
-      default: return Colors.grey;
-    }
-  }
-
-  IconData _getTypeIcon(TaskType type) {
-    switch (type) {
-      case TaskType.water: return Icons.water_drop;
-      case TaskType.fertilizer: return Icons.science;
-      case TaskType.repot: return Icons.change_circle;
-      case TaskType.prune: return Icons.content_cut;
-      case TaskType.harvest: return Icons.shopping_basket;
-      case TaskType.sow: return Icons.grass;
-      case TaskType.planting: return Icons.agriculture;
-      default: return Icons.info;
-    }
-  }
+  Color _getTypeColor(TaskType type) => taskColor(type);
+  IconData _getTypeIcon(TaskType type) => taskIcon(type);
 
   String _getTypeTitle(TaskType type) {
     switch (type) {
@@ -529,10 +538,10 @@ class _TaskGroupCardState extends State<_TaskGroupCard> {
                     ),
                   ),
                   title: Text(task.plant.displayName, style: const TextStyle(fontWeight: FontWeight.w500)),
-                  subtitle: task.specificDate != null 
-                      ? Text("Prévu le ${DateFormat('dd/MM').format(task.specificDate!)}") 
-                      : null,
-                  trailing: const Icon(Icons.chevron_right, color: Colors.grey),
+                  subtitle: task.specificDate != null
+                      ? Text("Prévu le ${DateFormat('dd/MM').format(task.specificDate!)}")
+                      : (task.subtitle.isNotEmpty ? Text(task.subtitle) : null),
+                  trailing: TaskDoneButton(task: task, onDone: widget.onPlantTap),
                   onTap: () {
                      Navigator.push(
                       context,

@@ -51,6 +51,9 @@ class Plant {
   final DateTime? statusDate;
   final String? statusNote;
 
+  // Taille : tous les N ans (1 = chaque année, 0 = jamais). Base v11.
+  final int pruneEveryYears;
+
   Plant({
     required this.id,
     required this.name,
@@ -81,6 +84,7 @@ class Plant {
     this.status = PlantStatus.alive,
     this.statusDate,
     this.statusNote,
+    this.pruneEveryYears = 1,
   });
 
   /// La plante n'est plus suivie (morte, donnée, culture terminée).
@@ -205,6 +209,7 @@ class Plant {
     PlantStatus? status,
     DateTime? statusDate,
     String? statusNote,
+    int? pruneEveryYears,
   }) {
     return Plant(
       id: id,
@@ -236,6 +241,7 @@ class Plant {
       status: status ?? this.status,
       statusDate: statusDate ?? this.statusDate,
       statusNote: statusNote ?? this.statusNote,
+      pruneEveryYears: pruneEveryYears ?? this.pruneEveryYears,
     );
   }
 
@@ -276,6 +282,8 @@ class Plant {
       status: PlantStatus.fromCode(map['status']),
       statusDate: map['status_date'] != null ? DateTime.tryParse(map['status_date']) : null,
       statusNote: map['status_note'],
+      // Mapping V11
+      pruneEveryYears: map['prune_every'] ?? 1,
     );
   }
 
@@ -315,6 +323,8 @@ class Plant {
       'status': status.code,
       'status_date': statusDate?.toIso8601String(),
       'status_note': statusNote,
+      // Mapping V11
+      'prune_every': pruneEveryYears,
     };
   }
 }

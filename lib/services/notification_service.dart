@@ -112,9 +112,11 @@ class NotificationService {
   Future<DailyDigest> digestFor(DateTime day, {bool forceMonthTasks = false}) async {
     final prefs = PreferencesService();
     final plants = await DatabaseService().getPlants();
+    final lastDone = await DatabaseService().getLastEventDates();
     return buildDigest(
       plants,
       day,
+      lastDone: lastDone,
       water: await prefs.getBool(PreferencesService.keyNotifyWater),
       fertilizer: await prefs.getBool(PreferencesService.keyNotifyFertilizer),
       repot: await prefs.getBool(PreferencesService.keyNotifyRepot),
@@ -136,6 +138,7 @@ class NotificationService {
     final repot = await prefs.getBool(PreferencesService.keyNotifyRepot);
     final time = await prefs.getNotificationTime();
     final plants = await DatabaseService().getPlants();
+    final lastDone = await DatabaseService().getLastEventDates();
 
     final now = tz.TZDateTime.now(tz.local);
     var count = 0;
@@ -144,7 +147,7 @@ class NotificationService {
       final at = tz.TZDateTime(tz.local, day.year, day.month, day.day, time.hour, time.minute);
       if (!at.isAfter(now)) continue; // Heure du jour déjà passée
 
-      final digest = buildDigest(plants, day, water: water, fertilizer: fertilizer, repot: repot);
+      final digest = buildDigest(plants, day, water: water, fertilizer: fertilizer, repot: repot, lastDone: lastDone);
       if (digest.isEmpty) continue;
 
       await flutterLocalNotificationsPlugin.zonedSchedule(

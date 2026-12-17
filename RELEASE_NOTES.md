@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.6.0 - "Calendrier"
+
+Bouton « Fait » sur les tâches, taille tous les N ans, vue Année corrigée, toutes les tâches
+dans la vue Semaine. Détails : `docs/releases/v2.6.0.md`.
+
 ### v2.5.0 - "Résumé du jour"
 
 Une seule notification par jour regroupe arrosages, engrais, rempotages et tâches du mois ;
