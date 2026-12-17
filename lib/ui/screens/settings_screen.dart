@@ -105,7 +105,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           ListTile(
             leading: const Icon(Icons.access_time),
-            title: const Text("Heure des rappels"),
+            title: const Text("Heure du résumé quotidien"),
             subtitle: Text(_notifTime.format(context)), // Variable à créer dans le State
             onTap: () async {
               final picked = await showTimePicker(
@@ -121,6 +121,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Reprogrammation des rappels...")));
                 }
                 await NotificationService().rescheduleAll();
+              }
+            },
+          ),
+
+          ListTile(
+            leading: const Icon(Icons.notifications_active_outlined),
+            title: const Text("Voir le résumé d'aujourd'hui"),
+            subtitle: const Text("Une seule notification par jour regroupe tous les soins"),
+            onTap: () async {
+              final shown = await NotificationService().showTodayNow();
+              if (!shown && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text("Rien à faire aujourd'hui : pas de notification 🌿")),
+                );
               }
             },
           ),

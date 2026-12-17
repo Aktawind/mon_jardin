@@ -11,6 +11,7 @@ import '../models/plant.dart';
 import 'preferences_service.dart';
 import 'package:flutter/material.dart';
 import '../data/database_service.dart';
+import 'daily_digest.dart';
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
@@ -44,7 +45,13 @@ class NotificationService {
       iOS: initializationSettingsDarwin,
     );
 
-    await flutterLocalNotificationsPlugin.initialize(initializationSettings);
+    await flutterLocalNotificationsPlugin.initialize(
+      initializationSettings,
+      // Notification touchée pendant que l'application tourne
+      onDidReceiveNotificationResponse: (response) {
+        if (response.payload == digestPayload) onDigestTapped?.call();
+      },
+    );
   }
 
   Future<void> requestPermissions() async {
@@ -55,143 +62,140 @@ class NotificationService {
     await androidImplementation?.requestNotificationsPermission();
   }
 
-  // Méthode principale à appeler de partout
-  Future<void> scheduleAllNotifications(Plant plant) async {
-    // On repart de zéro pour cette plante : un suivi désactivé ne doit plus sonner.
-    await cancelAllNotifications(plant);
-    if (plant.isArchived) return; // Morte, donnée, culture terminée : plus de rappels
-    await _scheduleWater(plant);
-    await _scheduleFertilizer(plant);
-    await _scheduleRepot(plant);
-  }
+  // --- RÉSUMÉ QUOTIDIEN (2.5) ---
+  // Une seule notification par jour, à l'heure choisie, qui regroupe tous les soins.
+  // L'application ne tourne pas en arrière-plan : on prépare d'avance les résumés des
+  // prochains jours, et on les recalcule à chaque changement (arrosage, fiche, réglages,
+  // ouverture de l'application).
 
-  // 1. ARROSAGE
-  Future<void> _scheduleWater(Plant plant) async {
-    final prefs = PreferencesService();
-    if (!plant.trackWatering || plant.lifecycleStage == 'seed') return;
-    if (!await prefs.getBool(PreferencesService.keyNotifyWater)) return;
+  static const int digestDays = 14;
+  static const int _digestBaseId = 7000;
+  static const String digestPayload = 'digest';
 
-    final nextDate = plant.nextWateringDate;
-    if (_isDateInPast(nextDate)) return;
+  /// Appelée quand on touche la notification (ouvre l'écran « Aujourd'hui »).
+  VoidCallback? onDigestTapped;
 
-    await _scheduleSpecific(
-      plant: plant,
-      typeKey: 'water', // Pour l'ID unique
-      title: 'Rappel d\'arrosage 💧',
-      body: '${plant.displayName} a besoin d\'eau.',
-      date: nextDate,
-    );
-  }
+  // Une seule reprogrammation à la fois ; les demandes reçues pendant ce temps sont regroupées.
+  Future<void>? _running;
+  bool _again = false;
 
-  // 2. ENGRAIS
-  Future<void> _scheduleFertilizer(Plant plant) async {
-    // Si la plante n'a pas besoin d'engrais (freq = 0), on sort
-    if (plant.fertilizerFreq <= 0 || !plant.trackFertilizer) return;
+  // Appelée partout où une plante change : on recalcule le résumé des prochains jours.
+  Future<void> scheduleAllNotifications(Plant plant) => rescheduleAll();
 
-    final prefs = PreferencesService();
-    if (!await prefs.getBool(PreferencesService.keyNotifyFertilizer)) return;
+  // Plante supprimée ou archivée : elle disparaît des prochains résumés.
+  Future<void> cancelAllNotifications(Plant plant) => rescheduleAll();
 
-    final nextDate = plant.nextFertilizingDate;
-    if (_isDateInPast(nextDate)) return;
-
-    await _scheduleSpecific(
-      plant: plant,
-      typeKey: 'fert',
-      title: 'Rappel de fertilisation 🌱',
-      body: 'C\'est l\'heure de l\'engrais pour ${plant.displayName}.',
-      date: nextDate,
-    );
-  }
-
-  // 3. REMPOTAGE
-  Future<void> _scheduleRepot(Plant plant) async {
-    if (plant.repottingFreq <= 0 || !plant.trackRepotting) return;
-
-    final prefs = PreferencesService();
-    if (!await prefs.getBool(PreferencesService.keyNotifyRepot)) return;
-
-    final nextDate = plant.nextRepottingDate;
-    if (_isDateInPast(nextDate)) return;
-
-    await _scheduleSpecific(
-      plant: plant,
-      typeKey: 'repot',
-      title: 'Rappel de rempotage 🪴',
-      body: 'Pensez à rempoter ${plant.displayName} cette année.',
-      date: nextDate,
-    );
-  }
-
-  // Méthode générique pour programmer
-  Future<void> _scheduleSpecific({
-    required Plant plant,
-    required String typeKey, // 'water', 'fert', 'repot'
-    required String title,
-    required String body,
-    required DateTime date,
-  }) async {
-    
-    // ASTUCE : On combine l'ID de la plante et le type pour avoir un ID unique par action
-    // ex: "uuid-de-la-plante_water" -> HashCode 12345
-    // ex: "uuid-de-la-plante_fert"  -> HashCode 67890
-    final uniqueId = '${plant.id}_$typeKey'.hashCode;
-    final time = await PreferencesService().getNotificationTime();
-
-
-    // On fixe l'heure à 9h00 du matin
-    var scheduledDate = tz.TZDateTime(
-      tz.local,
-      date.year,
-      date.month,
-      date.day,
-      time.hour, 
-      time.minute,
-    );
-
-    await flutterLocalNotificationsPlugin.zonedSchedule(
-      uniqueId,
-      title,
-      body,
-      scheduledDate,
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'care_channel', 
-          'Soin des plantes',
-          channelDescription: 'Notifications d\'entretien',
-          importance: Importance.max,
-          priority: Priority.high,
-        ),
-        iOS: DarwinNotificationDetails(),
-      ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
-    );
-    
-    debugPrint("PROGRAMMÉ ($typeKey) pour ${plant.displayName} le $scheduledDate");
-  }
-
-  // Annuler TOUTES les notifs d'une plante (quand on la supprime)
-  Future<void> cancelAllNotifications(Plant plant) async {
-    await flutterLocalNotificationsPlugin.cancel('${plant.id}_water'.hashCode);
-    await flutterLocalNotificationsPlugin.cancel('${plant.id}_fert'.hashCode);
-    await flutterLocalNotificationsPlugin.cancel('${plant.id}_repot'.hashCode);
-  }
-
-  bool _isDateInPast(DateTime date) {
-    return date.isBefore(DateTime.now());
-  }
-
-  // Reprogramme TOUTES les plantes (lourd mais nécessaire après un changement d'heure)
   Future<void> rescheduleAll() async {
-    final plants = await DatabaseService().getPlants();
-    
-    // On annule tout d'abord pour être propre
-    await flutterLocalNotificationsPlugin.cancelAll();
-
-    for (var plant in plants) {
-      await scheduleAllNotifications(plant);
+    if (_running != null) {
+      _again = true;
+      return _running;
     }
-    debugPrint("Toutes les notifications ont été reprogrammées.");
+    _running = _rescheduleLoop();
+    try {
+      await _running;
+    } finally {
+      _running = null;
+    }
+  }
+
+  Future<void> _rescheduleLoop() async {
+    do {
+      _again = false;
+      try {
+        await _scheduleDigests();
+      } catch (e) {
+        debugPrint("Programmation des rappels impossible : $e");
+      }
+    } while (_again);
+  }
+
+  Future<DailyDigest> digestFor(DateTime day, {bool forceMonthTasks = false}) async {
+    final prefs = PreferencesService();
+    final plants = await DatabaseService().getPlants();
+    return buildDigest(
+      plants,
+      day,
+      water: await prefs.getBool(PreferencesService.keyNotifyWater),
+      fertilizer: await prefs.getBool(PreferencesService.keyNotifyFertilizer),
+      repot: await prefs.getBool(PreferencesService.keyNotifyRepot),
+      forceMonthTasks: forceMonthTasks,
+    );
+  }
+
+  Future<void> _scheduleDigests() async {
+    // On n'annule que les rappels en attente : une notification déjà affichée reste visible.
+    // (Retire aussi les anciens rappels plante par plante des versions précédentes.)
+    final pending = await flutterLocalNotificationsPlugin.pendingNotificationRequests();
+    for (final request in pending) {
+      await flutterLocalNotificationsPlugin.cancel(request.id);
+    }
+
+    final prefs = PreferencesService();
+    final water = await prefs.getBool(PreferencesService.keyNotifyWater);
+    final fertilizer = await prefs.getBool(PreferencesService.keyNotifyFertilizer);
+    final repot = await prefs.getBool(PreferencesService.keyNotifyRepot);
+    final time = await prefs.getNotificationTime();
+    final plants = await DatabaseService().getPlants();
+
+    final now = tz.TZDateTime.now(tz.local);
+    var count = 0;
+    for (var i = 0; i < digestDays; i++) {
+      final day = DateTime(now.year, now.month, now.day + i);
+      final at = tz.TZDateTime(tz.local, day.year, day.month, day.day, time.hour, time.minute);
+      if (!at.isAfter(now)) continue; // Heure du jour déjà passée
+
+      final digest = buildDigest(plants, day, water: water, fertilizer: fertilizer, repot: repot);
+      if (digest.isEmpty) continue;
+
+      await flutterLocalNotificationsPlugin.zonedSchedule(
+        _digestBaseId + i,
+        digest.title,
+        digest.summary,
+        at,
+        _digestDetails(digest),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+        payload: digestPayload,
+      );
+      count++;
+    }
+    debugPrint("Résumés quotidiens programmés : $count");
+  }
+
+  NotificationDetails _digestDetails(DailyDigest digest) => NotificationDetails(
+        android: AndroidNotificationDetails(
+          'daily_digest',
+          'Résumé du jour',
+          channelDescription: 'Une notification par jour avec les soins à faire',
+          importance: Importance.high,
+          priority: Priority.high,
+          styleInformation: BigTextStyleInformation(
+            digest.lines.join('\n'),
+            contentTitle: digest.title,
+            summaryText: digest.lateCount > 0 ? "${digest.lateCount} en attente" : null,
+          ),
+        ),
+        iOS: const DarwinNotificationDetails(),
+      );
+
+  /// Paramètres → « Voir un exemple » : affiche tout de suite le résumé d'aujourd'hui.
+  Future<bool> showTodayNow() async {
+    final digest = await digestFor(DateTime.now(), forceMonthTasks: true);
+    if (digest.isEmpty) return false;
+    await flutterLocalNotificationsPlugin.show(
+      _digestBaseId - 1,
+      digest.title,
+      digest.summary,
+      _digestDetails(digest),
+      payload: digestPayload,
+    );
+    return true;
+  }
+
+  /// L'application a-t-elle été ouverte en touchant le résumé ?
+  Future<bool> launchedFromDigest() async {
+    final details = await flutterLocalNotificationsPlugin.getNotificationAppLaunchDetails();
+    return details?.didNotificationLaunchApp == true &&
+        details?.notificationResponse?.payload == digestPayload;
   }
 }

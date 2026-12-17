@@ -1,0 +1,159 @@
+/*
+* « Aujourd'hui » : les soins du jour, comme dans la notification quotidienne.
+* S'ouvre en touchant la notification, ou depuis le menu de gauche.
+*/
+
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import '../../data/database_service.dart';
+import '../../models/plant.dart';
+import '../../services/daily_digest.dart';
+import '../../services/notification_service.dart';
+import '../../services/photo_storage.dart';
+import '../common/main_drawer.dart';
+import 'plant_detail_screen.dart';
+
+class TodayScreen extends StatefulWidget {
+  const TodayScreen({super.key});
+
+  @override
+  State<TodayScreen> createState() => _TodayScreenState();
+}
+
+class _TodayScreenState extends State<TodayScreen> {
+  DailyDigest? _digest;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final digest = await NotificationService().digestFor(DateTime.now(), forceMonthTasks: true);
+    if (mounted) setState(() => _digest = digest);
+  }
+
+  Future<void> _water(Plant plant) async {
+    await DatabaseService().updatePlantWatering(plant.id);
+    await NotificationService().rescheduleAll();
+    await _load();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("${plant.displayName} a été arrosée ! 💧")),
+    );
+  }
+
+  Future<void> _open(Plant plant) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => PlantDetailScreen(plant: plant)));
+    await _load(); // Soins faits depuis la fiche
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final digest = _digest;
+    final canPop = Navigator.of(context).canPop();
+    return Scaffold(
+      // Ouvert depuis la notification : bouton retour ; depuis le menu : menu de gauche
+      drawer: canPop ? null : const MainDrawer(currentIndex: 7),
+      appBar: AppBar(
+        title: Text("Aujourd'hui, ${DateFormat('EEEE d MMMM', 'fr_FR').format(DateTime.now())}"),
+      ),
+      body: digest == null
+          ? const Center(child: CircularProgressIndicator())
+          : RefreshIndicator(
+              onRefresh: _load,
+              child: digest.isEmpty ? _buildEmpty() : _buildList(digest),
+            ),
+    );
+  }
+
+  Widget _buildEmpty() {
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      children: [
+        const SizedBox(height: 120),
+        Icon(Icons.spa, size: 64, color: Colors.green[200]),
+        const SizedBox(height: 16),
+        Text(
+          "Rien à faire aujourd'hui 🌿",
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildList(DailyDigest digest) {
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.only(bottom: 24),
+      children: [
+        if (digest.water.isNotEmpty) ...[
+          _section(Icons.water_drop, Colors.blue, "Arroser"),
+          for (final entry in digest.water)
+            _tile(entry, trailing: IconButton(
+              icon: Icon(Icons.water_drop, color: Theme.of(context).colorScheme.primary, size: 30),
+              tooltip: "Arroser",
+              onPressed: () => _water(entry.plant),
+            )),
+        ],
+        if (digest.fertilizer.isNotEmpty) ...[
+          _section(Icons.science, Colors.purple, "Engrais"),
+          for (final entry in digest.fertilizer) _tile(entry),
+        ],
+        if (digest.repot.isNotEmpty) ...[
+          _section(Icons.change_circle, Colors.orange, "Rempoter"),
+          for (final entry in digest.repot) _tile(entry),
+        ],
+        if (digest.monthTasks.isNotEmpty) ...[
+          _section(Icons.calendar_month, Colors.green, "Ce mois-ci"),
+          for (final task in digest.monthTasks)
+            ListTile(
+              leading: _avatar(task.plant),
+              title: Text(task.plant.displayName),
+              subtitle: Text("${_capitalize(monthTaskVerb(task.type))} · ${task.subtitle}"),
+              onTap: () => _open(task.plant),
+            ),
+        ],
+      ],
+    );
+  }
+
+  Widget _section(IconData icon, MaterialColor color, String title) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: color[400]),
+          const SizedBox(width: 8),
+          Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: color[700])),
+        ],
+      ),
+    );
+  }
+
+  Widget _tile(DigestEntry entry, {Widget? trailing}) {
+    final late = entry.daysLate;
+    return ListTile(
+      leading: _avatar(entry.plant),
+      title: Text(entry.plant.displayName, style: const TextStyle(fontWeight: FontWeight.bold)),
+      subtitle: Text(
+        late == 0 ? "Prévu aujourd'hui" : "En retard de $late j",
+        style: TextStyle(color: late > 0 ? Colors.red[700] : Colors.grey[600]),
+      ),
+      trailing: trailing ?? const Icon(Icons.chevron_right),
+      onTap: () => _open(entry.plant),
+    );
+  }
+
+  Widget _avatar(Plant plant) => CircleAvatar(
+        backgroundColor: Colors.green[50],
+        backgroundImage: plant.photoPath != null
+            ? ResizeImage(FileImage(PhotoStorage.file(plant.photoPath!)), width: 120)
+            : null,
+        child: plant.photoPath == null ? Icon(Icons.spa, color: Colors.green[300]) : null,
+      );
+
+  static String _capitalize(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+}

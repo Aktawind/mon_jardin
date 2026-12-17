@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.5.0 - "Résumé du jour"
+
+Une seule notification par jour regroupe arrosages, engrais, rempotages et tâches du mois ;
+nouvel écran « Aujourd'hui ». Détails : `docs/releases/v2.5.0.md`.
+
 ### v2.4.0 - "Souvenirs"
 
 Fin de vie d'une plante (morte, donnée, culture terminée) avec date et note ; écran « Souvenirs » ;
