@@ -5,8 +5,12 @@ import 'data/database_service.dart';
 import 'services/notification_service.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'services/encyclopedia_service.dart';
+import 'services/share_receiver.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'ui/screens/my_plants_screen.dart';
+
+// Permet d'ouvrir un écran hors d'un widget (ex : photo partagée depuis la galerie)
+final navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,6 +34,9 @@ void main() async {
 
   runApp(const MyApp());
 
+  // Photos partagées depuis la galerie (« Partager → Sève »)
+  unawaited(ShareReceiver.start(navigatorKey));
+
   // Entretien en arrière-plan (ne retarde pas l'affichage) :
   // lignes orphelines des anciennes versions, et rappels recalculés
   // (un suivi désactivé ne doit plus sonner).
@@ -51,6 +58,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false, // Enlève le bandeau "Debug"
       title: 'Sève',
 

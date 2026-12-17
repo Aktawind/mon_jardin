@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.3.2 - "Partager vers Sève"
+
+Depuis la galerie : Partager → Sève → choisir la plante, la photo rejoint son album.
+Détails : `docs/releases/v2.3.2.md`.
+
 ### v2.3.1 - "Accueil, retouches"
 
 Filtres rangés dans un menu discret ; le clavier ne s'ouvre plus tout seul en revenant sur

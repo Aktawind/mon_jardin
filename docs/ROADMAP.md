@@ -79,6 +79,7 @@ qu'une fois la nouvelle vérifiée.
 - Filtres par onglet, dans un menu discret (2.3.1) : « À arroser », pièces / zones, étape du potager.
 - Chaque carte affiche la pièce, l'espèce, l'étape (potager) et quand arroser.
 - Tirer vers le bas pour rafraîchir la liste.
+- 2.3.2 : « Partager → Sève » depuis la galerie, pour ajouter une ou plusieurs photos à une plante.
 
 ## 2.4 — Cimetière et fin de culture
 - Statut de plante : vivante, morte, donnée, culture terminée ; avec date et note.
