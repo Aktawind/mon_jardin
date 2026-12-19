@@ -66,6 +66,13 @@ Future<void> _maintenance(DatabaseService db, NotificationService notifications)
   }
 }
 
+/// Android 15+ dessine l'appli sous la barre de navigation (boutons ou geste) :
+/// on garde tout le contenu au-dessus, sur tous les écrans.
+Widget appFrame(BuildContext context, Widget? child) => ColoredBox(
+      color: Theme.of(context).colorScheme.surface,
+      child: SafeArea(top: false, left: false, right: false, child: child ?? const SizedBox.shrink()),
+    );
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -73,6 +80,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       navigatorKey: navigatorKey,
+      builder: appFrame,
       debugShowCheckedModeBanner: false, // Enlève le bandeau "Debug"
       title: 'Sève',
 

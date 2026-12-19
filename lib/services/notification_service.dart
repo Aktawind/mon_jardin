@@ -109,7 +109,7 @@ class NotificationService {
     } while (_again);
   }
 
-  Future<DailyDigest> digestFor(DateTime day, {bool forceMonthTasks = false}) async {
+  Future<DailyDigest> digestFor(DateTime day, {bool full = false}) async {
     final prefs = PreferencesService();
     final plants = await DatabaseService().getPlants();
     final lastDone = await DatabaseService().getLastEventDates();
@@ -120,7 +120,7 @@ class NotificationService {
       water: await prefs.getBool(PreferencesService.keyNotifyWater),
       fertilizer: await prefs.getBool(PreferencesService.keyNotifyFertilizer),
       repot: await prefs.getBool(PreferencesService.keyNotifyRepot),
-      forceMonthTasks: forceMonthTasks,
+      full: full,
     );
   }
 
@@ -183,7 +183,7 @@ class NotificationService {
 
   /// Paramètres → « Voir un exemple » : affiche tout de suite le résumé d'aujourd'hui.
   Future<bool> showTodayNow() async {
-    final digest = await digestFor(DateTime.now(), forceMonthTasks: true);
+    final digest = await digestFor(DateTime.now(), full: true);
     if (digest.isEmpty) return false;
     await flutterLocalNotificationsPlugin.show(
       _digestBaseId - 1,

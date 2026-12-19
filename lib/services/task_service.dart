@@ -60,6 +60,69 @@ class TaskService {
     return lastDone.isBefore(DateTime(start.year - (everyYears - 1), start.month));
   }
 
+  // --- SOINS DATÉS, RAMENÉS À LEUR SAISON ---
+  //
+  // Une action ratée ne se fait pas n'importe quand : une fois sa période passée,
+  // elle attend la suivante au lieu de s'accumuler en retard.
+
+  static DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  /// Première occurrence d'une période de [months] qui finit au plus tôt à [notBefore].
+  /// Renvoie (début, fin) de l'occurrence, ou null si [months] est vide.
+  static (DateTime, DateTime)? nextWindow(List<int> months, DateTime notBefore) {
+    final runs = monthRuns(months);
+    if (runs.isEmpty) return null;
+    (DateTime, DateTime)? best;
+    for (var y = notBefore.year - 1; y <= notBefore.year + 1; y++) {
+      for (final run in runs) {
+        final start = DateTime(y, run.first);
+        final end = DateTime(y, run.first + run.length, 0); // Dernier jour
+        if (end.isBefore(_dateOnly(notBefore))) continue;
+        if (best == null || start.isBefore(best.$1)) best = (start, end);
+      }
+    }
+    return best;
+  }
+
+  /// Date à partir de laquelle l'engrais est à donner, s'il est à donner [today] ; sinon null.
+  /// Pendant le repos de la plante, rien ; un engrais raté avant le repos reprend au réveil.
+  static DateTime? fertilizerDue(Plant plant, DateTime today) {
+    if (!plant.trackFertilizer || plant.fertilizerFreq <= 0) return null;
+    final day = _dateOnly(today);
+    final next = _dateOnly(plant.nextFertilizingDate);
+    if (next.isAfter(day)) return null;
+    final rest = EncyclopediaService().getData(plant.species)?.winteringMonths ?? const <int>[];
+    if (rest.isEmpty) return next;
+    if (rest.contains(day.month)) return null; // Au repos
+    final growth = [for (var m = 1; m <= 12; m++) if (!rest.contains(m)) m];
+    final run = runContaining(growth, day.month)!;
+    final start = runStart(run, day.month, day.year);
+    return next.isBefore(start) ? start : next;
+  }
+
+  /// Date à partir de laquelle le rempotage est à faire, s'il est à faire [today] ; sinon null.
+  /// Seulement pendant la période conseillée : raté, il attend la période suivante.
+  static DateTime? repotDue(Plant plant, DateTime today) {
+    if (!plant.trackRepotting || plant.repottingFreq <= 0) return null;
+    final day = _dateOnly(today);
+    final next = _dateOnly(plant.nextRepottingDate);
+    if (next.isAfter(day)) return null;
+    final window = repotWindow(plant, day);
+    if (window == null) return next; // Pas de période conseillée : à la date calculée
+    if (window.$1.isAfter(day)) return null; // Prochaine période pas encore commencée
+    return next.isBefore(window.$1) ? window.$1 : next;
+  }
+
+  /// Période (début, fin) où le prochain rempotage est à faire, vu depuis [today] ;
+  /// null si l'espèce n'a pas de période conseillée.
+  static (DateTime, DateTime)? repotWindow(Plant plant, DateTime today) {
+    final months = EncyclopediaService().getData(plant.species)?.repottingMonths ?? const <int>[];
+    if (months.isEmpty || months.length == 12) return null;
+    final next = _dateOnly(plant.nextRepottingDate);
+    final day = _dateOnly(today);
+    return nextWindow(months, next.isAfter(day) ? next : day);
+  }
+
   static DateTime? _last(LastDone lastDone, Plant plant, String type) => lastDone[plant.id]?[type];
 
   static const List<String> _monthNames = [
@@ -115,10 +178,11 @@ class TaskService {
         tasks.add(CalendarTask(plant: plant, type: TaskType.prune, title: "Taille", subtitle: periodText(prune)));
       }
 
-      // Période de rempotage : seulement si le rempotage est dû (fréquence de la plante)
-      if (plant.trackRepotting && plant.repottingFreq > 0 && !plant.nextRepottingDate.isAfter(endOfMonth)) {
+      // Période de rempotage : celle où le prochain rempotage tombe (une période ratée ne compte plus)
+      if (plant.trackRepotting && plant.repottingFreq > 0) {
         final run = runContaining(data.repottingMonths, month);
-        if (run != null) {
+        final window = repotWindow(plant, _today());
+        if (run != null && window != null && !window.$1.isAfter(endOfMonth) && !window.$2.isBefore(DateTime(year, month))) {
           tasks.add(CalendarTask(plant: plant, type: TaskType.repot, title: "Rempotage", subtitle: periodText(run)));
         }
       }
@@ -158,6 +222,7 @@ class TaskService {
       if (plant.trackRepotting &&
           plant.repottingFreq > 0 &&
           !seasonalRepot.contains(plant.id) &&
+          repotWindow(plant, _today()) == null &&
           _inMonth(plant.nextRepottingDate, month, year)) {
         tasks.add(CalendarTask(
           plant: plant,
@@ -210,22 +275,26 @@ class TaskService {
           specificDate: plant.nextWateringDate,
         ));
       }
-      if (plant.trackFertilizer && plant.fertilizerFreq > 0 && dueOn(plant.nextFertilizingDate)) {
+      // Engrais et rempotage : aujourd'hui, selon la saison (un retard d'avant le repos ou
+      // d'une période passée ne compte plus) ; les autres jours, à la date prévue
+      final fert = isToday ? fertilizerDue(plant, day) : (dueOn(plant.nextFertilizingDate) && plant.trackFertilizer && plant.fertilizerFreq > 0 ? plant.nextFertilizingDate : null);
+      if (fert != null) {
         tasks.add(CalendarTask(
           plant: plant,
           type: TaskType.fertilizer,
           title: "Engrais",
-          subtitle: isToday ? when(plant.nextFertilizingDate) : "Prévu ce jour",
-          specificDate: plant.nextFertilizingDate,
+          subtitle: isToday ? when(fert) : "Prévu ce jour",
+          specificDate: fert,
         ));
       }
-      if (plant.trackRepotting && plant.repottingFreq > 0 && dueOn(plant.nextRepottingDate)) {
+      final repot = isToday ? repotDue(plant, day) : (dueOn(plant.nextRepottingDate) && repotWindow(plant, now) == null && plant.trackRepotting && plant.repottingFreq > 0 ? plant.nextRepottingDate : null);
+      if (repot != null) {
         tasks.add(CalendarTask(
           plant: plant,
           type: TaskType.repot,
           title: "Rempotage",
-          subtitle: isToday ? when(plant.nextRepottingDate) : "Prévu ce jour",
-          specificDate: plant.nextRepottingDate,
+          subtitle: isToday ? when(repot) : "Prévu ce jour",
+          specificDate: repot,
         ));
       }
     }
@@ -262,13 +331,10 @@ class TaskService {
       // Rempotage : l'année où il est dû, à la période conseillée (ou au mois calculé)
       if (plant.trackRepotting && plant.repottingFreq > 0) {
         final next = plant.nextRepottingDate;
-        if (data.repottingMonths.isNotEmpty) {
-          final currentYear = DateTime.now().year;
-          addRuns(plant, data.repottingMonths, TaskType.repot, "Rempotage", due: (run, start) {
-            final runEnd = DateTime(year, run.first + run.length, 0);
-            // Dû cette année-là ; un retard des années passées s'affiche sur l'année en cours
-            return !next.isAfter(runEnd) && (next.year == year || (next.year < year && year == currentYear));
-          });
+        final window = repotWindow(plant, _today());
+        if (window != null) {
+          // La période où il tombe (une période déjà passée ne compte plus)
+          addRuns(plant, data.repottingMonths, TaskType.repot, "Rempotage", due: (run, start) => start == window.$1);
         } else if (next.year == year) {
           yearMap[next.month]!.add(CalendarTask(plant: plant, type: TaskType.repot, title: "Rempotage", subtitle: "Prévu ce mois-ci"));
         }
@@ -316,6 +382,8 @@ class TaskService {
     }
     return overdue;
   }
+
+  static DateTime _today() => _dateOnly(DateTime.now());
 
   bool isSameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
 

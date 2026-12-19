@@ -22,7 +22,8 @@
       5
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -31,7 +32,7 @@
       2
     ],
     "soil": "Terreau riche et drainant",
-    "pruning": "Couper les feuilles jaunies/sèches.",
+    "pruning": "Couper les feuilles jaunies au fur et à mesure ; au printemps, raccourcir les tiges trop longues si besoin.",
     "care": "Pratiquez un arrosage régulier mais modéré.",
     "general": "Le Monstera est une plante tropicale grimpante, très appréciée pour son feuillage décoratif perforé et sa croissance rapide.",
     "esthetic": "foliage",
@@ -143,7 +144,8 @@
       5
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -222,6 +224,8 @@
       5
     ],
     "pruning_months": [
+      4,
+      5,
       6
     ],
     "wintering_months": [
@@ -302,8 +306,8 @@
       5
     ],
     "pruning_months": [
-      2,
-      8
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -312,7 +316,7 @@
       2
     ],
     "soil": "Terreau pour plantes vertes, léger et drainant",
-    "pruning": "Aucune taille n’est indispensable, mais vous pouvez tailler 1 à 2 fois par an pour maîtriser sa hauteur.",
+    "pruning": "Aucune taille n'est indispensable ; au printemps, vous pouvez la rabattre pour maîtriser sa hauteur.",
     "care": "Arrosez lorsque la terre est sèche en surface, sans excès.",
     "general": "Le ficus elastica est une plante d’intérieur appréciée pour son feuillage épais et brillant, originaire d’Asie du Sud-Est.",
     "esthetic": "foliage",
@@ -385,8 +389,8 @@
       5
     ],
     "pruning_months": [
-      2,
-      8
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -395,7 +399,7 @@
       2
     ],
     "soil": "Terreau pour plantes vertes d’intérieur bien drainant (avec un peu de perlite ou de billes d’argile)",
-    "pruning": "Couper les feuilles jaunies/sèches et tailler légèrement les extrémités pour favoriser la ramification.",
+    "pruning": "Au printemps, tailler légèrement les extrémités pour favoriser la ramification ; couper les feuilles sèches au fur et à mesure.",
     "care": "Arrosez lorsque la terre est sèche en surface, en évitant l'excès d'eau stagnante.",
     "general": "Le ficus lyrata est une plante d’intérieur appréciée pour son feuillage vert, coriace et brillant, et il a besoin d'humidité ambiante.",
     "esthetic": "foliage",
@@ -426,7 +430,8 @@
       5
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -435,7 +440,7 @@
       2
     ],
     "soil": "Terreau drainant",
-    "pruning": "Couper les feuilles jaunies/sèches.",
+    "pruning": "Couper les feuilles sèches au fur et à mesure ; au printemps, rabattre la tige si elle est trop haute.",
     "care": "Arrosez quand la surface est sèche sur 2–3 cm.",
     "general": "Plante d’intérieur graphique et robuste, le dragonnier s’adapte très bien aux logements contemporains.",
     "esthetic": "foliage",
@@ -552,20 +557,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -803,7 +795,10 @@
     "repotting_months": [
       3
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      3,
+      4
+    ],
     "wintering_months": [
       11,
       12,
@@ -811,7 +806,7 @@
       2
     ],
     "soil": "Plante fleuries ou mélange de feuilles et de terreau",
-    "pruning": "Supprimez les fleurs fanées et taillez régulièrement pour une belle forme compacte.",
+    "pruning": "Au printemps, taillez pour garder une forme compacte ; supprimez les fleurs fanées au fur et à mesure.",
     "care": "Arrosez lorsque la terre est sèche en surface, maintenez légèrement humide.",
     "general": "Le Tamaya est une forme cultivée de Begonia maculata, avec un feuillage spectaculaire et une floraison généreuse.",
     "esthetic": "flowering",
@@ -900,20 +895,7 @@
       5,
       6
     ],
-    "pruning_months": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -954,7 +936,9 @@
       9,
       10
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      5
+    ],
     "wintering_months": [
       11,
       12,
@@ -962,7 +946,7 @@
       2
     ],
     "soil": "Terreau léger, bien drainé",
-    "pruning": "Pincer légèrement les extrémités des tiges après la floraison",
+    "pruning": "Après la floraison, pincer légèrement les extrémités des tiges.",
     "care": "Laisser sécher le substrat entre deux apports d'eau",
     "general": "Le kalanchoé est une plante grasse d'intérieur, facile et colorée, très florifère.",
     "esthetic": "flowering",
@@ -1092,11 +1076,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      1,
-      2,
-      3
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -1174,7 +1154,8 @@
       3
     ],
     "pruning_months": [
-      1
+      1,
+      2
     ],
     "wintering_months": [],
     "soil": "Utiliser un terreau léger comme ceux préconisés pour les plantes cactées.",
@@ -1250,20 +1231,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -1302,7 +1270,8 @@
       5
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -1392,7 +1361,10 @@
     "repotting_months": [
       3
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      3,
+      4
+    ],
     "wintering_months": [
       11,
       12,
@@ -1400,7 +1372,7 @@
       2
     ],
     "soil": "Mélange 1/3 terreau plantes vertes + 2/3 terre de bruyère, complété de vermiculite ou perlite.",
-    "pruning": "Pincez les jeunes tiges pour ramifier et limiter la hauteur.",
+    "pruning": "Au printemps, pincez les jeunes tiges pour ramifier et limiter la hauteur.",
     "care": "Gardez le substrat légèrement humide, évitez l'air trop sec.",
     "general": "Coffea arabica est un arbuste ornemental d'intérieur, originaire d'Afrique de l'Est, qui peut produire des cerises contenant des grains de café.",
     "esthetic": "flowering",
@@ -1433,7 +1405,10 @@
       5,
       6
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      3,
+      4
+    ],
     "wintering_months": [
       11,
       12,
@@ -1441,7 +1416,7 @@
       2
     ],
     "soil": "Terreau ordinaire, bien drainé.",
-    "pruning": "Rabattez les tiges lorsqu'elles sont dépouillées.",
+    "pruning": "Au printemps, quand les bractées sont tombées, rabattez les tiges de moitié.",
     "care": "Arrosez régulièrement en laissant le substrat sécher entre deux arrosages.",
     "general": "Le poinsettia est une plante d'intérieur populaire pendant les fêtes, connue pour ses bractées colorées.",
     "esthetic": "foliage",
@@ -1507,10 +1482,7 @@
     "repotting_months": [
       3
     ],
-    "pruning_months": [
-      1,
-      2
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -1548,11 +1520,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      3,
-      4,
-      5
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -1590,20 +1558,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -1681,7 +1636,10 @@
     "repotting_months": [
       3
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      3,
+      4
+    ],
     "wintering_months": [
       11,
       12,
@@ -1689,7 +1647,7 @@
       2
     ],
     "soil": "préférer les sols légers (type terreau allégé d'un quart de sable de rivière) mais frais",
-    "pruning": "coupez juste au-dessus d'une belle feuille les tiges devenues trop longues",
+    "pruning": "Au printemps, coupez juste au-dessus d'une belle feuille les tiges devenues trop longues.",
     "care": "arrosez régulièrement de manière à maintenir le substrat humide",
     "general": "plante décorative très répandue, robuste et peu exigeante, s'adapte à tous les milieux",
     "esthetic": "foliage",
@@ -1719,20 +1677,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -1771,7 +1716,8 @@
       5
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -1859,11 +1805,7 @@
     ],
     "flowering_months": [],
     "repotting_months": [],
-    "pruning_months": [
-      6,
-      7,
-      8
-    ],
+    "pruning_months": [],
     "wintering_months": [],
     "soil": "Plutôt léger et bien drainé",
     "pruning": "Retirer uniquement les feuilles abîmées ou malades.",
@@ -2022,12 +1964,9 @@
       6
     ],
     "harvest_months": [
-      5,
-      6,
       7,
       8,
-      9,
-      10
+      9
     ],
     "flowering_months": [],
     "repotting_months": [
@@ -2035,7 +1974,10 @@
       4,
       5
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      6,
+      7
+    ],
     "wintering_months": [],
     "soil": "Ordinaire mais bien drainé",
     "pruning": "Pincer au-dessus de la deuxième feuille et tailler les gourmands.",
@@ -2286,6 +2228,7 @@
     "harvest_months": [
       6,
       7,
+      8,
       9,
       10
     ],
@@ -2681,7 +2624,9 @@
       5
     ],
     "pruning_months": [
-      9
+      6,
+      7,
+      8
     ],
     "wintering_months": [],
     "soil": "Léger, riche, bien drainé",
@@ -2977,8 +2922,8 @@
       5
     ],
     "pruning_months": [
-      8,
-      3
+      5,
+      6
     ],
     "wintering_months": [
       11,
@@ -2987,7 +2932,7 @@
       2
     ],
     "soil": "terreau pour plantes aromatiques/potager, léger et drainé",
-    "pruning": "Rafraîchir légèrement la touffe après floraison, éviter de couper dans le vieux bois sec.",
+    "pruning": "Après la floraison, rafraîchir légèrement la touffe, sans couper dans le vieux bois sec.",
     "care": "Arrosez parcimonieusement, surtout la première année.",
     "general": "Le romarin est une plante aromatique résistante, utile en cuisine et facile à cultiver.",
     "esthetic": "foliage",
@@ -3476,9 +3421,8 @@
     "flowering_months": [],
     "repotting_months": [],
     "pruning_months": [
-      3,
-      4,
-      5
+      5,
+      6
     ],
     "wintering_months": [],
     "soil": "Riche et bien drainé",
@@ -3681,7 +3625,10 @@
       4,
       5
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      2,
+      3
+    ],
     "wintering_months": [
       11,
       12,
@@ -3689,7 +3636,7 @@
       2
     ],
     "soil": "Terreau spécial géraniums, bien drainé.",
-    "pruning": "Supprimez les fleurs fanées et les feuilles jaunies.",
+    "pruning": "En fin d'hiver, rabattre les tiges d'un tiers ; supprimez les fleurs fanées au fur et à mesure.",
     "care": "Arrosez régulièrement, surtout en plein soleil.",
     "general": "Le géranium est une plante vivace qui fleurit de mai jusqu'aux premières gelées.",
     "esthetic": "flowering",
@@ -3816,8 +3763,8 @@
       5
     ],
     "pruning_months": [
-      3,
-      4
+      8,
+      9
     ],
     "wintering_months": [
       11,
@@ -3826,7 +3773,7 @@
       2
     ],
     "soil": "Terre de jardin légère et drainée, moyennement fertile, plutôt calcaire",
-    "pruning": "Rabattre les pousses défleuries à 2 ou 3 cm de leur point de naissance.",
+    "pruning": "Après la floraison, rabattre les pousses défleuries à 2 ou 3 cm du feuillage, sans couper dans le vieux bois.",
     "care": "Désherbez soigneusement les jeunes plantations et arrosez seulement lorsque le sol est vraiment très sec.",
     "general": "La lavande est connue pour son parfum et ses propriétés apaisantes et antiseptiques.",
     "esthetic": "flowering",
@@ -3917,7 +3864,8 @@
       5
     ],
     "pruning_months": [
-      7
+      10,
+      11
     ],
     "wintering_months": [
       11,
@@ -3926,7 +3874,7 @@
       2
     ],
     "soil": "Terreau bien drainant",
-    "pruning": "Couper les feuilles jaunies/sèches.",
+    "pruning": "À l'automne, quand le feuillage jaunit, couper les tiges au ras du sol.",
     "care": "Évitez la chaleur et les rayons directs du soleil.",
     "general": "La pivoine est une fleur printanière délicate qui fleurit entre fin avril et début juin.",
     "esthetic": "flowering",
@@ -3964,9 +3912,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      5
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -4014,9 +3960,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      6
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -4065,9 +4009,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      9
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -4116,10 +4058,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      9,
-      10
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -4214,10 +4153,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      8,
-      9
-    ],
+    "pruning_months": [],
     "wintering_months": [],
     "soil": "Le sol doit être bien drainé et riche en matière organique.",
     "pruning": "Supprimez les fleurs fanées au fur et à mesure.",
@@ -4263,7 +4199,8 @@
       5
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -4313,7 +4250,7 @@
     ],
     "pruning_months": [
       3,
-      10
+      4
     ],
     "wintering_months": [
       11,
@@ -4322,7 +4259,7 @@
       2
     ],
     "soil": "Supporte tous types de sols, même légèrement calcaires ou argileux avec un bon drainage.",
-    "pruning": "Taille annuelle au printemps ou à l'automne pour densifier le feuillage.",
+    "pruning": "Une taille par an au printemps (mars-avril) pour densifier le feuillage ; une seconde, légère, est possible en septembre.",
     "care": "Arrosage inutile une fois installé, sauf en cas de sécheresse prolongée la première année.",
     "general": "Le laurier palme est un arbuste persistant idéal pour former des haies denses et protectrices.",
     "esthetic": "foliage",
@@ -4358,7 +4295,9 @@
       5
     ],
     "pruning_months": [
-      3,
+      5,
+      6,
+      9,
       10
     ],
     "wintering_months": [
@@ -4404,8 +4343,8 @@
       5
     ],
     "pruning_months": [
-      3,
-      8
+      8,
+      9
     ],
     "wintering_months": [
       11,
@@ -4414,7 +4353,7 @@
       2
     ],
     "soil": "Ordinaire, plutôt frais, bien drainé",
-    "pruning": "Tailler les thuyas de préférence à la fin de l'été ou au début du printemps.",
+    "pruning": "Une taille par an, de préférence fin août-septembre ; pour une haie, une taille légère en avril est possible.",
     "care": "Pensez à bien arroser la 1ère année suivant la plantation.",
     "general": "Le thuya est un conifère persistant, excellent brise-vue, résistant à la pollution.",
     "esthetic": "foliage",
@@ -4548,6 +4487,7 @@
       5
     ],
     "pruning_months": [
+      5,
       6
     ],
     "wintering_months": [
@@ -4596,6 +4536,7 @@
       3
     ],
     "pruning_months": [
+      2,
       3
     ],
     "wintering_months": [
@@ -4643,8 +4584,8 @@
       5
     ],
     "pruning_months": [
-      11,
-      2
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -4695,7 +4636,8 @@
       5
     ],
     "pruning_months": [
-      2
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -4747,6 +4689,7 @@
     "pruning_months": [
       1,
       2,
+      7,
       8
     ],
     "wintering_months": [
@@ -4756,7 +4699,7 @@
       2
     ],
     "soil": "Ordinaire, plutôt profond et bien drainé",
-    "pruning": "Taille annuelle pour favoriser la floraison, ne pas tailler durant les gelées.",
+    "pruning": "Deux tailles par an : en été, raccourcir les longues pousses ; en hiver hors gel, réduire les rameaux à 2-3 yeux.",
     "care": "Évitez l'apport d'engrais pour favoriser la floraison.",
     "general": "Plante grimpante vigoureuse avec une floraison spectaculaire en grappes.",
     "esthetic": "flowering",
@@ -4846,9 +4789,8 @@
       5
     ],
     "pruning_months": [
-      2,
-      3,
-      4
+      9,
+      10
     ],
     "wintering_months": [
       11,
@@ -4857,7 +4799,7 @@
       2
     ],
     "soil": "Terreau plantes fleuries + compost tamisé + un peu de pouzzolane pour le drainage",
-    "pruning": "Raccourcissez les pousses qui dépassent après floraison.",
+    "pruning": "Après la floraison, en fin d'été, raccourcissez les pousses qui dépassent.",
     "care": "Arrosages espacés et taille légère suffisent.",
     "general": "Le jasmin étoilé est une grimpante persistante, vigoureuse et très parfumée.",
     "esthetic": "flowering",
@@ -4896,14 +4838,9 @@
       5
     ],
     "pruning_months": [
-      3,
       4,
       5,
-      6,
-      7,
-      8,
-      9,
-      10
+      9
     ],
     "wintering_months": [
       11,
@@ -4912,7 +4849,7 @@
       2
     ],
     "soil": "Terreau léger et bien drainé.",
-    "pruning": "Pincez les extrémités pour garder un port dense.",
+    "pruning": "Au printemps et en fin d'été, taillez les tiges qui dépassent pour garder un port dense.",
     "care": "Arrosez lorsque la surface du substrat sèche.",
     "general": "Le lierre est une plante grimpante ou tapissante, rustique et décorative.",
     "esthetic": "foliage",
@@ -4950,8 +4887,8 @@
       5
     ],
     "pruning_months": [
-      2,
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -4960,7 +4897,7 @@
       2
     ],
     "soil": "Terreau pour agrumes et plantes méditerranéennes, bien drainé.",
-    "pruning": "Taille légère en fin d'hiver/début de printemps, après les gelées.",
+    "pruning": "Taille légère en fin d'hiver/début de printemps (mars-avril), une fois les gelées passées.",
     "care": "Éviter la stagnation d'eau, arroser copieusement mais espacés.",
     "general": "L'olivier est un arbre fruitier emblématique du bassin méditerranéen, rustique et facile à cultiver.",
     "esthetic": "fruit",
@@ -4994,7 +4931,10 @@
       3,
       4
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      11,
+      12
+    ],
     "wintering_months": [
       11,
       12,
@@ -5002,7 +4942,7 @@
       2
     ],
     "soil": "Mélange de terreau, terre de jardin et terre de bruyère à parts égales, bien drainé.",
-    "pruning": "Supprimer les branches mortes ou abîmées pour maintenir sa belle silhouette.",
+    "pruning": "Taille légère seulement, en fin d'automne une fois les feuilles tombées : supprimer les branches mortes, abîmées ou mal placées.",
     "care": "Arrosage régulier pour maintenir le substrat frais, surtout pendant la première année.",
     "general": "L'érable du Japon est apprécié pour ses couleurs changeantes et son port élégant, idéal pour la culture en pot.",
     "esthetic": "foliage",
@@ -5042,7 +4982,8 @@
       5
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -5148,7 +5089,8 @@
       3
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [],
     "soil": "substrat bien drainant, mélange de terre de bruyère et terreau avec du sable",
@@ -5197,7 +5139,8 @@
       5
     ],
     "pruning_months": [
-      2
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -5253,7 +5196,8 @@
       5
     ],
     "pruning_months": [
-      2
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -5262,7 +5206,7 @@
       2
     ],
     "soil": "Ordinaire à riche, profond, bien drainé",
-    "pruning": "Supprimez le bois mort et les branches qui s’entrecroisent.",
+    "pruning": "En fin d'hiver, supprimez le bois mort et les branches qui s'entrecroisent.",
     "care": "Prévention des maladies cryptogamiques et arrosages suivis la première année.",
     "general": "Le poirier est un arbre fruitier à feuillage caduc, cultivé pour ses fruits savoureux.",
     "esthetic": "fruit",
@@ -5304,8 +5248,8 @@
       5
     ],
     "pruning_months": [
-      8,
-      9
+      7,
+      8
     ],
     "wintering_months": [
       11,
@@ -5314,7 +5258,7 @@
       2
     ],
     "soil": "Ordinaire",
-    "pruning": "Supprimez les branches mortes, fragiles ou cassées.",
+    "pruning": "Taille en été, après la récolte : supprimez les branches mortes, fragiles ou cassées (évitez l'hiver).",
     "care": "Arrosez copieusement les jeunes arbres par temps sec.",
     "general": "Le cerisier est un arbre fruitier apprécié pour sa floraison et ses fruits.",
     "esthetic": "fruit",
@@ -5356,7 +5300,7 @@
       5
     ],
     "pruning_months": [
-      3,
+      8,
       9
     ],
     "wintering_months": [
@@ -5366,7 +5310,7 @@
       2
     ],
     "soil": "Sol assez riche",
-    "pruning": "Taille légère au début du printemps ou juste après la récolte.",
+    "pruning": "Taille légère juste après la récolte, en fin d'été (évitez l'hiver).",
     "care": "Arrosez régulièrement en cas de forte chaleur et protégez du gel en hiver.",
     "general": "Le prunier est un arbre fruitier populaire, facile à cultiver et productif.",
     "esthetic": "fruit",
@@ -5406,8 +5350,8 @@
       5
     ],
     "pruning_months": [
-      8,
-      9
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -5416,7 +5360,7 @@
       2
     ],
     "soil": "Tous types, bien drainé",
-    "pruning": "Taillez les branches les plus longues au-dessus d'un bourgeon tourné vers l'extérieur.",
+    "pruning": "Au printemps, à la floraison : taillez les branches les plus longues au-dessus d'un bourgeon tourné vers l'extérieur.",
     "care": "Arrosez régulièrement durant les trois premières années, puis paillez le sol.",
     "general": "Le pêcher à pêche plate est autofertile et produit des fruits dès les premières années.",
     "esthetic": "fruit",
@@ -5471,7 +5415,7 @@
       2
     ],
     "soil": "Sol léger, drainé, plutôt calcaire à neutre.",
-    "pruning": "Pratiquez une taille légère au printemps ou à l'automne pour conserver une charpente aérée.",
+    "pruning": "Taille légère après la récolte, en fin d'été, pour conserver une charpente aérée (évitez l'hiver).",
     "care": "Arrosage modéré mais régulier la première année, puis par épisodes en cas de sécheresse prolongée.",
     "general": "L’abricotier est un arbre fruitier qui produit des abricots, il est rustique et nécessite un sol bien drainé.",
     "esthetic": "fruit",
@@ -5508,7 +5452,8 @@
       3
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -5662,7 +5607,8 @@
     ],
     "pruning_months": [
       1,
-      2
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -5671,7 +5617,7 @@
       2
     ],
     "soil": "Ordinaire, calcaire, bien drainé",
-    "pruning": "Taille indispensable de novembre à mi-avril hors gel.",
+    "pruning": "Taille indispensable en hiver hors gel (de janvier à mars).",
     "care": "Arrosez profond et espacé les deux premières années, puis seulement en cas de sécheresse prolongée.",
     "general": "La vigne est un arbuste fruitier qui produit des raisins et nécessite un bon ensoleillement.",
     "esthetic": "fruit",
@@ -5712,7 +5658,8 @@
     "pruning_months": [
       12,
       1,
-      2
+      2,
+      7
     ],
     "wintering_months": [
       11,
@@ -5765,8 +5712,8 @@
       5
     ],
     "pruning_months": [
-      2,
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -5775,7 +5722,7 @@
       2
     ],
     "soil": "Bien drainé, sableux et riche",
-    "pruning": "Supprimez les bois qui poussent vers l’intérieur et les rameaux secs.",
+    "pruning": "Au printemps, après les gelées, supprimez les bois qui poussent vers l'intérieur et les rameaux secs.",
     "care": "Arrosez régulièrement, mais évitez l'excès d'eau.",
     "general": "L’oranger est un arbre fruitier apprécié pour ses fleurs parfumées et ses oranges juteuses.",
     "esthetic": "fruit",
@@ -5816,7 +5763,10 @@
       4,
       5
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      3,
+      4
+    ],
     "wintering_months": [
       11,
       12,
@@ -5824,7 +5774,7 @@
       2
     ],
     "soil": "Riche, léger, pH acide à neutre, frais et bien drainé.",
-    "pruning": "Enlever le bois mort et les branches croisées.",
+    "pruning": "Au printemps, après les gelées, enlever le bois mort et les branches croisées.",
     "care": "Arrosage modéré mais régulier, surtout en pot.",
     "general": "Le mandarinier est un arbre fruitier persistant, originaire d'Asie, qui nécessite du soleil et un sol bien drainé.",
     "esthetic": "fruit",
@@ -5861,7 +5811,8 @@
       4
     ],
     "pruning_months": [
-      3
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -5906,7 +5857,8 @@
       5
     ],
     "pruning_months": [
-      2
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -6053,6 +6005,7 @@
       5
     ],
     "pruning_months": [
+      11,
       12
     ],
     "wintering_months": [
@@ -6062,7 +6015,7 @@
       2
     ],
     "soil": "Ordinaire, frais, bien drainé",
-    "pruning": "Supprimez le bois mort et les branches cassées, évitez les tailles sévères.",
+    "pruning": "En fin d'automne, supprimez le bois mort et les branches cassées ; évitez les tailles sévères.",
     "care": "Arrosez régulièrement en période chaude, renouvelez le paillage chaque printemps.",
     "general": "L'érable est un arbre robuste et adaptable, apprécié pour son feuillage spectaculaire et sa capacité à offrir de l'ombre.",
     "esthetic": "foliage",
@@ -6099,7 +6052,9 @@
       5
     ],
     "pruning_months": [
-      12
+      12,
+      1,
+      2
     ],
     "wintering_months": [
       11,
@@ -6341,6 +6296,7 @@
       3
     ],
     "pruning_months": [
+      3,
       4
     ],
     "wintering_months": [],
@@ -6384,7 +6340,7 @@
       5
     ],
     "pruning_months": [
-      3
+      4
     ],
     "wintering_months": [
       11,
@@ -6432,7 +6388,8 @@
       5
     ],
     "pruning_months": [
-      6
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -6441,7 +6398,7 @@
       2
     ],
     "soil": "Ordinaire, bien drainé",
-    "pruning": "Couper de moitié les pousses de l’année après la floraison.",
+    "pruning": "Au printemps, raccourcissez de moitié les pousses de l'année passée pour garder un port dense.",
     "care": "Bien arroser durant les 2 premières années suivant la plantation.",
     "general": "Le myrte est un arbuste persistant typique des paysages méditerranéens, utilisé en ornement et en cuisine.",
     "esthetic": "flowering",
@@ -6524,7 +6481,8 @@
       5
     ],
     "pruning_months": [
-      7
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -6533,7 +6491,7 @@
       2
     ],
     "soil": "Léger, bien drainé, légèrement acide à neutre.",
-    "pruning": "Aucune taille n'est vraiment indispensable, mais vous pouvez tailler après la floraison.",
+    "pruning": "Aucune taille n'est indispensable ; en fin d'hiver, supprimez quelques vieilles tiges pour rajeunir la touffe.",
     "care": "Arrosez régulièrement durant les 2 premières années après plantation.",
     "general": "Le Nandina domestica est un arbuste persistant, apprécié pour son feuillage coloré et ses baies décoratives.",
     "esthetic": "foliage",
@@ -6568,13 +6526,16 @@
       4,
       5
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      4,
+      5
+    ],
     "wintering_months": [
       10,
       11
     ],
     "soil": "Terre de bruyère, acide, frais, bien drainé.",
-    "pruning": "Éliminer les fleurs fanées et harmoniser la silhouette.",
+    "pruning": "Juste après la floraison, taillez légèrement pour harmoniser la silhouette ; retirez les fleurs fanées.",
     "care": "Arrosage régulier et abondant, surtout en cas de chaleur.",
     "general": "Le camélia du Japon est un arbuste persistant qui fleurit de décembre à avril.",
     "esthetic": "flowering",
@@ -6616,8 +6577,8 @@
       5
     ],
     "pruning_months": [
-      2,
-      3
+      7,
+      8
     ],
     "wintering_months": [
       12,
@@ -6625,7 +6586,7 @@
       2
     ],
     "soil": "Terre bien drainée, plutôt pauvre.",
-    "pruning": "Taillez à la fin de la floraison ou en fin d'hiver.",
+    "pruning": "Taillez légèrement juste après la floraison, sans couper dans le vieux bois.",
     "care": "Arrosez uniquement en cas de forte sécheresse prolongée.",
     "general": "Le ciste est un arbuste méditerranéen à fleurs, résistant aux maladies.",
     "esthetic": "flowering",
@@ -6666,7 +6627,7 @@
       5
     ],
     "pruning_months": [
-      3,
+      7,
       8
     ],
     "wintering_months": [
@@ -6721,7 +6682,7 @@
     ],
     "pruning_months": [
       2,
-      11
+      3
     ],
     "wintering_months": [
       11,
@@ -6730,7 +6691,7 @@
       2
     ],
     "soil": "Léger, drainé, plutôt pauvre",
-    "pruning": "Supprimez les hampes fanées en coupant l’ensemble de la tige au niveau de la base de la floraison.",
+    "pruning": "En fin d'hiver, rabattez la touffe ; pendant la floraison, supprimez les hampes fanées.",
     "care": "Arrosez modérément et limitez les arrosages en pleine terre.",
     "general": "Vivace très généreuse, le gaura illumine massifs et potées de ses fleurs blanches ou roses.",
     "esthetic": "flowering",
@@ -6771,10 +6732,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      8,
-      9
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -6914,8 +6872,8 @@
       5
     ],
     "pruning_months": [
-      2,
-      10
+      1,
+      2
     ],
     "wintering_months": [
       11,
@@ -6924,7 +6882,7 @@
       2
     ],
     "soil": "Bien drainé, plutôt calcaire",
-    "pruning": "Éliminer les branches mortes au fur et à mesure.",
+    "pruning": "En hiver, éliminez les branches mortes.",
     "care": "Arrosez régulièrement pendant les deux premières années.",
     "general": "Le chêne vert est un arbre persistant, très résistant et adapté aux paysages méditerranéens.",
     "esthetic": "foliage",
@@ -6961,7 +6919,7 @@
       5
     ],
     "pruning_months": [
-      8
+      5
     ],
     "wintering_months": [
       11,
@@ -6970,7 +6928,7 @@
       2
     ],
     "soil": "Non calcaire et bien drainé",
-    "pruning": "La taille n'est pas nécessaire mais peut équilibrer la ramure.",
+    "pruning": "La taille n'est pas nécessaire ; pour densifier, pincez les jeunes pousses (bougies) en mai.",
     "care": "A besoin d'un bon drainage et d'une terre non calcaire.",
     "general": "Le pin maritime est un conifère robuste, adapté aux vents salés et à la sécheresse.",
     "esthetic": "foliage",
@@ -7101,8 +7059,8 @@
       5
     ],
     "pruning_months": [
-      9,
-      10
+      6,
+      7
     ],
     "wintering_months": [
       11,
@@ -7196,7 +7154,8 @@
       5
     ],
     "pruning_months": [
-      11
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -7205,7 +7164,7 @@
       2
     ],
     "soil": "Ordinaire mais bien drainé",
-    "pruning": "Taillez la plante après la floraison pour limiter sa végétation.",
+    "pruning": "Au printemps, taillez la plante pour limiter sa végétation.",
     "care": "Arrosez régulièrement durant l’été et en cas de forte chaleur.",
     "general": "La passiflore est une plante grimpante originaire d’Amérique tropicale offrant une floraison exceptionnelle.",
     "esthetic": "flowering",
@@ -7248,7 +7207,8 @@
       5
     ],
     "pruning_months": [
-      2
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -7305,7 +7265,7 @@
       2
     ],
     "soil": "Terreau drainant adapté aux rosiers.",
-    "pruning": "Couper les tiges ayant fleuri et le bois mort.",
+    "pruning": "En fin d'hiver, supprimez le bois mort et raccourcissez les rameaux latéraux ; en été, coupez les tiges défleuries.",
     "care": "Palisser les tiges et arroser en période de sécheresse.",
     "general": "Les rosiers grimpants sont parfaits pour couvrir des structures et fleurissent généreusement.",
     "esthetic": "flowering",
@@ -7354,7 +7314,7 @@
       2
     ],
     "soil": "Terreau drainant",
-    "pruning": "Couper les feuilles jaunies/sèches.",
+    "pruning": "En fin d'hiver, taillez au-dessus d'un œil tourné vers l'extérieur en gardant 3 à 5 yeux ; supprimez le bois mort.",
     "care": "Éviter les maladies en surveillant l'humidité.",
     "general": "Les rosiers sont des plantes ornementales appréciées pour leurs fleurs.",
     "esthetic": "flowering",
@@ -7443,10 +7403,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      10,
-      11
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -7695,9 +7652,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      8
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -7985,8 +7940,8 @@
       5
     ],
     "pruning_months": [
-      6,
-      7
+      3,
+      4
     ],
     "wintering_months": [
       11,
@@ -7995,7 +7950,7 @@
       2
     ],
     "soil": "Léger, fertile, bien drainé",
-    "pruning": "Pincez les extrémités des pousses et taillez le bois mort.",
+    "pruning": "Au printemps, pincez les extrémités des pousses et taillez le bois mort.",
     "care": "Arrosez régulièrement, la terre doit rester humide au début.",
     "general": "L'avocatier est une plante ornementale qui peut produire des avocats sous des conditions spécifiques.",
     "esthetic": "fruit",
@@ -8035,7 +7990,7 @@
       5
     ],
     "pruning_months": [
-      3,
+      8,
       9
     ],
     "wintering_months": [
@@ -8045,7 +8000,7 @@
       2
     ],
     "soil": "Assez riche",
-    "pruning": "Taille légère au printemps ou après la récolte.",
+    "pruning": "Taille légère après la récolte.",
     "care": "Arrosez régulièrement en cas de forte chaleur.",
     "general": "Le prunier est un arbre fruitier populaire, facile à cultiver.",
     "esthetic": "fruit",
@@ -8087,9 +8042,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      3
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -8141,7 +8094,8 @@
       5
     ],
     "pruning_months": [
-      11
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -8150,7 +8104,7 @@
       2
     ],
     "soil": "Ordinaire mais riche, léger, frais et bien drainé",
-    "pruning": "Coupez les fleurs fanées au fur et à mesure et pincez les jeunes pousses.",
+    "pruning": "En fin d'hiver, rabattez les tiges de moitié ; coupez les fleurs fanées et pincez les jeunes pousses.",
     "care": "Arrosez régulièrement en été, sans excès.",
     "general": "Le fuchsia est une plante à fleurs appréciée pour sa floraison généreuse et colorée.",
     "esthetic": "flowering",
@@ -8191,10 +8145,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      11,
-      12
-    ],
+    "pruning_months": [],
     "wintering_months": [],
     "soil": "Plutôt riche, bien drainé",
     "pruning": "Supprimez les fleurs fanées au fur et à mesure.",
@@ -8344,7 +8295,7 @@
       2
     ],
     "soil": "Ordinaire, bien drainé",
-    "pruning": "Supprimez les fleurs fanées pour prolonger la floraison.",
+    "pruning": "En mai-juin, pincez les tiges pour une plante touffue ; supprimez les fleurs fanées.",
     "care": "Arrosez régulièrement lorsque le sol est sec, surtout en pot.",
     "general": "Le chrysanthème est une plante emblématique de l'automne, appréciée pour sa floraison tardive.",
     "esthetic": "flowering",
@@ -8386,6 +8337,7 @@
       5
     ],
     "pruning_months": [
+      2,
       3
     ],
     "wintering_months": [
@@ -8395,7 +8347,7 @@
       2
     ],
     "soil": "Ordinaire, bien drainé",
-    "pruning": "Couper les tiges des fleurs fanées au fur et à mesure.",
+    "pruning": "En fin d'hiver, rabattez les tiges au ras ; coupez les fleurs fanées au fur et à mesure.",
     "care": "Arrosez régulièrement sans détremper le sol.",
     "general": "Les asters sont des vivaces peu exigeantes, attirant les abeilles.",
     "esthetic": "flowering",
@@ -8484,11 +8436,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      6,
-      7,
-      8
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -8539,10 +8487,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      8,
-      9
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -8590,8 +8535,8 @@
       5
     ],
     "pruning_months": [
-      11,
-      12
+      10,
+      11
     ],
     "wintering_months": [
       11,
@@ -8600,7 +8545,7 @@
       2
     ],
     "soil": "Peu calcaire, bien drainé",
-    "pruning": "Couper court les feuilles et fleurs fanées en hiver.",
+    "pruning": "Coupez les hampes fanées après la floraison ; à l'automne, rabattez la touffe.",
     "care": "Mettre un paillage pour garder l'humidité et arroser généreusement en cas de chaleur.",
     "general": "Le lupin est une plante vivace ou annuelle, appréciée pour sa floraison spectaculaire et sa capacité à enrichir le sol en azote.",
     "esthetic": "flowering",
@@ -8642,7 +8587,8 @@
       5
     ],
     "pruning_months": [
-      10
+      10,
+      11
     ],
     "wintering_months": [
       11,
@@ -8651,7 +8597,7 @@
       2
     ],
     "soil": "Ordinaire, bien drainé",
-    "pruning": "Coupez les tiges après la floraison pour stimuler l’apparition de nouvelles fleurs.",
+    "pruning": "Coupez les tiges après la floraison pour en stimuler de nouvelles ; à l'automne, rabattez au ras du sol.",
     "care": "Les delphiniums ne réclament aucun entretien particulier.",
     "general": "Le delphinium, ou Pied d’alouette, est une plante vivace ou annuelle qui fleurit de juin à octobre.",
     "esthetic": "flowering",
@@ -8687,9 +8633,7 @@
       4,
       5
     ],
-    "pruning_months": [
-      3
-    ],
+    "pruning_months": [],
     "wintering_months": [
       11,
       12,
@@ -8737,7 +8681,8 @@
       5
     ],
     "pruning_months": [
-      2
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -8828,7 +8773,10 @@
       3,
       4
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      2,
+      3
+    ],
     "wintering_months": [
       11,
       12,
@@ -8836,7 +8784,7 @@
       2
     ],
     "soil": "Ordinaire",
-    "pruning": "Coupez les inflorescences avant la formation des graines.",
+    "pruning": "En fin d'hiver, rabattez la touffe à 20 cm du sol (avec des gants).",
     "care": "Évitez la propagation et envisagez l'élimination des plants existants.",
     "general": "L'herbe de la pampa est une plante graminée géante, invasive et interdite en France.",
     "esthetic": "foliage",
@@ -8874,7 +8822,8 @@
       5
     ],
     "pruning_months": [
-      10
+      6,
+      9
     ],
     "wintering_months": [
       11,
@@ -8883,7 +8832,7 @@
       2
     ],
     "soil": "Ordinaire, ameublir et ajouter du compost",
-    "pruning": "Taillez légèrement après la plantation pour stimuler la ramification.",
+    "pruning": "Taillez la haie deux fois par an, en juin et en septembre.",
     "care": "Arrosez régulièrement la première année.",
     "general": "Le charme est un arbre robuste, idéal pour les haies et les alignements, apprécié pour son feuillage dense et sa rusticité.",
     "esthetic": "foliage",
@@ -8965,8 +8914,8 @@
       5
     ],
     "pruning_months": [
-      3,
-      8
+      8,
+      9
     ],
     "wintering_months": [
       11,
@@ -8975,7 +8924,7 @@
       2
     ],
     "soil": "Ordinaire, bien drainé, plutôt frais mais supporte les sols pauvres",
-    "pruning": "Taillez vos cyprès de Leyland de préférence à la fin de l’été ou au début du printemps.",
+    "pruning": "Une taille par an, de préférence fin août-septembre ; pour une haie, une taille légère en avril est possible.",
     "care": "Arrosez généreusement la première année suivant la plantation.",
     "general": "Le cyprès de Leyland est un conifère utilisé pour former une haie persistante et occultante.",
     "esthetic": "foliage",
@@ -9495,7 +9444,10 @@
       4,
       5
     ],
-    "pruning_months": [],
+    "pruning_months": [
+      1,
+      2
+    ],
     "wintering_months": [
       11,
       12,
@@ -9503,7 +9455,7 @@
       2
     ],
     "soil": "Riche et frais",
-    "pruning": "Surveiller et supprimer les branches mortes ou fragiles.",
+    "pruning": "En hiver, surveillez et supprimez les branches mortes ou fragiles.",
     "care": "Arroser régulièrement durant la 1ère année suivant la plantation.",
     "general": "Le marronnier est un arbre majestueux et très ornemental, avec une croissance rapide.",
     "esthetic": "flowering",
@@ -9537,7 +9489,9 @@
       5
     ],
     "pruning_months": [
-      12
+      12,
+      1,
+      2
     ],
     "wintering_months": [
       11,
@@ -9683,7 +9637,9 @@
       5
     ],
     "pruning_months": [
-      12
+      12,
+      1,
+      2
     ],
     "wintering_months": [
       11,
@@ -9783,7 +9739,9 @@
       5
     ],
     "pruning_months": [
-      10
+      12,
+      1,
+      2
     ],
     "wintering_months": [
       11,
@@ -9792,7 +9750,7 @@
       2
     ],
     "soil": "Ordinaire, bien drainé",
-    "pruning": "Aucune taille n’est vraiment nécessaire, mais si nécessaire, faites-le de manière équilibrée.",
+    "pruning": "En hiver, taillez de manière équilibrée si nécessaire (aucune taille indispensable).",
     "care": "Un arrosage régulier la première année suivant la plantation améliore la reprise.",
     "general": "Le mûrier platane est un arbre d’ombrage apprécié pour son feuillage et ses fruits comestibles.",
     "esthetic": "foliage",
@@ -9830,7 +9788,7 @@
       5
     ],
     "pruning_months": [
-      1,
+      2,
       3
     ],
     "wintering_months": [
@@ -9880,7 +9838,9 @@
       5
     ],
     "pruning_months": [
-      12
+      12,
+      1,
+      2
     ],
     "wintering_months": [
       11,
@@ -9931,8 +9891,8 @@
       5
     ],
     "pruning_months": [
-      11,
-      12
+      2,
+      3
     ],
     "wintering_months": [
       11,
@@ -9941,7 +9901,7 @@
       2
     ],
     "soil": "Plutôt calcaire, bien drainé",
-    "pruning": "Éliminer les drageons et les rejets, supprimer les branches mortes.",
+    "pruning": "En fin d'hiver, éliminez les drageons, les rejets et les branches mortes.",
     "care": "Surveiller l'arrosage en période de sécheresse.",
     "general": "Le grenadier est un arbuste à floraison éclatante, produisant des grenades.",
     "esthetic": "fruit",
@@ -10294,12 +10254,12 @@
       5
     ],
     "pruning_months": [
-      6,
-      7
+      4,
+      5
     ],
     "wintering_months": [],
     "soil": "Sols profonds et frais",
-    "pruning": "Pincer les extrémités des tiges pour favoriser le développement des gousses.",
+    "pruning": "À la floraison, pincer les extrémités des tiges pour favoriser les gousses.",
     "care": "Binez et sarclez régulièrement.",
     "general": "La fève est une légumineuse annuelle cultivée pour ses graines, consommées crues ou cuites.",
     "esthetic": "fruit",

@@ -30,7 +30,7 @@ class _TodayScreenState extends State<TodayScreen> {
   }
 
   Future<void> _load() async {
-    final digest = await NotificationService().digestFor(DateTime.now(), forceMonthTasks: true);
+    final digest = await NotificationService().digestFor(DateTime.now(), full: true);
     if (mounted) setState(() => _digest = digest);
   }
 

@@ -5,6 +5,8 @@
 * Règles :
 * - Arrosage : dû ce jour-là ou en retard, rappelé tous les jours.
 * - Engrais, rempotage : le jour prévu, puis une fois par semaine (dimanche) s'ils sont en retard.
+*   Selon la saison : pas d'engrais pendant le repos de la plante, rempotage seulement pendant sa
+*   période conseillée. Une période ratée ne s'accumule pas en retard : elle attend la suivante.
 * - Tâches du mois (semis, mise en terre, récolte, taille) : le 1er du mois et le dimanche.
 */
 
@@ -115,7 +117,7 @@ DailyDigest buildDigest(
   bool fertilizer = true,
   bool repot = true,
   bool monthTasks = true,
-  bool forceMonthTasks = false, // Écran « Aujourd'hui » : toujours afficher les tâches du mois
+  bool full = false, // Écran « Aujourd'hui » : tout ce qui est en attente, chaque jour
   LastDone lastDone = const {}, // Journal : tâches de saison déjà faites
 }) {
   final today = _dateOnly(day);
@@ -139,13 +141,16 @@ DailyDigest buildDigest(
       final late = lateness(plant.nextWateringDate);
       if (late != null) waterList.add(DigestEntry(plant, late));
     }
-    if (fertilizer && growing && plant.trackFertilizer && plant.fertilizerFreq > 0) {
-      final late = lateness(plant.nextFertilizingDate);
-      if (late != null && (late == 0 || weekly)) fertList.add(DigestEntry(plant, late));
+    // Engrais et rempotage selon la saison : pas pendant le repos, pas hors période de rempotage
+    if (fertilizer && growing) {
+      final due = TaskService.fertilizerDue(plant, today);
+      final late = due == null ? null : lateness(due);
+      if (late != null && (late == 0 || weekly || full)) fertList.add(DigestEntry(plant, late));
     }
-    if (repot && growing && plant.trackRepotting && plant.repottingFreq > 0) {
-      final late = lateness(plant.nextRepottingDate);
-      if (late != null && (late == 0 || weekly)) repotList.add(DigestEntry(plant, late));
+    if (repot && growing) {
+      final due = TaskService.repotDue(plant, today);
+      final late = due == null ? null : lateness(due);
+      if (late != null && (late == 0 || weekly || full)) repotList.add(DigestEntry(plant, late));
     }
   }
 
@@ -160,7 +165,7 @@ DailyDigest buildDigest(
   repotList.sort(order);
 
   var month = <CalendarTask>[];
-  if (monthTasks && (weekly || forceMonthTasks)) {
+  if (monthTasks && (weekly || full)) {
     const kinds = {TaskType.sow, TaskType.planting, TaskType.harvest, TaskType.prune};
     month = TaskService()
         .seasonalTasks(plants, today.month, today.year, lastDone: lastDone)

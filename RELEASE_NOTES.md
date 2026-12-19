@@ -19,6 +19,12 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.6.1 - "Saisons et fiches corrigées"
+
+Une action ratée attend sa période suivante (engrais hors repos, rempotage dans sa période),
+écran Aujourd'hui complet, périodes de taille de l'encyclopédie revues, barre Android.
+Détails : `docs/releases/v2.6.1.md`.
+
 ### v2.6.0 - "Calendrier"
 
 Bouton « Fait » sur les tâches, taille tous les N ans, vue Année corrigée, toutes les tâches
