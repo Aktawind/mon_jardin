@@ -8,6 +8,7 @@
 
 import '../../services/photo_storage.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../../data/database_service.dart';
 import '../../models/plant.dart';
@@ -98,8 +99,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
       drawer: const MainDrawer(currentIndex: 1),
       appBar: AppBar(
         title: const Text("Calendrier"),
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: context.barBg,
+        foregroundColor: context.onBar,
       ),
       body: Column(
         children: [
@@ -133,7 +134,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           // ALERTE RETARD (Visible seulement s'il y en a)
           if (overdueTasks.isNotEmpty)
             Container(
-              color: Colors.deepPurple[50], // Violet très clair
+              color: context.tintLight(Colors.deepPurple), // Violet très clair
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               child: Column(
                 children: [
@@ -143,7 +144,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       const SizedBox(width: 8),
                       Text(
                         "${overdueTasks.length} action(s) en attente", // Wording doux
-                        style: TextStyle(color: Colors.deepPurple[900], fontWeight: FontWeight.bold),
+                        style: TextStyle(color: context.onTint(Colors.deepPurple), fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
@@ -161,11 +162,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           child: ActionChip(
                             avatar: CircleAvatar(
                                backgroundImage: task.plant.photoPath != null ? FileImage(PhotoStorage.file(task.plant.photoPath!)) : null,
-                               backgroundColor: Colors.deepPurple[100],
+                               backgroundColor: context.tint(Colors.deepPurple),
                             ),
                             label: Text(task.plant.displayName, style: const TextStyle(fontSize: 12)),
-                            backgroundColor: Colors.white,
-                            side: BorderSide(color: Colors.deepPurple[200]!),
+                            backgroundColor: context.colors.surface,
+                            side: BorderSide(color: context.tint(Colors.deepPurple)),
                             onPressed: () => _goToDetail(task.plant),
                           ),
                         );
@@ -266,7 +267,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       DateFormat('EEEE d', 'fr_FR').format(dayDate).toUpperCase(),
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: isToday ? Theme.of(context).colorScheme.primary : Colors.grey[700]
+                        color: isToday ? Theme.of(context).colorScheme.primary : context.muted
                       ),
                     ),
                     if (isToday) 
@@ -281,9 +282,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 const Divider(),
                 // Liste des tâches du jour
                 if (tasks.isEmpty)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),
-                    child: Text("Rien à signaler", style: TextStyle(color: Colors.grey, fontStyle: FontStyle.italic, fontSize: 12)),
+                    child: Text("Rien à signaler", style: TextStyle(color: context.muted, fontStyle: FontStyle.italic, fontSize: 12)),
                   )
                 else
                   ...tasks.map((task) => ListTile(
@@ -317,9 +318,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.spa_outlined, size: 60, color: Colors.grey[300]),
+            Icon(Icons.spa_outlined, size: 60, color: context.subtle),
             const SizedBox(height: 16),
-            const Text("Mois calme. Profitez du jardin !", style: TextStyle(color: Colors.grey)),
+            Text("Mois calme. Profitez du jardin !", style: TextStyle(color: context.muted)),
           ],
         ),
       );
@@ -399,7 +400,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           TextSpan(text: task.title),
                           // AJOUT DU SOUS-TITRE (la durée)
                           if (task.subtitle.isNotEmpty)
-                             TextSpan(text: " (${task.subtitle})", style: TextStyle(color: Colors.grey[600], fontSize: 12)),
+                             TextSpan(text: " (${task.subtitle})", style: TextStyle(color: context.muted, fontSize: 12)),
                         ],
                       ),
                     ),

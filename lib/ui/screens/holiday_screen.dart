@@ -6,6 +6,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../../data/database_service.dart';
 import '../../services/holiday_service.dart';
@@ -42,7 +43,6 @@ class _HolidayScreenState extends State<HolidayScreen> {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: Theme.of(context).colorScheme.copyWith(
-              onPrimary: Colors.white, // Texte sur sélection
             ),
           ),
           child: child!,
@@ -84,8 +84,8 @@ class _HolidayScreenState extends State<HolidayScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Mode Vacances"),
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: context.barBg,
+        foregroundColor: context.onBar,
       ),
       drawer: const MainDrawer(currentIndex: 5), // Index à ajuster
       body: Column(
@@ -95,15 +95,15 @@ class _HolidayScreenState extends State<HolidayScreen> {
             padding: const EdgeInsets.all(20),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.teal.shade50,
+              color: context.tintLight(Colors.teal),
               borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
             ),
             child: Column(
               children: [
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   "Préparez votre absence sereinement",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.teal),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: context.accent(Colors.teal)),
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton.icon(
@@ -113,7 +113,7 @@ class _HolidayScreenState extends State<HolidayScreen> {
                       ? "Choisir mes dates" 
                       : "${DateFormat('d MMM').format(_selectedRange!.start)} - ${DateFormat('d MMM').format(_selectedRange!.end)} (${_selectedRange!.duration.inDays + 1} jours)"),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
+                    backgroundColor: context.colors.surface,
                     foregroundColor: Theme.of(context).colorScheme.primary,
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                   ),
@@ -158,7 +158,7 @@ class _HolidayScreenState extends State<HolidayScreen> {
                           Container(
                             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                             padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(color: Colors.amber.shade50, borderRadius: BorderRadius.circular(12)),
+                            decoration: BoxDecoration(color: context.tintLight(Colors.amber), borderRadius: BorderRadius.circular(12)),
                             child: const Row(
                               children: [
                                 Icon(Icons.info_outline, color: Colors.amber),
@@ -173,7 +173,7 @@ class _HolidayScreenState extends State<HolidayScreen> {
                             padding: const EdgeInsets.only(bottom: 8),
                             child: Text(
                               _showNannyMode ? "Consignes spécifiques par plante" : "Préparations spécifiques",
-                              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.teal.shade800),
+                              style: TextStyle(fontWeight: FontWeight.bold, color: context.onTint(Colors.teal)),
                             ),
                           ),
 
@@ -190,25 +190,25 @@ class _HolidayScreenState extends State<HolidayScreen> {
                                     elevation: 2,
                                     margin: const EdgeInsets.only(bottom: 12),
                                     shape: RoundedRectangleBorder(
-                                      side: isDanger ? BorderSide(color: Colors.red.shade200, width: 2) : BorderSide.none,
+                                      side: isDanger ? BorderSide(color: context.tint(Colors.red), width: 2) : BorderSide.none,
                                       borderRadius: BorderRadius.circular(12)
                                     ),
                                     child: ListTile(
                                       leading: CircleAvatar(
-                                        backgroundColor: isDanger ? Colors.red.shade100 : Colors.teal.shade100,
+                                        backgroundColor: isDanger ? context.tint(Colors.red) : context.tint(Colors.teal),
                                         child: Text(item.plant.displayName[0], style: TextStyle(color: isDanger ? Colors.red : Colors.teal)),
                                       ),
                                       title: Text(item.plant.displayName, style: const TextStyle(fontWeight: FontWeight.bold)),
                                       subtitle: Text(
                                         text, 
                                         style: TextStyle(
-                                          color: isDanger ? Colors.red.shade900 : Colors.black87,
+                                          color: isDanger ? context.onTint(Colors.red) : context.muted,
                                           fontWeight: isDanger ? FontWeight.bold : FontWeight.normal
                                         )
                                       ),
                                       trailing: Text(
                                         item.plant.room ?? item.plant.location,
-                                        style: const TextStyle(fontSize: 10, color: Colors.grey),
+                                        style: TextStyle(fontSize: 10, color: context.muted),
                                       ),
                                     ),
                                   );
@@ -275,9 +275,9 @@ class _HolidayScreenState extends State<HolidayScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.date_range_outlined, size: 64, color: Colors.grey[300]),
+          Icon(Icons.date_range_outlined, size: 64, color: context.subtle),
           const SizedBox(height: 16),
-          const Text("Sélectionnez vos dates", style: TextStyle(color: Colors.grey)),
+          Text("Sélectionnez vos dates", style: TextStyle(color: context.muted)),
         ],
       ),
     );

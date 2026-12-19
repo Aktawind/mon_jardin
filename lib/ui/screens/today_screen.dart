@@ -4,6 +4,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../../data/database_service.dart';
 import '../../models/plant.dart';
@@ -73,12 +74,12 @@ class _TodayScreenState extends State<TodayScreen> {
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
         const SizedBox(height: 120),
-        Icon(Icons.spa, size: 64, color: Colors.green[200]),
+        Icon(Icons.spa, size: 64, color: context.tint(Colors.green)),
         const SizedBox(height: 16),
         Text(
           "Rien à faire aujourd'hui 🌿",
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+          style: TextStyle(fontSize: 16, color: context.muted),
         ),
       ],
     );
@@ -125,9 +126,9 @@ class _TodayScreenState extends State<TodayScreen> {
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: color[400]),
+          Icon(icon, size: 20, color: context.accent(color)),
           const SizedBox(width: 8),
-          Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: color[700])),
+          Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: context.accent(color))),
         ],
       ),
     );
@@ -140,7 +141,7 @@ class _TodayScreenState extends State<TodayScreen> {
       title: Text(entry.plant.displayName, style: const TextStyle(fontWeight: FontWeight.bold)),
       subtitle: Text(
         late == 0 ? "Prévu aujourd'hui" : "En retard de $late j",
-        style: TextStyle(color: late > 0 ? Colors.red[700] : Colors.grey[600]),
+        style: TextStyle(color: late > 0 ? context.accent(Colors.red) : context.muted),
       ),
       trailing: trailing ?? const Icon(Icons.chevron_right),
       onTap: () => _open(entry.plant),
@@ -148,7 +149,7 @@ class _TodayScreenState extends State<TodayScreen> {
   }
 
   Widget _avatar(Plant plant) => CircleAvatar(
-        backgroundColor: Colors.green[50],
+        backgroundColor: context.tintLight(Colors.green),
         backgroundImage: plant.photoPath != null
             ? ResizeImage(FileImage(PhotoStorage.file(plant.photoPath!)), width: 120)
             : null,

@@ -5,6 +5,7 @@
 
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../../services/photo_import.dart';
 import '../../services/photo_storage.dart';
 
@@ -116,9 +117,9 @@ void _showPickerOptions() {
             height: 250, // Un peu plus grand pour être joli
             width: double.infinity,
             decoration: BoxDecoration(
-              border: Border.all(width: 1, color: Colors.grey),
+              border: Border.all(width: 1, color: context.muted),
               borderRadius: BorderRadius.circular(12),
-              color: Colors.grey[100],
+              color: context.subtle,
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),

@@ -9,20 +9,22 @@ import 'services/share_receiver.dart';
 import 'ui/screens/today_screen.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'ui/screens/my_plants_screen.dart';
+import 'ui/theme/app_theme.dart';
 
 // Permet d'ouvrir un écran hors d'un widget (ex : photo partagée depuis la galerie)
 final navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   await initializeDateFormatting('fr_FR', null);
 
   await PhotoStorage.init();
+  await ThemeController.instance.load();
 
   final db = DatabaseService();
   await db.database;
-  
+
   final notifService = NotificationService();
   // Toucher le résumé quotidien ouvre l'écran « Aujourd'hui »
   notifService.onDigestTapped = _openToday;
@@ -69,45 +71,39 @@ Future<void> _maintenance(DatabaseService db, NotificationService notifications)
 /// Android 15+ dessine l'appli sous la barre de navigation (boutons ou geste) :
 /// on garde tout le contenu au-dessus, sur tous les écrans.
 Widget appFrame(BuildContext context, Widget? child) => ColoredBox(
-      color: Theme.of(context).colorScheme.surface,
-      child: SafeArea(top: false, left: false, right: false, child: child ?? const SizedBox.shrink()),
-    );
+  color: Theme.of(context).colorScheme.surface,
+  child: SafeArea(top: false, left: false, right: false, child: child ?? const SizedBox.shrink()),
+);
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: navigatorKey,
-      builder: appFrame,
-      debugShowCheckedModeBanner: false, // Enlève le bandeau "Debug"
-      title: 'Sève',
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeController.instance,
+      builder: (context, mode, _) => MaterialApp(
+        navigatorKey: navigatorKey,
+        builder: appFrame,
+        debugShowCheckedModeBanner: false, // Enlève le bandeau "Debug"
+        title: 'Sève',
 
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
 
-      supportedLocales: const [
-        Locale('en', ''), // Anglais, souvent laissé par défaut
-        Locale('fr', 'FR'), // 🇫🇷 Le Français 
-      ],
+        supportedLocales: const [
+          Locale('en', ''), // Anglais, souvent laissé par défaut
+          Locale('fr', 'FR'), // 🇫🇷 Le Français
+        ],
 
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color.fromARGB(255, 69, 187, 163), // Vert d'eau
-          secondary: const Color.fromARGB(255, 243, 190, 179), // Rose pâle
-        ),
-        useMaterial3: true,
-        // On force un peu le style de l'AppBar pour qu'il soit joli
-        appBarTheme: const AppBarTheme(
-          centerTitle: true,
-          titleTextStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-        ),
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        themeMode: mode,
+        home: const MyPlantsScreen(), // On lance l'écran d'accueil
       ),
-      home: const MyPlantsScreen(), // On lance l'écran d'accueil
     );
   }
 }

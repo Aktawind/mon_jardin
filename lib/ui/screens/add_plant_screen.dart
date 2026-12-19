@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:uuid/uuid.dart';
 import '../../data/database_service.dart';
 import '../../models/plant.dart';
@@ -250,7 +251,8 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_isEditing ? "Modifier la plante" : "Nouvelle Plante"),
-        backgroundColor: Theme.of(context).colorScheme.secondary,
+        // Rose pâle en clair ; barre sombre en mode sombre
+        backgroundColor: context.isDark ? context.barBg : Theme.of(context).colorScheme.secondary,
       ),
       body: SafeArea( 
         child: SingleChildScrollView(
@@ -444,7 +446,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
                 const SizedBox(height: 32),
 
                 const Divider(),
-                const Text("OPTIONS DE SUIVI", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey)),
+                Text("OPTIONS DE SUIVI", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: context.muted)),
                 
                 SwitchListTile(
                   title: const Text("Suivre l'arrosage"),
@@ -464,7 +466,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
 
                 const SizedBox(height: 24),
                 const Divider(),
-                const Text("DERNIERS SOINS (Pour caler le cycle)", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey)),
+                Text("DERNIERS SOINS (Pour caler le cycle)", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: context.muted)),
                 
                 // 1. ARROSAGE (Date précise)
                 ListTile(
@@ -546,7 +548,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     backgroundColor: Theme.of(context).colorScheme.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
                   ),
                 )
               ],

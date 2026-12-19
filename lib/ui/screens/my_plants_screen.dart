@@ -5,6 +5,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../data/database_service.dart';
 import '../../models/plant.dart';
@@ -65,8 +66,8 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> with SingleTickerProvid
       appBar: AppBar(
         title: const Text("Sève"),
         centerTitle: true,
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: context.barBg,
+        foregroundColor: context.onBar,
         actions: [
           PopupMenuButton<PlantSort>(
             icon: const Icon(Icons.sort),
@@ -88,9 +89,9 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> with SingleTickerProvid
         ],
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: Colors.white,
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.white70,
+          indicatorColor: context.onBar,
+          labelColor: context.onBar,
+          unselectedLabelColor: context.onBar.withValues(alpha: 0.7),
           tabs: const [
             Tab(icon: Icon(Icons.home), text: "Intérieur"),
             Tab(icon: Icon(Icons.park), text: "Extérieur"),
@@ -125,6 +126,8 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> with SingleTickerProvid
         label: const Text("Ajouter une plante"),
         icon: const Icon(Icons.add),
         backgroundColor: Theme.of(context).colorScheme.secondary,
+        // En clair, le rose pâle garde le texte par défaut ; en sombre, celui du schéma
+        foregroundColor: context.isDark ? Theme.of(context).colorScheme.onSecondary : null,
       ),
     );
   }
@@ -210,9 +213,9 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.spa_outlined, size: 64, color: Colors.grey[300]),
+            Icon(Icons.spa_outlined, size: 64, color: context.subtle),
             const SizedBox(height: 16),
-            Text("Aucune plante en ${widget.location}", style: TextStyle(color: Colors.grey[500])),
+            Text("Aucune plante en ${widget.location}", style: TextStyle(color: context.faint)),
           ],
         ),
       );
@@ -228,7 +231,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
             padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
             child: Row(
               children: [
-                Text("${plants.length} sur ${all.length}", style: TextStyle(color: Colors.grey[600], fontSize: 13)),
+                Text("${plants.length} sur ${all.length}", style: TextStyle(color: context.muted, fontSize: 13)),
                 const Spacer(),
                 TextButton(onPressed: _clearFilters, child: const Text("Tout afficher")),
               ],
@@ -237,7 +240,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
         Expanded(
           child: plants.isEmpty
               ? Center(
-                  child: Text("Aucune plante ne correspond.", style: TextStyle(color: Colors.grey[500])),
+                  child: Text("Aucune plante ne correspond.", style: TextStyle(color: context.faint)),
                 )
               : RefreshIndicator(onRefresh: _load, child: _buildList(plants)),
         ),
@@ -293,7 +296,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
     PopupMenuItem<String> header(String text) => PopupMenuItem<String>(
           enabled: false,
           height: 32,
-          child: Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey[600])),
+          child: Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: context.muted)),
         );
     PopupMenuItem<String> choice(String value, String label, bool checked) =>
         CheckedPopupMenuItem<String>(value: value, checked: checked, child: Text(label));
@@ -396,7 +399,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
           tag: plant.id,
           child: CircleAvatar(
             radius: 25,
-            backgroundColor: Colors.green[50],
+            backgroundColor: context.tintLight(Colors.green),
             backgroundImage: plant.photoPath != null
                 ? ResizeImage(FileImage(PhotoStorage.file(plant.photoPath!)), width: 150)
                 : null,
@@ -408,13 +411,13 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (details.isNotEmpty)
-              Text(details, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.grey[600])),
+              Text(details, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: context.muted)),
             if (status != null)
               Text(
                 status,
                 style: TextStyle(
                   fontSize: 12,
-                  color: thirsty ? Theme.of(context).colorScheme.primary : Colors.grey[500],
+                  color: thirsty ? Theme.of(context).colorScheme.primary : context.faint,
                   fontWeight: thirsty ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
@@ -424,13 +427,13 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
             ? IconButton(
                 icon: Icon(
                   days <= 0 ? Icons.water_drop : Icons.check_circle_outline,
-                  color: days <= 0 ? Theme.of(context).colorScheme.primary : Colors.grey,
+                  color: days <= 0 ? Theme.of(context).colorScheme.primary : context.muted,
                   size: 32,
                 ),
                 tooltip: "Arroser",
                 onPressed: () => _waterPlant(plant),
               )
-            : const Icon(Icons.nature, color: Colors.grey),
+            : Icon(Icons.nature, color: context.muted),
         onTap: () async {
           _hideKeyboard();
           await Navigator.push(

@@ -4,6 +4,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../../models/enums.dart';
 import '../../services/plant_match_maker.dart';
 import '../../models/plant_species_data.dart';
@@ -65,8 +66,8 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text("Guide d'Achat"),
-          backgroundColor: Theme.of(context).colorScheme.primary,
-          foregroundColor: Colors.white,
+          backgroundColor: context.barBg,
+          foregroundColor: context.onBar,
           leading: _hasSearched 
               ? IconButton(
                   icon: const Icon(Icons.arrow_back),
@@ -132,7 +133,7 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
           style: ElevatedButton.styleFrom(
             padding: const EdgeInsets.symmetric(vertical: 16),
             backgroundColor: Theme.of(context).colorScheme.primary,
-            foregroundColor: Colors.white,
+            foregroundColor: Theme.of(context).colorScheme.onPrimary,
           ),
         ),
         const SizedBox(height: 40),
@@ -361,7 +362,7 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.search_off, size: 64, color: Colors.grey),
+            Icon(Icons.search_off, size: 64, color: context.muted),
             const SizedBox(height: 16),
             const Text("Aucune plante ne correspond...", style: TextStyle(fontSize: 16)),
             const SizedBox(height: 8),
@@ -391,7 +392,7 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
                   ),
                   title: Text(plantData.species, style: const TextStyle(fontWeight: FontWeight.bold)),
                   subtitle: Text(plantData.difficulty.label), // Utilise ton extension .label
-                  trailing: const Icon(Icons.chevron_right, color: Colors.grey),
+                  trailing: Icon(Icons.chevron_right, color: context.muted),
 
                   onTap: () {
                     Navigator.push(

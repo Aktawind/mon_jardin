@@ -8,6 +8,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../../models/plant.dart';
 import '../../models/plant_event.dart'; 
 import '../../data/database_service.dart';
@@ -95,7 +96,6 @@ class PlantActionMenu extends StatelessWidget {
     
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
       builder: (ctx) => SmartWateringSheet(
         plant: plant,
         onSuccess: onSuccess,
@@ -107,8 +107,7 @@ class PlantActionMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16), // Padding réduit en hauteur
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SafeArea( // Ajout de SafeArea au cas où
@@ -117,7 +116,7 @@ class PlantActionMenu extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Petit indicateur pour tirer le menu (optionnel mais joli et prend peu de place)
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(2)))),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: context.subtle, borderRadius: BorderRadius.circular(2)))),
             const SizedBox(height: 16),
             
             Text(
@@ -138,8 +137,8 @@ class PlantActionMenu extends StatelessWidget {
                 _ActionButton(
                   icon: Icons.water_drop,
                   label: "Arroser",
-                  color: Colors.blue.shade100,
-                  iconColor: Colors.blue.shade800,
+                  color: context.tint(Colors.blue),
+                  iconColor: context.onTint(Colors.blue),
                   onTap: () => _performAction(context, 'water', "Plante arrosée ! 💧"),
                 ),
                 
@@ -147,16 +146,16 @@ class PlantActionMenu extends StatelessWidget {
                   _ActionButton(
                     icon: Icons.science,
                     label: "Engrais", // "Fertiliser" est parfois long, "Engrais" est plus court
-                    color: Colors.purple.shade100,
-                    iconColor: Colors.purple.shade800,
+                    color: context.tint(Colors.purple),
+                    iconColor: context.onTint(Colors.purple),
                     onTap: () => _performAction(context, 'fertilizer', "Miam ! 🧪"),
                   ),
 
                 _ActionButton(
                   icon: Icons.content_cut,
                   label: "Tailler",
-                  color: Colors.green.shade100,
-                  iconColor: Colors.green.shade800,
+                  color: context.tint(Colors.green),
+                  iconColor: context.onTint(Colors.green),
                   onTap: () => _performAction(context, 'prune', "Coup de frais ! ✂️"),
                 ),
 
@@ -164,7 +163,7 @@ class PlantActionMenu extends StatelessWidget {
                    _ActionButton(
                     icon: Icons.shopping_basket,
                     label: "Récolter",
-                    color: Colors.orange.shade100,
+                    color: context.tint(Colors.orange),
                     iconColor: Colors.deepOrange,
                     onTap: () => _performAction(context, 'harvest', "Bon appétit ! 🍅"),
                   ),
@@ -172,8 +171,8 @@ class PlantActionMenu extends StatelessWidget {
                 _ActionButton(
                   icon: Icons.change_circle,
                   label: "Rempoter",
-                  color: Colors.brown.shade100,
-                  iconColor: Colors.brown.shade800,
+                  color: context.tint(Colors.brown),
+                  iconColor: context.onTint(Colors.brown),
                   onTap: () => _performAction(context, 'repot', "Nouvelle maison ! 🪴"),
                 ),
               ],
@@ -187,7 +186,7 @@ class PlantActionMenu extends StatelessWidget {
             ListTile(
               dense: true, // Rend le ListTile plus compact
               contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(radius: 16, backgroundColor: Colors.teal.shade50, child: Icon(Icons.touch_app, size: 18, color: Colors.teal)),
+              leading: CircleAvatar(radius: 16, backgroundColor: context.tintLight(Colors.teal), child: Icon(Icons.touch_app, size: 18, color: Colors.teal)),
               title: const Text("Ajuster (Terre sèche/humide)", style: TextStyle(fontSize: 14)),
               onTap: () => _openObservation(context),
             ),
@@ -195,7 +194,7 @@ class PlantActionMenu extends StatelessWidget {
             ListTile(
               dense: true,
               contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(radius: 16, backgroundColor: Colors.grey.shade50, child: const Icon(Icons.history, size: 18, color: Colors.grey)),
+              leading: CircleAvatar(radius: 16, backgroundColor: context.subtle, child: Icon(Icons.history, size: 18, color: context.muted)),
               title: const Text("J'ai tout fait sans noter", style: TextStyle(fontSize: 14)),
               onTap: () => _resetAll(context),
             ),

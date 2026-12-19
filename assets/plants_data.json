@@ -1767,7 +1767,12 @@
       6,
       7
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Léger, assez riche",
     "pruning": "Supprimez les gourmands et taillez la tête en laissant 4 ou 5 groupes de feuilles.",
     "care": "Arrosage régulier sans mouiller le feuillage.",
@@ -1806,7 +1811,12 @@
     "flowering_months": [],
     "repotting_months": [],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Plutôt léger et bien drainé",
     "pruning": "Retirer uniquement les feuilles abîmées ou malades.",
     "care": "Arroser régulièrement, surtout au début, pour favoriser l’enracinement.",
@@ -1849,7 +1859,12 @@
       7,
       8
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terreau riche et bien drainé.",
     "pruning": "Supprimez les gourmands et coupez la tige principale au-dessus de la deuxième fleur.",
     "care": "Arrosez régulièrement, surtout en période de chaleur, et fertilisez tous les 15 jours.",
@@ -1887,7 +1902,12 @@
     "flowering_months": [],
     "repotting_months": [],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terreau pour légumes, bien drainant.",
     "pruning": "Couper les feuilles jaunies/sèches.",
     "care": "Veiller à l'arrosage régulier, sans excès d'humidité.",
@@ -1932,7 +1952,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terreau premium pour plantes potagères, bien drainant.",
     "pruning": "Couper les feuilles jaunies/sèches.",
     "care": "Arrosages fréquents mais modérés, maintenir le substrat frais.",
@@ -1978,7 +2003,12 @@
       6,
       7
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Ordinaire mais bien drainé",
     "pruning": "Pincer au-dessus de la deuxième feuille et tailler les gourmands.",
     "care": "Arrosez régulièrement au pied, sans mouiller les feuilles.",
@@ -2194,7 +2224,12 @@
     "flowering_months": [],
     "repotting_months": [],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terreau léger et bien drainant.",
     "pruning": "Couper les feuilles jaunies.",
     "care": "Arroser régulièrement pour garder le sol humide.",
@@ -2239,7 +2274,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terre légère, riche et peu humide.",
     "pruning": "Conservez 2-3 germes trapus par tubercule, retirez les autres.",
     "care": "Arrosez modérément et ajustez en fonction des conditions climatiques.",
@@ -2329,7 +2369,12 @@
     "flowering_months": [],
     "repotting_months": [],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Tous types, meuble, profond, drainé",
     "pruning": "Aucune taille nécessaire, couper les feuilles jaunies si besoin.",
     "care": "Peu d'entretien, arroser en cas de sécheresse prolongée.",
@@ -2369,7 +2414,12 @@
     "flowering_months": [],
     "repotting_months": [],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Sol léger, meuble, bien drainé, frais et fertile.",
     "pruning": "Désherber avec soin et couper les feuilles jaunies.",
     "care": "Arroser juste après semis/plantation, puis uniquement si le temps est sec.",
@@ -2408,7 +2458,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terres de jardin meubles et bien drainées, légères et plutôt sableuses.",
     "pruning": "Couper les feuilles jaunies/sèches.",
     "care": "Arrosez légèrement, mais régulièrement pour maintenir le substrat frais.",
@@ -2528,7 +2583,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terreau de qualité, riche en matières organiques et bien drainé.",
     "pruning": "Couper les feuilles jaunies/sèches.",
     "care": "Veiller à l'arrosage régulier et éviter l'eau stagnante.",
@@ -2628,7 +2688,12 @@
       7,
       8
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Léger, riche, bien drainé",
     "pruning": "Supprimez les fleurs dès leur apparition pour favoriser les feuilles.",
     "care": "Arrosez régulièrement sans détremper et fertilisez légèrement.",
@@ -2978,7 +3043,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Riche et léger",
     "pruning": "Couper les feuilles au fur et à mesure des besoins.",
     "care": "Arroser régulièrement et éviter les sols trop riches.",
@@ -3152,7 +3222,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Léger, humifère, pas trop humide",
     "pruning": "Couper les feuilles jaunies/sèches.",
     "care": "Arrosage régulier mais modéré, éviter d'arroser le feuillage.",
@@ -3201,7 +3276,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Sols légers, frais, bien drainés et riches.",
     "pruning": "Ne taillez jamais le petit pois.",
     "care": "Arrosez légèrement mais régulièrement, surtout en pot.",
@@ -3378,7 +3458,12 @@
       6,
       7
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Riche et bien drainé",
     "pruning": "Pincer les tiges au-dessus de la 3e ou 4e feuille.",
     "care": "Éviter que la citrouille reste en contact avec le sol humide.",
@@ -3424,7 +3509,12 @@
       5,
       6
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Riche et bien drainé",
     "pruning": "Pincer la tige principale pour favoriser les ramifications.",
     "care": "Arrosage régulier mais limité, éviter de mouiller le feuillage.",
@@ -3677,7 +3767,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terre fertile bien drainée",
     "pruning": "Retirez les fleurs fanées pour favoriser l'apparition de nouvelles fleurs.",
     "care": "Arrosez régulièrement sans excès et apportez de l'engrais pour plantes fleuries.",
@@ -3722,7 +3817,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terreau spécial plantes fleuries",
     "pruning": "Supprimez les fleurs fanées au fur et à mesure.",
     "care": "Arrosez en cas de forte chaleur, évitez l'excès d'humidité.",
@@ -4106,7 +4206,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terre ordinaire, léger, bien drainé",
     "pruning": "Supprimez les fleurs fanées régulièrement pour stimuler la production continue.",
     "care": "Arrosage régulier après le semis, inutile une fois bien installé.",
@@ -4154,7 +4259,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Le sol doit être bien drainé et riche en matière organique.",
     "pruning": "Supprimez les fleurs fanées au fur et à mesure.",
     "care": "Un désherbage régulier est nécessaire pour éviter la pousse des mauvaises herbes.",
@@ -5092,7 +5202,12 @@
       3,
       4
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "substrat bien drainant, mélange de terre de bruyère et terreau avec du sable",
     "pruning": "taille légère après floraison, réduire les rameaux fleuris",
     "care": "arrosages réguliers, maintenir frais mais jamais détrempé",
@@ -6258,7 +6373,12 @@
     "pruning_months": [
       4
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Ordinaire à humifère, plutôt frais, bien drainé",
     "pruning": "Supprimez les hampes florales fanées après la floraison",
     "care": "Arrosez régulièrement la première année, puis en été si la sécheresse dure",
@@ -6299,7 +6419,12 @@
       3,
       4
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Mélange de terre de jardin avec du terreau pour plantes fleuries.",
     "pruning": "Couper les tiges de 10 à 25 cm après la floraison.",
     "care": "Arroser généreusement au printemps et en été, réduire les arrosages en hiver.",
@@ -7510,7 +7635,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Sols frais, riches, bien drainés et légèrement acides à neutres.",
     "pruning": "Retirez les fleurs fanées au fur et à mesure.",
     "care": "Arrosez régulièrement mais sans excès, surtout en été.",
@@ -7563,7 +7693,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Normal, frais, bien drainé",
     "pruning": "Supprimez les fleurs fanées pour encourager une floraison continue.",
     "care": "Arrosez régulièrement, surtout pendant les périodes sèches.",
@@ -7707,7 +7842,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Pauvre à modérément fertile, bien drainé.",
     "pruning": "Pas de taille nécessaire. Supprimez les fleurs fanées pour prolonger la floraison.",
     "care": "Arrosage modéré en pleine terre, plus régulier en pot, sans excès d'eau.",
@@ -7756,7 +7896,12 @@
     "pruning_months": [
       6
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Ordinaire ou plutôt riche",
     "pruning": "Supprimez les fleurs fanées pour prolonger la floraison.",
     "care": "Arrosage inutile sauf en période de sécheresse prolongée.",
@@ -7802,7 +7947,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Sol léger, bien drainé, pauvre à modérément fertile",
     "pruning": "Supprimez éventuellement les fleurs fanées pour prolonger la floraison.",
     "care": "Arrosez uniquement en cas de sécheresse prolongée.",
@@ -7844,7 +7994,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Riche, humifère, bien drainé.",
     "pruning": "Coupez les fleurs fanées pour favoriser le développement de nouvelles fleurs.",
     "care": "Arrosage régulier, surtout en période de sécheresse.",
@@ -8187,7 +8342,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Terreau plantes fleuries",
     "pruning": "Aucune taille n'est nécessaire.",
     "care": "Arroser régulièrement en cas de fortes chaleurs.",
@@ -10257,7 +10417,12 @@
       4,
       5
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Sols profonds et frais",
     "pruning": "À la floraison, pincer les extrémités des tiges pour favoriser les gousses.",
     "care": "Binez et sarclez régulièrement.",

@@ -7,6 +7,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 import '../../data/database_service.dart';
@@ -251,9 +252,9 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.photo_library_outlined, size: 64, color: Colors.grey[300]),
+          Icon(Icons.photo_library_outlined, size: 64, color: context.subtle),
           const SizedBox(height: 16),
-          const Text("Aucune photo pour l'instant.", style: TextStyle(color: Colors.grey)),
+          Text("Aucune photo pour l'instant.", style: TextStyle(color: context.muted)),
           const SizedBox(height: 8),
           ElevatedButton.icon(
             onPressed: _addPhotos,
@@ -298,8 +299,8 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                         fit: BoxFit.cover,
                         cacheWidth: thumbWidth,
                         errorBuilder: (_, __, ___) => Container(
-                          color: Colors.grey[200],
-                          child: const Icon(Icons.broken_image, color: Colors.grey),
+                          color: context.subtle,
+                          child: Icon(Icons.broken_image, color: context.muted),
                         ),
                       ),
                       if (_isCover(photo))
@@ -309,7 +310,7 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Colors.black54,
+                              color: context.muted,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Row(
@@ -338,7 +339,7 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                         style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(width: 4),
-                      Icon(Icons.edit_calendar, size: 14, color: Colors.grey[600]),
+                      Icon(Icons.edit_calendar, size: 14, color: context.muted),
                     ],
                   ),
                 ),
@@ -427,9 +428,9 @@ class _PhotoViewerState extends State<_PhotoViewer> {
     final cover = widget.isCover(photo);
     final note = photo.note;
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: context.colors.onSurface,
       appBar: AppBar(
-        backgroundColor: Colors.black,
+        backgroundColor: context.colors.onSurface,
         foregroundColor: Colors.white,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -482,7 +483,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
               right: 0,
               bottom: 0,
               child: Container(
-                color: Colors.black54,
+                color: context.muted,
                 padding: const EdgeInsets.all(16),
                 child: SafeArea(
                   top: false,

@@ -4,6 +4,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../../services/diagnostic_service.dart';
 import '../../models/diagnostic_node.dart';
 import '../common/main_drawer.dart'; // Si tu veux le menu
@@ -90,8 +91,8 @@ class _DoctorPlantScreenState extends State<DoctorPlantScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Dr. Chlorofeel 🌱"),
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: context.barBg,
+        foregroundColor: context.onBar,
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -137,8 +138,8 @@ class _DoctorPlantScreenState extends State<DoctorPlantScreen> {
               ),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.grey[100],
-                border: Border(top: BorderSide(color: Colors.grey[300]!)),
+                color: context.subtle,
+                border: Border(top: BorderSide(color: context.subtle)),
               ),
               child: Scrollbar( // Ajout de la barre de scroll visuelle
                 thumbVisibility: true,
@@ -149,10 +150,10 @@ class _DoctorPlantScreenState extends State<DoctorPlantScreen> {
                   child: ElevatedButton(
                     onPressed: () => _onChoiceSelected(choice),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
+                      backgroundColor: context.colors.surface,
                       foregroundColor: Theme.of(context).colorScheme.primary,
                       padding: const EdgeInsets.symmetric(vertical: 12),
-                      side: const BorderSide(color: Colors.teal),
+                      side: BorderSide(color: Theme.of(context).colorScheme.primary),
                     ),
                     child: Text(choice.label),
                   ),
@@ -195,19 +196,19 @@ class _DoctorBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color bubbleColor = Colors.teal.shade50;
-    Color textColor = Colors.black87;
+    Color bubbleColor = context.tintLight(Colors.teal);
+    Color textColor = context.muted;
     
     if (isSolution) {
       if (severity == 'high') {
-        bubbleColor = Colors.red.shade50;
-        textColor = Colors.red.shade900;
+        bubbleColor = context.tintLight(Colors.red);
+        textColor = context.onTint(Colors.red);
       } else if (severity == 'medium') {
-        bubbleColor = Colors.orange.shade50;
-        textColor = Colors.orange.shade900;
+        bubbleColor = context.tintLight(Colors.orange);
+        textColor = context.onTint(Colors.orange);
       } else {
-        bubbleColor = Colors.green.shade50;
-        textColor = Colors.green.shade900;
+        bubbleColor = context.tintLight(Colors.green);
+        textColor = context.onTint(Colors.green);
       }
     }
 

@@ -3,6 +3,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../../data/database_service.dart';
 import '../../models/calendar_task.dart';
 import '../../services/task_actions.dart';
@@ -21,7 +22,7 @@ Future<int?> showPruneFrequencyDialog(BuildContext context, int current, {String
               children: [
                 Icon(
                   entry.key == current ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-                  color: entry.key == current ? Theme.of(ctx).colorScheme.primary : Colors.grey,
+                  color: entry.key == current ? Theme.of(ctx).colorScheme.primary : context.muted,
                   size: 20,
                 ),
                 const SizedBox(width: 12),

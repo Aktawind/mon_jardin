@@ -6,6 +6,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../../models/plant_species_data.dart';
 import '../../models/enums.dart'; // Pour les labels
 import 'add_plant_screen.dart'; // Pour le bouton ajouter
@@ -27,11 +28,11 @@ class EncyclopediaDetailScreen extends StatelessWidget {
                 data.repottingMonths.isNotEmpty;
 
     return Scaffold(
-      backgroundColor: Colors.green[50], // Fond légèrement coloré pour distinguer
+      backgroundColor: context.tintLight(Colors.green), // Fond légèrement coloré pour distinguer
       appBar: AppBar(
         title: Text(data.species),
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: context.barBg,
+        foregroundColor: context.onBar,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
@@ -146,7 +147,7 @@ class EncyclopediaDetailScreen extends StatelessWidget {
         label: const Text("Ajouter à mon jardin"),
         icon: const Icon(Icons.add),
         backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
       ),
     );
   }
@@ -154,23 +155,23 @@ class EncyclopediaDetailScreen extends StatelessWidget {
   // --- HELPERS ---
 
   Widget _buildSectionTitle(String title) {
-    return Padding(
+    return Builder(builder: (context) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
       child: Text(
         title.toUpperCase(),
-        style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.green[800], letterSpacing: 1.1),
+        style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: context.onTint(Colors.green), letterSpacing: 1.1),
       ),
-    );
+    ));
   }
 
   Widget _buildRow(IconData icon, String label, String value) {
     if (value.isEmpty) return const SizedBox.shrink();
-    return ListTile(
+    return Builder(builder: (context) => ListTile(
       //leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
-      title: Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey)),
-      subtitle: Text(value, style: const TextStyle(fontSize: 15, color: Colors.black87)),
+      title: Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: context.muted)),
+      subtitle: Text(value, style: TextStyle(fontSize: 15, color: context.colors.onSurface)),
       dense: true,
-    );
+    ));
   }
 
   Widget _buildCalendarRow(IconData icon, String label, List<int> months) {

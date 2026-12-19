@@ -6,6 +6,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../../models/plant.dart';
 import '../../data/database_service.dart';
 import '../../services/notification_service.dart';
@@ -76,8 +77,7 @@ class SmartWateringSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(24),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
@@ -85,7 +85,7 @@ class SmartWateringSheet extends StatelessWidget {
         children: [
           const Text("État de la terre", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          Text("Pour ajuster le cycle de ${plant.displayName}", style: const TextStyle(color: Colors.grey)),
+          Text("Pour ajuster le cycle de ${plant.displayName}", style: TextStyle(color: context.muted)),
           const SizedBox(height: 24),
           
           ListTile(

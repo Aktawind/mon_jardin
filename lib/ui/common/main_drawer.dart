@@ -9,6 +9,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../screens/my_plants_screen.dart';
 import '../screens/calendar_screen.dart';
 import '../screens/settings_screen.dart';
@@ -97,13 +98,13 @@ class MainDrawer extends StatelessWidget {
               bottom: 24,
             ),
             decoration: BoxDecoration(
-              color: theme.colorScheme.primary,
+              color: context.barBg,
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  theme.colorScheme.primary,
-                  theme.colorScheme.primary.withValues(alpha: 0.8),
+                  context.barBg,
+                  context.barBg.withValues(alpha: 0.8),
                 ],
               ),
             ),
@@ -112,16 +113,16 @@ class MainDrawer extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 36, // Taille 72x72
-                  backgroundColor: Colors.white,
+                  backgroundColor: context.colors.surface,
                   child: Icon(Icons.spa, color: theme.colorScheme.primary, size: 40),
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   "Sève",
                   style: TextStyle(
                     fontSize: 24, 
                     fontWeight: FontWeight.bold, 
-                    color: Colors.white,
+                    color: context.onBar,
                     letterSpacing: 1.5,
                   ),
                 ),
@@ -130,7 +131,7 @@ class MainDrawer extends StatelessWidget {
                   "Mon compagnon végétal",
                   style: TextStyle(
                     fontSize: 14, 
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: context.onBar.withValues(alpha: 0.9),
                     fontStyle: FontStyle.italic,
                   ),
                 ),
@@ -182,22 +183,20 @@ class MainDrawer extends StatelessWidget {
     final isSelected = currentIndex == index;
     final theme = Theme.of(context);
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 2), // Petit espacement
-      decoration: BoxDecoration(
-        color: isSelected ? theme.colorScheme.primary.withValues(alpha: 0.1) : null,
-        borderRadius: BorderRadius.circular(8),
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2), // Petit espacement
       child: ListTile(
+        tileColor: isSelected ? theme.colorScheme.primary.withValues(alpha: 0.1) : null,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         leading: Icon(
           icon, 
-          color: isSelected ? theme.colorScheme.primary : Colors.grey[700]
+          color: isSelected ? theme.colorScheme.primary : context.muted
         ),
         title: Text(
           title, 
           style: TextStyle(
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            color: isSelected ? theme.colorScheme.primary : Colors.black87,
+            color: isSelected ? theme.colorScheme.primary : context.muted,
           ),
         ),
         onTap: () => _navigateTo(context, index),

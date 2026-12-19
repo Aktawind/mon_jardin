@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../../services/encyclopedia_service.dart';
 import '../../models/plant_species_data.dart';
 import '../../models/enums.dart';
@@ -67,8 +68,8 @@ class _EncyclopediaListScreenState extends State<EncyclopediaListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Encyclopédie"),
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: context.barBg,
+        foregroundColor: context.onBar,
       ),
       drawer: const MainDrawer(currentIndex: 3), // Index 3 pour l'Encyclopédie (à ajouter dans le drawer)
       body: Column(
@@ -85,7 +86,7 @@ class _EncyclopediaListScreenState extends State<EncyclopediaListScreen> {
                     hintText: "Rechercher une plante...",
                     prefixIcon: const Icon(Icons.search),
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: context.colors.surface,
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                   ),
@@ -154,9 +155,9 @@ class _EncyclopediaListScreenState extends State<EncyclopediaListScreen> {
           _filter();
         });
       },
-      checkmarkColor: Colors.white,
+      checkmarkColor: Theme.of(context).colorScheme.onPrimary,
       selectedColor: Theme.of(context).colorScheme.primary,
-      labelStyle: TextStyle(color: isSelected ? Colors.white : Colors.black),
+      labelStyle: TextStyle(color: isSelected ? Theme.of(context).colorScheme.onPrimary : context.colors.onSurface),
     );
   }
 }

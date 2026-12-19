@@ -11,6 +11,7 @@ import '../../services/backup_service.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../services/notification_service.dart';
 import 'my_plants_screen.dart';
+import '../theme/app_theme.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -70,11 +71,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Paramètres"),
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: context.barBg,
+        foregroundColor: context.onBar,
       ),
       body: ListView(
         children: [
+          _buildSectionTitle("Apparence"),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: ValueListenableBuilder<ThemeMode>(
+              valueListenable: ThemeController.instance,
+              builder: (context, mode, _) => SegmentedButton<ThemeMode>(
+                segments: const [
+                  ButtonSegment(value: ThemeMode.system, icon: Icon(Icons.brightness_auto), label: Text("Auto")),
+                  ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode), label: Text("Clair")),
+                  ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode), label: Text("Sombre")),
+                ],
+                selected: {mode},
+                onSelectionChanged: (s) => ThemeController.instance.set(s.first),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text("Auto suit le réglage du téléphone.", style: TextStyle(fontSize: 12, color: context.muted)),
+          ),
+
           _buildSectionTitle("Notifications"),
           
           SwitchListTile(

@@ -3,6 +3,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../../models/plant.dart';
 import '../../models/plant_event.dart';
@@ -55,10 +56,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
       case 'repot': return Colors.orange;
       case 'prune': return Colors.green;
       case 'harvest': return Colors.redAccent;
-      case 'sow': return Colors.lime.shade800;
+      case 'sow': return context.onTint(Colors.lime);
       case 'planting': return Colors.brown;
       case 'end': return Colors.blueGrey;
-      default: return Colors.grey;
+      default: return context.muted;
     }
   }
 
@@ -109,7 +110,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Journal de ${widget.plant.displayName}"), // Utilise le getter intelligent
-        backgroundColor: Theme.of(context).colorScheme.secondary,
+        // Rose pâle en clair ; barre sombre en mode sombre
+        backgroundColor: context.isDark ? context.barBg : Theme.of(context).colorScheme.secondary,
       ),
       body: FutureBuilder<List<PlantEvent>>(
         future: _historyFuture,
@@ -123,9 +125,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.history_toggle_off, size: 64, color: Colors.grey[300]),
+                  Icon(Icons.history_toggle_off, size: 64, color: context.subtle),
                   const SizedBox(height: 16),
-                  const Text("Aucun historique pour l'instant.", style: TextStyle(color: Colors.grey)),
+                  Text("Aucun historique pour l'instant.", style: TextStyle(color: context.muted)),
                 ],
               ),
             );
@@ -148,10 +150,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   children: [
                     Text(DateFormat('EEEE d MMMM yyyy à HH:mm', 'fr_FR').format(event.date)),
                     if (event.note != null && event.note!.isNotEmpty)
-                      Text(event.note!, style: TextStyle(fontStyle: FontStyle.italic, color: Colors.grey[600], fontSize: 12)),
+                      Text(event.note!, style: TextStyle(fontStyle: FontStyle.italic, color: context.muted, fontSize: 12)),
                   ],
                 ),
-                trailing: const Icon(Icons.delete_outline, size: 18, color: Colors.grey),
+                trailing: Icon(Icons.delete_outline, size: 18, color: context.muted),
                 onTap: () {
                   // Clic simple : on pourrait ouvrir un détail, mais ici rien pour l'instant
                 },

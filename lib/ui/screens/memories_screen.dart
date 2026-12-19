@@ -5,6 +5,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../../data/database_service.dart';
 import '../../models/plant.dart';
@@ -78,13 +79,13 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.local_florist_outlined, size: 64, color: Colors.grey[300]),
+            Icon(Icons.local_florist_outlined, size: 64, color: context.subtle),
             const SizedBox(height: 16),
             Text(
               "Aucun souvenir pour l'instant.\n\nQuand une plante meurt, est donnée ou qu'une culture se termine, "
               "choisis « Fin de vie » dans sa fiche : elle arrivera ici avec ses photos et son journal.",
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey[500]),
+              style: TextStyle(color: context.faint),
             ),
           ],
         ),
@@ -100,11 +101,11 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
 
     Widget avatar = CircleAvatar(
       radius: 25,
-      backgroundColor: Colors.grey[200],
+      backgroundColor: context.subtle,
       backgroundImage: plant.photoPath != null
           ? ResizeImage(FileImage(PhotoStorage.file(plant.photoPath!)), width: 150)
           : null,
-      child: plant.photoPath == null ? Icon(Icons.spa, color: Colors.grey[400]) : null,
+      child: plant.photoPath == null ? Icon(Icons.spa, color: context.faint) : null,
     );
     // Les plantes mortes en noir et blanc, discrètement
     if (status == PlantStatus.dead) {
@@ -130,13 +131,13 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
           children: [
             Row(
               children: [
-                Icon(status.icon, size: 14, color: status.color[700]),
+                Icon(status.icon, size: 14, color: context.accent(status.color)),
                 const SizedBox(width: 4),
-                Flexible(child: Text(when, style: TextStyle(color: status.color[800], fontSize: 13))),
+                Flexible(child: Text(when, style: TextStyle(color: context.onTint(status.color), fontSize: 13))),
               ],
             ),
             if (date != null)
-              Text(durationText(plant.dateAdded, date), style: TextStyle(color: Colors.grey[600], fontSize: 12)),
+              Text(durationText(plant.dateAdded, date), style: TextStyle(color: context.muted, fontSize: 12)),
             if (note != null && note.isNotEmpty)
               Text(note, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontStyle: FontStyle.italic, fontSize: 13)),
           ],

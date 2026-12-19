@@ -6,6 +6,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import '../../data/database_service.dart';
 import '../../models/plant.dart';
@@ -137,7 +138,7 @@ class _ShareToPlantScreenState extends State<ShareToPlantScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
                     "${widget.unreadable} photo(s) n'ont pas pu être lues et seront ignorées.",
-                    style: TextStyle(color: Colors.orange[800], fontSize: 13),
+                    style: TextStyle(color: context.onTint(Colors.orange), fontSize: 13),
                   ),
                 ),
               SwitchListTile(
@@ -187,8 +188,8 @@ class _ShareToPlantScreenState extends State<ShareToPlantScreen> {
             cacheWidth: 240,
             errorBuilder: (_, __, ___) => Container(
               width: 86,
-              color: Colors.grey[200],
-              child: const Icon(Icons.image, color: Colors.grey),
+              color: context.subtle,
+              child: Icon(Icons.image, color: context.muted),
             ),
           ),
         ),
@@ -201,12 +202,12 @@ class _ShareToPlantScreenState extends State<ShareToPlantScreen> {
     if (all == null) return const Center(child: CircularProgressIndicator());
     if (all.isEmpty) {
       return Center(
-        child: Text("Aucune plante pour l'instant.", style: TextStyle(color: Colors.grey[500])),
+        child: Text("Aucune plante pour l'instant.", style: TextStyle(color: context.faint)),
       );
     }
     final plants = applyQuery(all, PlantFilter(query: _search.text), PlantSort.name);
     if (plants.isEmpty) {
-      return Center(child: Text("Aucune plante ne correspond.", style: TextStyle(color: Colors.grey[500])));
+      return Center(child: Text("Aucune plante ne correspond.", style: TextStyle(color: context.faint)));
     }
 
     return ListView.builder(
@@ -217,7 +218,7 @@ class _ShareToPlantScreenState extends State<ShareToPlantScreen> {
         final room = roomOf(plant);
         return ListTile(
           leading: CircleAvatar(
-            backgroundColor: Colors.green[50],
+            backgroundColor: context.tintLight(Colors.green),
             backgroundImage: plant.photoPath != null
                 ? ResizeImage(FileImage(PhotoStorage.file(plant.photoPath!)), width: 120)
                 : null,

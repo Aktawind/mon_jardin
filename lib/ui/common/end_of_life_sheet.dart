@@ -5,6 +5,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../../data/database_service.dart';
 import '../../models/plant.dart';
@@ -89,7 +90,7 @@ class _EndOfLifeSheetState extends State<_EndOfLifeSheet> {
               const SizedBox(height: 4),
               Text(
                 "Elle quitte tes listes et tes rappels, mais tu gardes ses photos et son journal dans « Souvenirs ».",
-                style: TextStyle(color: Colors.grey[600], fontSize: 13),
+                style: TextStyle(color: context.muted, fontSize: 13),
               ),
               const SizedBox(height: 16),
               Wrap(

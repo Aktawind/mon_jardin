@@ -5,6 +5,7 @@
 */
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../../models/plant.dart';
 
 class PlantManagementMenu extends StatelessWidget {
@@ -46,8 +47,7 @@ class PlantManagementMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 24),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SafeArea(
@@ -87,7 +87,7 @@ class PlantManagementMenu extends StatelessWidget {
             if (plant.location == 'Potager')
               _item(context, Icons.replay, Colors.green, "Replanter l'an prochain", onReplant),
             ListTile(
-              leading: const Icon(Icons.edit, color: Colors.grey),
+              leading: Icon(Icons.edit, color: context.muted),
               title: const Text("Modifier la fiche"),
               onTap: () {
                 Navigator.pop(context);

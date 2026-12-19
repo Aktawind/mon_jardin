@@ -13,7 +13,7 @@ numéro de correctif (`2.1.1`, `2.1.2`…).
 | [2.4](#24--cimetière-et-fin-de-culture) | Cimetière et fin de culture | Publiée |
 | [2.5](#25--notification-quotidienne-groupée) | Notification quotidienne groupée | Publiée |
 | [2.6](#26--calendrier) | Calendrier | Publiée |
-| [2.7](#27--mode-sombre) | Mode sombre | À faire |
+| [2.7](#27--mode-sombre) | Mode sombre | Publiée |
 | [3.0](#30--synchronisation-google-drive) | Synchronisation Google Drive | À faire |
 | [3.x](#3x--contenus) | Encyclopédie, Docteur, Vacances, Guide d'achat | À faire |
 

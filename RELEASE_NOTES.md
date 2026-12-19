@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.7.0 - "Mode sombre"
+
+Thème sombre sur tous les écrans, réglage Auto / Clair / Sombre, couleurs écrites en dur
+remplacées par celles du thème. Détails : `docs/releases/v2.7.0.md`.
+
 ### v2.6.1 - "Saisons et fiches corrigées"
 
 Une action ratée attend sa période suivante (engrais hors repos, rempotage dans sa période),

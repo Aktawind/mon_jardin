@@ -7,6 +7,7 @@
 
 import '../../services/photo_storage.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart'; 
 import '../../models/plant.dart';
 import '../../data/database_service.dart';
@@ -118,7 +119,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(status.icon, color: status.color[700]),
+          Icon(status.icon, color: context.accent(status.color)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -126,10 +127,10 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
               children: [
                 Text(
                   date == null ? status.label : "${status.label} le ${DateFormat('d MMMM yyyy', 'fr_FR').format(date)}",
-                  style: TextStyle(fontWeight: FontWeight.bold, color: status.color[800]),
+                  style: TextStyle(fontWeight: FontWeight.bold, color: context.onTint(status.color)),
                 ),
                 if (date != null)
-                  Text(durationText(_plant.dateAdded, date), style: TextStyle(color: Colors.grey[700], fontSize: 13)),
+                  Text(durationText(_plant.dateAdded, date), style: TextStyle(color: context.muted, fontSize: 13)),
                 if (note != null && note.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
@@ -213,7 +214,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: TextStyle(fontSize: 12, color: Colors.grey[600], fontWeight: FontWeight.bold)),
+                Text(title, style: TextStyle(fontSize: 12, color: context.muted, fontWeight: FontWeight.bold)),
                 Text(value, style: const TextStyle(fontSize: 15)),
               ],
             ),
@@ -257,7 +258,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
         Container(
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
-            color: Colors.grey[100],
+            color: context.subtle,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -283,8 +284,8 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
               icon: const Icon(Icons.arrow_forward),
               label: Text(currentStep == 0 ? "J'ai semé (Passer en Semis)" : "J'ai planté (Passer en Terre)"),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green[100],
-                foregroundColor: Colors.green[900],
+                backgroundColor: context.tint(Colors.green),
+                foregroundColor: context.onTint(Colors.green),
               ),
             ),
           ),
@@ -296,8 +297,8 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
               icon: const Icon(Icons.agriculture),
               label: const Text("Culture terminée (arrachée)"),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.orange[100],
-                foregroundColor: Colors.orange[900],
+                backgroundColor: context.tint(Colors.orange),
+                foregroundColor: context.onTint(Colors.orange),
               ),
             ),
           ),
@@ -309,9 +310,9 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
     return Column(
       children: [
         CircleAvatar(
-          backgroundColor: isReached ? (isCurrent ? Colors.green : Colors.green[200]) : Colors.grey[300],
+          backgroundColor: isReached ? (isCurrent ? Colors.green : context.tint(Colors.green)) : context.subtle,
           radius: 20,
-          child: Icon(icon, color: isReached ? Colors.white : Colors.grey, size: 20),
+          child: Icon(icon, color: isReached ? Colors.white : context.muted, size: 20),
         ),
         const SizedBox(height: 4),
         Text(
@@ -319,7 +320,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
           style: TextStyle(
             fontSize: 12,
             fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
-            color: isCurrent ? Colors.black : Colors.grey,
+            color: isCurrent ? context.colors.onSurface : context.muted,
           ),
         ),
       ],
@@ -327,7 +328,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
   }
 
   Widget _buildArrow() {
-    return const Icon(Icons.chevron_right, color: Colors.grey, size: 20);
+    return Icon(Icons.chevron_right, color: context.muted, size: 20);
   }
 
   // Action pour avancer d'une étape
@@ -383,7 +384,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
           SliverAppBar(
             expandedHeight: 300.0,
             pinned: true, // La barre reste visible quand on scrolle
-            backgroundColor: Theme.of(context).colorScheme.primary,
+            backgroundColor: context.barBg,
             actions: [
               Padding(
                 padding: const EdgeInsets.only(right: 8.0),
@@ -398,7 +399,6 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                     onPressed: () {
                       showModalBottomSheet(
                         context: context,
-                        backgroundColor: Colors.transparent,
                         builder: (ctx) => PlantManagementMenu(
                           plant: _plant,
                           onEdit: _editPlant,
@@ -452,7 +452,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                   onTap: _openAlbum, // Toucher la photo ouvre l'album
                   child: _plant.photoPath != null
                       ? Image.file(PhotoStorage.file(_plant.photoPath!), fit: BoxFit.cover)
-                      : Container(color: Colors.grey[300], child: const Icon(Icons.spa, size: 80, color: Colors.white)),
+                      : Container(color: context.subtle, child: Icon(Icons.spa, size: 80, color: context.faint)),
                 ),
               ),
             ),
@@ -469,14 +469,14 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                   Text(_plant.species, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic)),
                   Row(
                     children: [
-                      const Icon(Icons.place, size: 16, color: Colors.grey),
+                      Icon(Icons.place, size: 16, color: context.muted),
                       const SizedBox(width: 4),
                       Text(
                         // Condition ternaire : Si on a une pièce, on l'affiche avec le tiret, sinon juste le lieu
                         (_plant.room != null && _plant.room!.isNotEmpty)
                             ? "${_plant.location} - ${_plant.room}"
                             : _plant.location,
-                        style: const TextStyle(fontSize: 16, color: Colors.grey),
+                        style: TextStyle(fontSize: 16, color: context.muted),
                       ),
                     ],
                   ),
@@ -504,7 +504,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                           label: "Arrosage",
                           date: nextWaterText,
                           icon: Icons.water_drop,
-                          color: Colors.blue[100]!,
+                          color: context.tint(Colors.blue),
                         ),
                       ),
                       
@@ -515,7 +515,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                             label: "Engrais",
                             date: nextFertilizer,
                             icon: Icons.science,
-                            color: Colors.purple[100]!,
+                            color: context.tint(Colors.purple),
                           ),
                         ),
                         
@@ -524,7 +524,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                           label: "Rempotage",
                           date: nextRepot,
                           icon: Icons.change_circle,
-                          color: Colors.orange[100]!,
+                          color: context.tint(Colors.orange),
                         ),
                     ],
                   ),
@@ -569,17 +569,17 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey.shade300),
+                      border: Border.all(color: context.colors.outlineVariant),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.info_outline, color: Colors.grey),
+                        Icon(Icons.info_outline, color: context.muted),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             _waterFrequencyText(),
-                            style: const TextStyle(fontStyle: FontStyle.italic, color: Colors.grey),
+                            style: TextStyle(fontStyle: FontStyle.italic, color: context.muted),
                           ),
                         ),
                       ],
@@ -600,7 +600,6 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
         onPressed: () {
           showModalBottomSheet(
             context: context,
-            backgroundColor: Colors.transparent, // Important pour voir les coins ronds
             builder: (ctx) => PlantActionMenu(
               plant: _plant,
               onSuccess: () async {
@@ -645,10 +644,10 @@ class _StatusBadge extends StatelessWidget {
               color: color,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: Colors.black54, size: 24),
+            child: Icon(icon, color: context.muted, size: 24),
           ),
           const SizedBox(height: 8),
-          Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+          Text(label, style: TextStyle(fontSize: 12, color: context.muted)),
           Text(
             date,
             style: const TextStyle(fontWeight: FontWeight.bold),
