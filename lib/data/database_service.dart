@@ -37,7 +37,7 @@ class DatabaseService {
     // On ouvre la base. Si la version change, on appelle onUpgrade
     return await openDatabase(
       path,
-      version: 11,
+      version: 12,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -76,7 +76,9 @@ class DatabaseService {
         status TEXT DEFAULT 'alive',
         status_date TEXT,
         status_note TEXT,
-        prune_every INTEGER DEFAULT 1
+        prune_every INTEGER DEFAULT 1,
+        skips TEXT,
+        harvest_off INTEGER DEFAULT 0
       )
     ''');
 
@@ -190,6 +192,11 @@ class DatabaseService {
     if (oldVersion < 11) {
       // Taille tous les N ans (1 = chaque année, 0 = jamais)
       await db.execute("ALTER TABLE plants ADD COLUMN prune_every INTEGER DEFAULT 1");
+    }
+    if (oldVersion < 12) {
+      // « Pas cette fois » / « Ne plus proposer » la récolte
+      await db.execute("ALTER TABLE plants ADD COLUMN skips TEXT");
+      await db.execute("ALTER TABLE plants ADD COLUMN harvest_off INTEGER DEFAULT 0");
     }
   }
 
@@ -346,6 +353,7 @@ class DatabaseService {
       trackFertilizer: old.trackFertilizer,
       waterCustom: old.waterCustom,
       pruneEveryYears: old.pruneEveryYears,
+      harvestOff: old.harvestOff,
     );
     await insertPlant(fresh);
     return fresh;

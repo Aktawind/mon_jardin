@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.8.0 - "Reporter ou arrêter une tâche"
+
+« Pas cette fois » et « Ne plus proposer » sur les tâches, rappel de récolte dans la fiche,
+fiches Cactus et Plante grasse. Détails : `docs/releases/v2.8.0.md`.
+
 ### v2.7.0 - "Mode sombre"
 
 Thème sombre sur tous les écrans, réglage Auto / Clair / Sombre, couleurs écrites en dur

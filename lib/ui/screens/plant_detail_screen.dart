@@ -155,6 +155,15 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
     } catch (_) {}
   }
 
+  // Rappel de récolte (un olivier d'ornement, par exemple, n'est pas cueilli)
+  Future<void> _setHarvest(bool on) async {
+    await DatabaseService().updatePlant(_plant.copyWith(harvestOff: !on));
+    await _reload();
+    try {
+      await NotificationService().rescheduleAll();
+    } catch (_) {}
+  }
+
   // Recharge la plante depuis la base (quel que soit son statut)
   Future<void> _reload() async {
     final updatedPlant = await DatabaseService().getPlant(_plant.id);
@@ -560,6 +569,17 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                       subtitle: Text(pruneFrequencies[_plant.pruneEveryYears] ?? "Tous les ${_plant.pruneEveryYears} ans"),
                       trailing: const Icon(Icons.edit, size: 18),
                       onTap: _editPruneFrequency,
+                    ),
+                  if ((speciesData?.harvestMonths.isNotEmpty ?? false) &&
+                      !_plant.isArchived &&
+                      _plant.lifecycleStage == 'planted')
+                    SwitchListTile(
+                      contentPadding: const EdgeInsets.only(left: 32),
+                      dense: true,
+                      title: const Text("Rappel de récolte"),
+                      subtitle: Text(_plant.harvestOff ? "Pas de rappel" : "Pendant la période de récolte"),
+                      value: !_plant.harvestOff,
+                      onChanged: _setHarvest,
                     ),
                   _buildInfoRow(Icons.volunteer_activism, "Conseils de soin", speciesData?.careInfo ?? "Non renseigné"),
                   _buildInfoRow(Icons.info_outline, "Informations générales", speciesData?.generalInfo ?? "Non renseigné"),

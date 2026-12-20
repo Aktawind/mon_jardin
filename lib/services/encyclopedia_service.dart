@@ -50,13 +50,24 @@ class EncyclopediaService {
   }
 
   // Récupération unique
+  // Par nom, ou par un autre nom (« Mammillaria » → fiche Cactus)
   PlantSpeciesData? getData(String speciesName) {
-    try {
-      return _plants.firstWhere((p) => p.species.toLowerCase() == speciesName.toLowerCase());
-    } catch (e) {
-      return null;
+    final name = speciesName.trim().toLowerCase();
+    if (name.isEmpty) return null;
+    for (final p in _plants) {
+      if (p.species.toLowerCase() == name) return p;
     }
+    for (final p in _plants) {
+      if (p.synonyms.any((s) => s.toLowerCase() == name)) return p;
+    }
+    return null;
   }
+
+  /// Repos d'hiver (pas d'engrais) quand la fiche n'en donne pas : novembre → février.
+  static const defaultRestMonths = [11, 12, 1, 2];
+
+  /// Période de rempotage quand la plante n'a pas de fiche : printemps.
+  static const defaultRepotMonths = [3, 4, 5];
 
   // Pour les tests : remplace le contenu de l'encyclopédie
   @visibleForTesting

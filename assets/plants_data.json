@@ -10487,5 +10487,106 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "root"
+  },
+  "216": {
+    "category": "indoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "repotting_months": [
+      3,
+      4
+    ],
+    "vegType": "",
+    "species": "Cactus",
+    "synonyms": [
+      "Cactée",
+      "Cierge",
+      "Echinocactus",
+      "Coussin de belle-mère",
+      "Mammillaria",
+      "Opuntia",
+      "Figuier de Barbarie",
+      "Cereus",
+      "Gymnocalycium",
+      "Astrophytum"
+    ],
+    "water_summer": 14,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 36,
+    "flowering_months": [
+      5,
+      6,
+      7
+    ],
+    "soil": "Terreau spécial cactées, très drainant (sable, pouzzolane).",
+    "pruning": "Aucune taille : retirez seulement les parties abîmées ou pourries.",
+    "care": "En été, arrosez quand la terre est sèche ; en hiver, ne l'arrosez pas et gardez-le au frais (5-12 °C) et en pleine lumière, c'est ce qui le fait fleurir. Engrais pour cactées pendant la belle saison seulement.",
+    "general": "Les cactus stockent l'eau dans leurs tiges : l'excès d'eau est leur principal ennemi. Repos complet de novembre à février.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "ground"
+  },
+  "217": {
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "repotting_months": [
+      3,
+      4
+    ],
+    "vegType": "",
+    "species": "Plante grasse",
+    "synonyms": [
+      "Succulente",
+      "Aeonium",
+      "Sedum d'intérieur",
+      "Graptopetalum",
+      "Senecio",
+      "Gasteria",
+      "Agave",
+      "Lithops",
+      "Euphorbe"
+    ],
+    "water_summer": 10,
+    "water_winter": 30,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
+    "flowering_months": [],
+    "soil": "Terreau pour cactées et plantes grasses, bien drainé.",
+    "pruning": "Retirez les feuilles sèches à la base au fur et à mesure.",
+    "care": "Arrosez seulement quand la terre est sèche, très peu en hiver. Engrais pour cactées au printemps et en été.",
+    "general": "Les plantes grasses stockent l'eau dans leurs feuilles : elles craignent surtout l'excès d'arrosage.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "ground"
   }
 }

@@ -91,6 +91,7 @@ factory PlantSpeciesData.fromJson(Map<String, dynamic> json) {
       height: _parseEnumNullable(PlantHeight.values, json['height']),
       
       // Valeurs numériques
+      synonyms: List<String>.from(json['synonyms'] ?? []),
       waterSummer: json['water_summer'] ?? 7,
       waterWinter: json['water_winter'] ?? 14,
       fertilizeFreq: json['fertilize_freq'] ?? 30,

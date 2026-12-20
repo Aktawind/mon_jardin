@@ -1,3 +1,4 @@
+import 'dart:convert';
 /*
 * Modèle pour une plante individuelle.
 * Contient les informations de base, les fréquences de soin, ainsi que les dates de suivi (dernier arrosage, etc.).
@@ -54,6 +55,12 @@ class Plant {
   // Taille : tous les N ans (1 = chaque année, 0 = jamais). Base v11.
   final int pruneEveryYears;
 
+  // « Pas cette fois » : date du dernier report de chaque action ({ 'prune': date }). Base v12.
+  final Map<String, DateTime> skips;
+
+  // « Ne plus proposer » la récolte (arbre d'ornement dont on ne cueille pas les fruits). Base v12.
+  final bool harvestOff;
+
   Plant({
     required this.id,
     required this.name,
@@ -85,6 +92,8 @@ class Plant {
     this.statusDate,
     this.statusNote,
     this.pruneEveryYears = 1,
+    this.skips = const {},
+    this.harvestOff = false,
   });
 
   /// La plante n'est plus suivie (morte, donnée, culture terminée).
@@ -133,9 +142,10 @@ class Plant {
     final speciesData = EncyclopediaService().getData(species);
     
     // Si on a des infos sur l'hivernage
-    if (speciesData != null && speciesData.winteringMonths.isNotEmpty) {
+    final rest = speciesData?.winteringMonths ?? EncyclopediaService.defaultRestMonths;
+    if (rest.isNotEmpty && rest.length < 12) {
       // Tant que la date tombe pendant le repos, on repousse au mois suivant
-      while (speciesData.winteringMonths.contains(baseDate.month)) {
+      while (rest.contains(baseDate.month)) {
         // On passe au 1er du mois suivant
         // ex: Si on est le 15 Décembre et que Décembre est repos -> 1er Janvier
         // Si Janvier est aussi repos -> 1er Février...
@@ -210,6 +220,8 @@ class Plant {
     DateTime? statusDate,
     String? statusNote,
     int? pruneEveryYears,
+    Map<String, DateTime>? skips,
+    bool? harvestOff,
   }) {
     return Plant(
       id: id,
@@ -242,6 +254,8 @@ class Plant {
       statusDate: statusDate ?? this.statusDate,
       statusNote: statusNote ?? this.statusNote,
       pruneEveryYears: pruneEveryYears ?? this.pruneEveryYears,
+      skips: skips ?? this.skips,
+      harvestOff: harvestOff ?? this.harvestOff,
     );
   }
 
@@ -284,6 +298,8 @@ class Plant {
       statusNote: map['status_note'],
       // Mapping V11
       pruneEveryYears: map['prune_every'] ?? 1,
+      skips: _decodeSkips(map['skips']),
+      harvestOff: map['harvest_off'] == 1,
     );
   }
 
@@ -325,6 +341,21 @@ class Plant {
       'status_note': statusNote,
       // Mapping V11
       'prune_every': pruneEveryYears,
+      'skips': skips.isEmpty ? null : jsonEncode({for (final e in skips.entries) e.key: e.value.toIso8601String()}),
+      'harvest_off': harvestOff ? 1 : 0,
     };
+  }
+
+  static Map<String, DateTime> _decodeSkips(Object? raw) {
+    if (raw is! String || raw.isEmpty) return const {};
+    try {
+      final map = jsonDecode(raw) as Map<String, dynamic>;
+      return {
+        for (final e in map.entries)
+          if (DateTime.tryParse(e.value.toString()) != null) e.key: DateTime.parse(e.value.toString()),
+      };
+    } catch (_) {
+      return const {};
+    }
   }
 }

@@ -5,6 +5,7 @@
 
 import '../data/database_service.dart';
 import '../models/calendar_task.dart';
+import '../models/plant.dart';
 import '../models/plant_event.dart';
 import 'notification_service.dart';
 
@@ -52,6 +53,70 @@ class TaskActions {
     } catch (_) {}
     return message;
   }
+
+  /// « Pas cette fois » : la tâche disparaît jusqu'à sa prochaine période (ou, pour l'engrais,
+  /// jusqu'au cycle suivant). Renvoie le message et de quoi annuler.
+  static Future<(String, Future<void> Function())> skip(CalendarTask task) async {
+    final db = DatabaseService();
+    final plant = await db.getPlant(task.plant.id) ?? task.plant;
+    final skips = {...plant.skips, task.type.name: DateTime.now()};
+    await db.updatePlant(plant.copyWith(skips: skips));
+    await _reschedule();
+    final message = task.type == TaskType.fertilizer
+        ? "Engrais reporté au prochain cycle pour ${plant.displayName}"
+        : "${_noun(task.type)} reporté${_feminine(task.type) ? 'e' : ''} à la prochaine période pour ${plant.displayName}";
+    return (message, () => _restore(plant));
+  }
+
+  /// Peut-on arrêter complètement les rappels de ce type ? (Pas le semis ni la mise en terre :
+  /// ils font avancer le cycle de la plante.)
+  static bool canStop(TaskType type) =>
+      const {TaskType.prune, TaskType.harvest, TaskType.fertilizer, TaskType.repot}.contains(type);
+
+  /// « Ne plus proposer » : plus aucun rappel de ce type pour cette plante.
+  /// Réversible depuis la fiche (taille, récolte) ou la modification de la plante (engrais, rempotage).
+  static Future<(String, Future<void> Function())> stop(CalendarTask task) async {
+    final db = DatabaseService();
+    final plant = await db.getPlant(task.plant.id) ?? task.plant;
+    final updated = switch (task.type) {
+      TaskType.prune => plant.copyWith(pruneEveryYears: 0),
+      TaskType.harvest => plant.copyWith(harvestOff: true),
+      TaskType.fertilizer => plant.copyWith(trackFertilizer: false),
+      TaskType.repot => plant.copyWith(trackRepotting: false),
+      _ => plant,
+    };
+    await db.updatePlant(updated);
+    await _reschedule();
+    final where = switch (task.type) {
+      TaskType.prune || TaskType.harvest => "réactivable dans sa fiche",
+      _ => "réactivable en modifiant la plante",
+    };
+    return ("Plus de rappel « ${_noun(task.type).toLowerCase()} » pour ${plant.displayName} ($where)", () => _restore(plant));
+  }
+
+  static Future<void> _restore(Plant plant) async {
+    await DatabaseService().updatePlant(plant);
+    await _reschedule();
+  }
+
+  static Future<void> _reschedule() async {
+    try {
+      await NotificationService().rescheduleAll();
+    } catch (_) {}
+  }
+
+  static String _noun(TaskType type) => switch (type) {
+        TaskType.water => "Arrosage",
+        TaskType.fertilizer => "Engrais",
+        TaskType.repot => "Rempotage",
+        TaskType.prune => "Taille",
+        TaskType.harvest => "Récolte",
+        TaskType.sow => "Semis",
+        TaskType.planting => "Mise en terre",
+        TaskType.wintering => "Hivernage",
+      };
+
+  static bool _feminine(TaskType type) => const {TaskType.prune, TaskType.harvest, TaskType.planting}.contains(type);
 
   /// Libellé du bouton « Fait » selon le type de tâche.
   static String doneLabel(TaskType type) => switch (type) {

@@ -295,7 +295,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     subtitle: task.subtitle.isEmpty ? null : Text(task.subtitle, style: const TextStyle(fontSize: 12)),
                     // « Fait » seulement pour aujourd'hui ; les jours suivants, on ouvre la fiche
                     trailing: isToday
-                        ? TaskDoneButton(task: task, onDone: _loadPlants)
+                        ? TaskButtons(task: task, onChanged: _loadPlants)
                         : const Icon(Icons.chevron_right, size: 16),
                     onTap: () => _goToDetail(task.plant),
                   )),
@@ -542,7 +542,7 @@ class _TaskGroupCardState extends State<_TaskGroupCard> {
                   subtitle: task.specificDate != null
                       ? Text("Prévu le ${DateFormat('dd/MM').format(task.specificDate!)}")
                       : (task.subtitle.isNotEmpty ? Text(task.subtitle) : null),
-                  trailing: TaskDoneButton(task: task, onDone: widget.onPlantTap),
+                  trailing: TaskButtons(task: task, onChanged: widget.onPlantTap),
                   onTap: () {
                      Navigator.push(
                       context,

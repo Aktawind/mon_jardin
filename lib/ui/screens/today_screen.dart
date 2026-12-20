@@ -12,6 +12,8 @@ import '../../services/daily_digest.dart';
 import '../../services/notification_service.dart';
 import '../../services/photo_storage.dart';
 import '../common/main_drawer.dart';
+import '../common/task_done.dart';
+import '../../models/calendar_task.dart';
 import 'plant_detail_screen.dart';
 
 class TodayScreen extends StatefulWidget {
@@ -101,11 +103,13 @@ class _TodayScreenState extends State<TodayScreen> {
         ],
         if (digest.fertilizer.isNotEmpty) ...[
           _section(Icons.science, Colors.purple, "Engrais"),
-          for (final entry in digest.fertilizer) _tile(entry),
+          for (final entry in digest.fertilizer)
+            _tile(entry, trailing: TaskButtons(task: _task(entry, TaskType.fertilizer), onChanged: _load)),
         ],
         if (digest.repot.isNotEmpty) ...[
           _section(Icons.change_circle, Colors.orange, "Rempoter"),
-          for (final entry in digest.repot) _tile(entry),
+          for (final entry in digest.repot)
+            _tile(entry, trailing: TaskButtons(task: _task(entry, TaskType.repot), onChanged: _load)),
         ],
         if (digest.monthTasks.isNotEmpty) ...[
           _section(Icons.calendar_month, Colors.green, "Ce mois-ci"),
@@ -114,12 +118,16 @@ class _TodayScreenState extends State<TodayScreen> {
               leading: _avatar(task.plant),
               title: Text(task.plant.displayName),
               subtitle: Text("${_capitalize(monthTaskVerb(task.type))} · ${task.subtitle}"),
+              trailing: TaskButtons(task: task, onChanged: _load),
               onTap: () => _open(task.plant),
             ),
         ],
       ],
     );
   }
+
+  CalendarTask _task(DigestEntry entry, TaskType type) =>
+      CalendarTask(plant: entry.plant, type: type, title: '', subtitle: '');
 
   Widget _section(IconData icon, MaterialColor color, String title) {
     return Padding(

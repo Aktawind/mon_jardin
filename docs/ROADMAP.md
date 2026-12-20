@@ -14,6 +14,7 @@ numéro de correctif (`2.1.1`, `2.1.2`…).
 | [2.5](#25--notification-quotidienne-groupée) | Notification quotidienne groupée | Publiée |
 | [2.6](#26--calendrier) | Calendrier | Publiée |
 | [2.7](#27--mode-sombre) | Mode sombre | Publiée |
+| [2.8](#28--reporter-ou-arrêter-une-tâche) | Reporter ou arrêter une tâche | Publiée |
 | [3.0](#30--synchronisation-google-drive) | Synchronisation Google Drive | À faire |
 | [3.x](#3x--contenus) | Encyclopédie, Docteur, Vacances, Guide d'achat | À faire |
 
@@ -104,6 +105,11 @@ qu'une fois la nouvelle vérifiée.
 ## 2.7 — Mode sombre
 - Thème clair et sombre complet (suppression des couleurs écrites en dur).
 - Choix Auto / Clair / Sombre dans les paramètres.
+
+## 2.8 — Reporter ou arrêter une tâche
+- « Pas cette fois » : la tâche revient à la période suivante (engrais : au cycle suivant).
+- « Ne plus proposer » : taille, récolte, engrais, rempotage, par plante, réversible.
+- Fiches Cactus et Plante grasse ; repos d'hiver par défaut pour les plantes sans fiche.
 
 ## 3.0 — Synchronisation Google Drive
 Même conception que l'application Recettes (`Aktawind/receipe-manager`, décision 0002).

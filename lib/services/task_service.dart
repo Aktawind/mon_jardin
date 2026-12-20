@@ -84,14 +84,25 @@ class TaskService {
     return best;
   }
 
+  /// Prochain engrais prévu, en tenant compte d'un report (« Pas cette fois ») :
+  /// le suivant vient alors un cycle après le report.
+  static DateTime fertilizerNext(Plant plant) {
+    final next = _dateOnly(plant.nextFertilizingDate);
+    final skip = plant.skips[TaskType.fertilizer.name];
+    if (skip == null) return next;
+    final after = _dateOnly(skip.add(Duration(days: plant.fertilizerFreq)));
+    return after.isAfter(next) ? after : next;
+  }
+
   /// Date à partir de laquelle l'engrais est à donner, s'il est à donner [today] ; sinon null.
   /// Pendant le repos de la plante, rien ; un engrais raté avant le repos reprend au réveil.
   static DateTime? fertilizerDue(Plant plant, DateTime today) {
     if (!plant.trackFertilizer || plant.fertilizerFreq <= 0) return null;
     final day = _dateOnly(today);
-    final next = _dateOnly(plant.nextFertilizingDate);
+    final next = fertilizerNext(plant);
     if (next.isAfter(day)) return null;
-    final rest = EncyclopediaService().getData(plant.species)?.winteringMonths ?? const <int>[];
+    // Sans fiche : repos d'hiver par défaut (sinon l'engrais serait proposé tout l'hiver)
+    final rest = EncyclopediaService().getData(plant.species)?.winteringMonths ?? EncyclopediaService.defaultRestMonths;
     if (rest.isEmpty) return next;
     if (rest.contains(day.month)) return null; // Au repos
     final growth = [for (var m = 1; m <= 12; m++) if (!rest.contains(m)) m];
@@ -108,7 +119,11 @@ class TaskService {
     final next = _dateOnly(plant.nextRepottingDate);
     if (next.isAfter(day)) return null;
     final window = repotWindow(plant, day);
-    if (window == null) return next; // Pas de période conseillée : à la date calculée
+    if (window == null) {
+      // Pas de période conseillée : à la date calculée (sauf si reporté depuis)
+      final skip = plant.skips[TaskType.repot.name];
+      return skip != null && !skip.isBefore(next) ? null : next;
+    }
     if (window.$1.isAfter(day)) return null; // Prochaine période pas encore commencée
     return next.isBefore(window.$1) ? window.$1 : next;
   }
@@ -116,14 +131,23 @@ class TaskService {
   /// Période (début, fin) où le prochain rempotage est à faire, vu depuis [today] ;
   /// null si l'espèce n'a pas de période conseillée.
   static (DateTime, DateTime)? repotWindow(Plant plant, DateTime today) {
-    final months = EncyclopediaService().getData(plant.species)?.repottingMonths ?? const <int>[];
+    final months = EncyclopediaService().getData(plant.species)?.repottingMonths ?? EncyclopediaService.defaultRepotMonths;
     if (months.isEmpty || months.length == 12) return null;
     final next = _dateOnly(plant.nextRepottingDate);
     final day = _dateOnly(today);
-    return nextWindow(months, next.isAfter(day) ? next : day);
+    var window = nextWindow(months, next.isAfter(day) ? next : day);
+    // Reporté pendant cette période : ce sera la suivante
+    final skip = plant.skips[TaskType.repot.name];
+    if (window != null && skip != null && !skip.isBefore(window.$1)) {
+      window = nextWindow(months, window.$2.add(const Duration(days: 1)));
+    }
+    return window;
   }
 
   static DateTime? _last(LastDone lastDone, Plant plant, String type) => lastDone[plant.id]?[type];
+
+  /// Pas reportée (« Pas cette fois ») pendant l'occurrence de la période qui commence à [start].
+  static bool notSkipped(Plant plant, TaskType type, DateTime start) => seasonalDue(plant.skips[type.name], start);
 
   static const List<String> _monthNames = [
     "janvier", "février", "mars", "avril", "mai", "juin",
@@ -149,7 +173,7 @@ class TaskService {
       // Graine : seul le semis compte
       if (plant.lifecycleStage == 'seed') {
         final run = runContaining(data.sowingMonths, month);
-        if (run != null) {
+        if (run != null && notSkipped(plant, TaskType.sow, runStart(run, month, year))) {
           tasks.add(CalendarTask(plant: plant, type: TaskType.sow, title: "Semis", subtitle: periodText(run)));
         }
         continue;
@@ -158,15 +182,17 @@ class TaskService {
       // Mise en terre : potager, pas encore en terre
       if (plant.location == 'Potager' && plant.lifecycleStage != 'planted') {
         final run = runContaining(data.plantingMonths, month);
-        if (run != null) {
+        if (run != null && notSkipped(plant, TaskType.planting, runStart(run, month, year))) {
           tasks.add(CalendarTask(plant: plant, type: TaskType.planting, title: "Mise en pleine terre", subtitle: periodText(run)));
         }
       }
 
       // Récolte : en terre, pas encore notée pour cette période
-      if (plant.lifecycleStage == 'planted') {
+      if (plant.lifecycleStage == 'planted' && !plant.harvestOff) {
         final run = runContaining(data.harvestMonths, month);
-        if (run != null && seasonalDue(_last(lastDone, plant, 'harvest'), runStart(run, month, year))) {
+        if (run != null &&
+            seasonalDue(_last(lastDone, plant, 'harvest'), runStart(run, month, year)) &&
+            notSkipped(plant, TaskType.harvest, runStart(run, month, year))) {
           tasks.add(CalendarTask(plant: plant, type: TaskType.harvest, title: "Récolte", subtitle: periodText(run)));
         }
       }
@@ -174,7 +200,8 @@ class TaskService {
       // Taille : selon la fréquence de la plante (tous les N ans)
       final prune = runContaining(data.pruningMonths, month);
       if (prune != null &&
-          seasonalDue(_last(lastDone, plant, 'prune'), runStart(prune, month, year), everyYears: plant.pruneEveryYears)) {
+          seasonalDue(_last(lastDone, plant, 'prune'), runStart(prune, month, year), everyYears: plant.pruneEveryYears) &&
+          notSkipped(plant, TaskType.prune, runStart(prune, month, year))) {
         tasks.add(CalendarTask(plant: plant, type: TaskType.prune, title: "Taille", subtitle: periodText(prune)));
       }
 
@@ -209,13 +236,13 @@ class TaskService {
           specificDate: plant.nextWateringDate,
         ));
       }
-      if (plant.trackFertilizer && plant.fertilizerFreq > 0 && _inMonth(plant.nextFertilizingDate, month, year)) {
+      if (plant.trackFertilizer && plant.fertilizerFreq > 0 && _inMonth(fertilizerNext(plant), month, year)) {
         tasks.add(CalendarTask(
           plant: plant,
           type: TaskType.fertilizer,
           title: "Apport d'engrais",
           subtitle: "Pour soutenir la croissance.",
-          specificDate: plant.nextFertilizingDate,
+          specificDate: fertilizerNext(plant),
         ));
       }
       // Rempotage daté, si l'espèce n'a pas de période conseillée
@@ -277,7 +304,7 @@ class TaskService {
       }
       // Engrais et rempotage : aujourd'hui, selon la saison (un retard d'avant le repos ou
       // d'une période passée ne compte plus) ; les autres jours, à la date prévue
-      final fert = isToday ? fertilizerDue(plant, day) : (dueOn(plant.nextFertilizingDate) && plant.trackFertilizer && plant.fertilizerFreq > 0 ? plant.nextFertilizingDate : null);
+      final fert = isToday ? fertilizerDue(plant, day) : (plant.trackFertilizer && plant.fertilizerFreq > 0 && dueOn(fertilizerNext(plant)) ? fertilizerNext(plant) : null);
       if (fert != null) {
         tasks.add(CalendarTask(
           plant: plant,
@@ -319,6 +346,7 @@ class TaskService {
         // Occurrence qui commence pendant l'année affichée
         final start = DateTime(year, run.first);
         if (due != null && !due(run, start)) continue;
+        if (!notSkipped(plant, type, start)) continue; // « Pas cette fois »
         yearMap[run.first]!.add(CalendarTask(plant: plant, type: type, title: title, subtitle: periodText(run)));
       }
     }
@@ -351,7 +379,7 @@ class TaskService {
         if (plant.lifecycleStage != 'planted') {
           addRuns(plant, data.plantingMonths, TaskType.planting, "Mise en terre");
         }
-        addRuns(plant, data.harvestMonths, TaskType.harvest, "Récoltes",
+        if (!plant.harvestOff) addRuns(plant, data.harvestMonths, TaskType.harvest, "Récoltes",
             due: (run, start) => seasonalDue(_last(lastDone, plant, 'harvest'), start));
       }
     }

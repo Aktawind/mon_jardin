@@ -1,0 +1,23 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mon_jardin/services/encyclopedia_service.dart';
+
+// Vérifie le vrai fichier de l'encyclopédie.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('fiches cactus et plantes grasses, trouvées aussi par un autre nom', () async {
+    await EncyclopediaService().load();
+    final cactus = EncyclopediaService().getData('Cactus')!;
+    expect(cactus.winteringMonths, [11, 12, 1, 2]);
+    expect(EncyclopediaService().getData('mammillaria')?.species, 'Cactus');
+    expect(EncyclopediaService().getData('Succulente')?.species, 'Plante grasse');
+  });
+
+  test('aucune taille proposée tous les mois, et l\'olivier se taille au printemps', () async {
+    await EncyclopediaService().load();
+    for (final data in EncyclopediaService().getAll()) {
+      expect(data.pruningMonths.length, lessThan(12), reason: data.species);
+    }
+    expect(EncyclopediaService().getData('Olivier')!.pruningMonths, [3, 4]);
+  });
+}
