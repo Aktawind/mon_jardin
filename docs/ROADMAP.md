@@ -16,7 +16,7 @@ numéro de correctif (`2.1.1`, `2.1.2`…).
 | [2.7](#27--mode-sombre) | Mode sombre | Publiée |
 | [2.8](#28--reporter-ou-arrêter-une-tâche) | Reporter ou arrêter une tâche | Publiée |
 | [2.9](#29--fiches-revues) | Fiches revues, prochaines dates | Publiée |
-| [3.0](#30--synchronisation-google-drive) | Synchronisation Google Drive | À faire |
+| [3.0](#30--synchronisation-google-drive) | Synchronisation Google Drive | Publiée |
 | [3.x](#3x--contenus) | Encyclopédie, Docteur, Vacances, Guide d'achat | À faire |
 
 ---
@@ -118,6 +118,9 @@ qu'une fois la nouvelle vérifiée.
 - Relecture complète de l'encyclopédie, 54 plantes courantes ajoutées, autres noms reconnus.
 
 ## 3.0 — Synchronisation Google Drive
+Publiée. Pas de miniatures séparées : les photos sont déjà compressées à l'ajout, et elles
+arrivent après les données (l'appli est utilisable pendant le téléchargement).
+
 Même conception que l'application Recettes (`Aktawind/receipe-manager`, décision 0002).
 
 ### Préparation des données
@@ -159,9 +162,15 @@ Sève/
   nouvelle clé (le projet Google Cloud des Recettes peut être réutilisé).
 
 ## 3.x — Contenus
-- **Encyclopédie** : nom latin et noms communs (synonymes) pour chaque fiche ; une photo par plante
-  (Wikimedia Commons, avec auteur et licence affichés) ; identifiant stable entre tes plantes et
-  l'encyclopédie ; passe de corrections par catégorie, avec liste des changements à valider.
+- **Encyclopédie** (même version que les photos des plantes) :
+  - une photo par plante (Wikimedia Commons, avec auteur et licence affichés) ;
+  - nom latin pour chaque fiche ; identifiant stable entre tes plantes et l'encyclopédie ;
+  - **passe complète comparée aux fiches Rustica** (périodes de semis, plantation, taille,
+    récolte, entretien), reformulée avec nos mots, avec la liste des changements à valider ;
+  - **fiches séparées pour les plantes proches dont l'entretien diffère** (calendrier, repos,
+    taille) : chou-fleur, chou de Bruxelles, chou kale, potimarron/butternut (courges
+    coureuses, récolte plus tôt), Monstera adansonii, Dracaena fragrans, griottier ≠ cerisier,
+    clémentinier… Les vrais synonymes (même plante, autre nom) restent de simples autres noms.
 - **Docteur Plante** : corrections (taches, oïdium/mildiou), ajout mouches du terreau et thrips,
   diagnostic lancé depuis une plante et noté dans son journal.
 - **Mode vacances** : logique d'arrosage corrigée et basée sur tes fréquences, notifications en

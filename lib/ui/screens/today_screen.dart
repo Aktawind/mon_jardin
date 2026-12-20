@@ -3,6 +3,8 @@
 * S'ouvre en touchant la notification, ou depuis le menu de gauche.
 */
 
+import '../common/sync_widgets.dart';
+import '../../services/sync/sync_controller.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
@@ -23,7 +25,10 @@ class TodayScreen extends StatefulWidget {
   State<TodayScreen> createState() => _TodayScreenState();
 }
 
-class _TodayScreenState extends State<TodayScreen> {
+class _TodayScreenState extends State<TodayScreen> with SyncReload {
+  @override
+  void onSyncData() => _load();
+
   DailyDigest? _digest;
 
   @override
@@ -65,7 +70,10 @@ class _TodayScreenState extends State<TodayScreen> {
       body: digest == null
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
-              onRefresh: _load,
+              onRefresh: () async {
+                await SyncController.instance.syncNow();
+                await _load();
+              },
               child: digest.isEmpty ? _buildEmpty() : _buildList(digest),
             ),
     );

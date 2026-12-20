@@ -5,6 +5,7 @@
 * Intègre un bouton flottant pour accéder rapidement au menu d'actions (arrosage, fertilisation, etc.).
 */
 
+import '../common/sync_widgets.dart';
 import '../../services/photo_storage.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -36,7 +37,10 @@ class PlantDetailScreen extends StatefulWidget {
   State<PlantDetailScreen> createState() => _PlantDetailScreenState();
 }
 
-class _PlantDetailScreenState extends State<PlantDetailScreen> {
+class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
+  @override
+  void onSyncData() => _reload();
+
   late Plant _plant;
   DateTime? _lastPruned; // Journal : pour la prochaine taille
 

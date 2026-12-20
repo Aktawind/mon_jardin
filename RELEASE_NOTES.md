@@ -6,7 +6,6 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## 🔮 À Venir (Roadmap)
 
-### "Synchronisation Cloud"
 ### "Nettoyage code"
 
 
@@ -18,6 +17,12 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 ---
 
 ## ✅ Versions publiées
+
+### v3.0.0 - "Synchronisation Google Drive"
+
+Plantes, journal et photos synchronisés entre appareils via un dossier « Sève » de Google Drive :
+seuls les changements circulent, bandeau d'avancement, tirer vers le bas, arrière-plan.
+Détails : `docs/releases/v3.0.0.md`.
 
 ### v2.9.0 - "Fiches revues"
 

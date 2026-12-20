@@ -4,6 +4,8 @@
 * Le tri choisi est mémorisé ; les filtres sont propres à chaque onglet.
 */
 
+import '../common/sync_widgets.dart';
+import '../../services/sync/sync_controller.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -152,7 +154,10 @@ class _PlantList extends StatefulWidget {
   State<_PlantList> createState() => _PlantListState();
 }
 
-class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMixin {
+class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMixin, SyncReload {
+  @override
+  void onSyncData() => _load();
+
   late final TextEditingController _search = TextEditingController(text: widget.filter.query);
   List<Plant>? _plants;
 
@@ -169,6 +174,12 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
   void dispose() {
     _search.dispose();
     super.dispose();
+  }
+
+  // Tirer vers le bas : synchro (si activée), puis relecture
+  Future<void> _syncAndLoad() async {
+    await SyncController.instance.syncNow();
+    await _load();
   }
 
   Future<void> _load() async {
@@ -242,7 +253,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
               ? Center(
                   child: Text("Aucune plante ne correspond.", style: TextStyle(color: context.faint)),
                 )
-              : RefreshIndicator(onRefresh: _load, child: _buildList(plants)),
+              : RefreshIndicator(onRefresh: _syncAndLoad, child: _buildList(plants)),
         ),
       ],
     );

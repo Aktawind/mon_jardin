@@ -6,6 +6,7 @@
 */
 
 
+import '../common/sync_widgets.dart';
 import '../../services/photo_storage.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -51,7 +52,10 @@ class CalendarScreen extends StatefulWidget {
   State<CalendarScreen> createState() => _CalendarScreenState();
 }
 
-class _CalendarScreenState extends State<CalendarScreen> {
+class _CalendarScreenState extends State<CalendarScreen> with SyncReload {
+  @override
+  void onSyncData() => _loadPlants();
+
   // Par défaut sur le MOIS
   CalendarView _currentView = CalendarView.week;
   
@@ -220,11 +224,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget _buildBody() {
     switch (_currentView) {
       case CalendarView.week:
-        return _buildWeekView();
+        return SyncRefresh(child: _buildWeekView());
       case CalendarView.month:
-        return _buildMonthView();
+        return SyncRefresh(child: _buildMonthView());
       case CalendarView.year:
-        return _buildYearView();
+        return SyncRefresh(child: _buildYearView());
     }
   }
 

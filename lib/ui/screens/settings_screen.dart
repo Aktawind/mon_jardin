@@ -4,6 +4,8 @@
 * Affiche aussi des informations sur l'application (version, développeur).
 */
 
+import '../../services/sync/sync_controller.dart';
+import 'sync_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../../services/preferences_service.dart';
@@ -76,6 +78,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       body: ListView(
         children: [
+          _buildSectionTitle("Synchronisation"),
+          ListenableBuilder(
+            listenable: SyncController.instance,
+            builder: (context, _) {
+              final sync = SyncController.instance;
+              return ListTile(
+                leading: Icon(sync.enabled ? Icons.cloud_done : Icons.cloud_outlined),
+                title: const Text("Google Drive"),
+                subtitle: Text(sync.enabled
+                    ? (sync.email ?? "Connecté")
+                    : "Retrouver tes plantes sur un autre appareil"),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SyncScreen())),
+              );
+            },
+          ),
+
           _buildSectionTitle("Apparence"),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -257,6 +276,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   }
                   
                   final report = await BackupService().importData(path);
+                  // Tout sera relu et renvoyé : les autres appareils suivent
+                  await SyncController.instance.afterRestore();
 
                   // 4. Bilan, puis retour à la liste des plantes avec les données restaurées
                   if (context.mounted) {

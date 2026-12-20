@@ -10,6 +10,8 @@ import 'ui/screens/today_screen.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'ui/screens/my_plants_screen.dart';
 import 'ui/theme/app_theme.dart';
+import 'services/sync/sync_controller.dart';
+import 'ui/common/sync_widgets.dart';
 
 // Permet d'ouvrir un écran hors d'un widget (ex : photo partagée depuis la galerie)
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -38,6 +40,9 @@ void main() async {
   }
 
   runApp(const MyApp());
+
+  // Synchronisation Google Drive (si elle est activée)
+  unawaited(SyncController.instance.start());
 
   // Application ouverte en touchant le résumé quotidien
   if (await notifService.launchedFromDigest()) unawaited(_openToday());
@@ -70,9 +75,20 @@ Future<void> _maintenance(DatabaseService db, NotificationService notifications)
 
 /// Android 15+ dessine l'appli sous la barre de navigation (boutons ou geste) :
 /// on garde tout le contenu au-dessus, sur tous les écrans.
+/// Le bandeau de synchro s'affiche en bas, au-dessus de la barre Android.
 Widget appFrame(BuildContext context, Widget? child) => ColoredBox(
   color: Theme.of(context).colorScheme.surface,
-  child: SafeArea(top: false, left: false, right: false, child: child ?? const SizedBox.shrink()),
+  child: SafeArea(
+    top: false,
+    left: false,
+    right: false,
+    child: Column(
+      children: [
+        Expanded(child: child ?? const SizedBox.shrink()),
+        const SyncBanner(),
+      ],
+    ),
+  ),
 );
 
 class MyApp extends StatelessWidget {

@@ -32,15 +32,57 @@ class DatabaseService {
 
   Future<Database> _initDatabase() async {
     final dbPath = await getDatabasesPath();
-    final path = join(dbPath, 'mon_jardin.db');
+    return openAt(join(dbPath, fileName));
+  }
 
-    // On ouvre la base. Si la version change, on appelle onUpgrade
-    return await openDatabase(
-      path,
-      version: 12,
-      onCreate: _onCreate,
-      onUpgrade: _onUpgrade,
-    );
+  static const fileName = 'mon_jardin.db';
+
+  /// Ouvre (et crée ou met à niveau) une base à cet emplacement. Sert aussi
+  /// aux tests de synchro, qui simulent deux appareils.
+  static Future<Database> openAt(String path) => openDatabase(
+        path,
+        version: 13,
+        onCreate: (db, version) => _instance._onCreate(db, version),
+        onUpgrade: (db, oldVersion, newVersion) => _instance._onUpgrade(db, oldVersion, newVersion),
+      );
+
+  /// L'instant présent en millisecondes, en SQL.
+  static const _nowMs = "CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER)";
+
+  /// Synchronisation (v13) : chaque ligne porte sa date de modification
+  /// (`updated_at`, en millisecondes), tenue à jour par la base elle-même,
+  /// quelle que soit la méthode qui écrit. Une ligne écrite par la synchro
+  /// arrive avec sa propre date : elle n'est pas modifiée.
+  /// La date ne recule jamais pour une ligne (horloge de l'appareil en retard).
+  static Future<void> _createSyncSchema(Database db) async {
+    for (final (table, key) in [('plants', 'id'), ('events', 'id'), ('plant_photos', 'id')]) {
+      final uid = table == 'events' ? ', uid = COALESCE(uid, lower(hex(randomblob(16))))' : '';
+      final insertWhen = table == 'events' ? 'NEW.updated_at IS NULL OR NEW.uid IS NULL' : 'NEW.updated_at IS NULL';
+      await db.execute('''
+        CREATE TRIGGER IF NOT EXISTS ${table}_created AFTER INSERT ON $table
+        WHEN $insertWhen
+        BEGIN
+          UPDATE $table SET updated_at = COALESCE(updated_at, $_nowMs)$uid WHERE $key = NEW.$key;
+        END
+      ''');
+      await db.execute('''
+        CREATE TRIGGER IF NOT EXISTS ${table}_touched AFTER UPDATE ON $table
+        WHEN NEW.updated_at IS OLD.updated_at
+        BEGIN
+          UPDATE $table SET updated_at = MAX($_nowMs, COALESCE(OLD.updated_at, 0) + 1) WHERE $key = NEW.$key;
+        END
+      ''');
+    }
+    await db.execute('CREATE UNIQUE INDEX IF NOT EXISTS events_uid ON events(uid)');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS sync_entries(
+        kind TEXT NOT NULL,
+        id TEXT NOT NULL,
+        synced INTEGER,
+        PRIMARY KEY(kind, id)
+      )
+    ''');
+    await db.execute('CREATE TABLE IF NOT EXISTS sync_settings(key TEXT PRIMARY KEY, value TEXT)');
   }
 
   // Création initiale des tables (Version 1)
@@ -78,7 +120,8 @@ class DatabaseService {
         status_note TEXT,
         prune_every INTEGER DEFAULT 1,
         skips TEXT,
-        harvest_off INTEGER DEFAULT 0
+        harvest_off INTEGER DEFAULT 0,
+        updated_at INTEGER
       )
     ''');
 
@@ -90,6 +133,8 @@ class DatabaseService {
         type TEXT,
         date TEXT,
         note TEXT,
+        uid TEXT,
+        updated_at INTEGER,
         FOREIGN KEY(plant_id) REFERENCES plants(id) ON DELETE CASCADE
       )
     ''');
@@ -102,9 +147,11 @@ class DatabaseService {
         path TEXT,
         date TEXT,
         note TEXT,
+        updated_at INTEGER,
         FOREIGN KEY(plant_id) REFERENCES plants(id) ON DELETE CASCADE
       )
     ''');
+    await _createSyncSchema(db);
   }
 
   // Gestion des futures mises à jour (ex: passer de V1 à V2)
@@ -197,6 +244,18 @@ class DatabaseService {
       // « Pas cette fois » / « Ne plus proposer » la récolte
       await db.execute("ALTER TABLE plants ADD COLUMN skips TEXT");
       await db.execute("ALTER TABLE plants ADD COLUMN harvest_off INTEGER DEFAULT 0");
+    }
+    if (oldVersion < 13) {
+      // Synchronisation : date de modification partout, identifiant unique pour le journal
+      await db.execute("ALTER TABLE plants ADD COLUMN updated_at INTEGER");
+      await db.execute("ALTER TABLE events ADD COLUMN uid TEXT");
+      await db.execute("ALTER TABLE events ADD COLUMN updated_at INTEGER");
+      await db.execute("ALTER TABLE plant_photos ADD COLUMN updated_at INTEGER");
+      for (final table in ['plants', 'events', 'plant_photos']) {
+        await db.execute('UPDATE $table SET updated_at = $_nowMs');
+      }
+      await db.execute('UPDATE events SET uid = lower(hex(randomblob(16)))');
+      await _createSyncSchema(db);
     }
   }
 
