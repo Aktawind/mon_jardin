@@ -110,7 +110,10 @@ void main() {
     await settle();
     expect(find.text('Tous les 2 ans'), findsOneWidget);
     await tester.tap(find.text('Tous les 2 ans'));
-    await settle();
+    // Base, rappels puis rechargement : on attend (plus lent sur GitHub)
+    for (var i = 0; i < 30 && find.text('Rose').evaluate().isNotEmpty; i++) {
+      await settle();
+    }
 
     expect(find.text('Rose'), findsNothing); // Faite : disparaît du mois
     final saved = await tester.runAsync(() => DatabaseService().getPlant('rose'));
