@@ -19,6 +19,7 @@ import '../common/plant_management_menu.dart';
 import 'photo_gallery_screen.dart';
 import '../../models/plant_event.dart';
 import '../../services/encyclopedia_service.dart';
+import '../../services/task_service.dart';
 import '../../models/enums.dart';
 import 'encyclopedia_detail_screen.dart';
 import '../../models/plant_status.dart';
@@ -37,12 +38,25 @@ class PlantDetailScreen extends StatefulWidget {
 
 class _PlantDetailScreenState extends State<PlantDetailScreen> {
   late Plant _plant;
+  DateTime? _lastPruned; // Journal : pour la prochaine taille
 
   @override
   void initState() {
     super.initState();
     _plant = widget.plant; // On initialise avec la plante passée en paramètre
+    _loadLastPruned();
   }
+
+  Future<void> _loadLastPruned() async {
+    try {
+      final last = (await DatabaseService().getLastEventDates())[_plant.id]?['prune'];
+      if (mounted) setState(() => _lastPruned = last);
+    } catch (_) {}
+  }
+
+  /// « À faire » pendant la période, sinon le mois où elle commence.
+  static String _careText(NextCare care) =>
+      care.now ? "À faire" : DateFormat('MMM yyyy', 'fr_FR').format(care.date);
 
   // --- ACTIONS DU MENU ---
   Future<void> _openAlbum() async {
@@ -172,6 +186,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
     setState(() {
       _plant = updatedPlant;
     });
+    await _loadLastPruned(); // Une taille a pu être notée
   }
 
   Future<void> _deletePlant() async {
@@ -382,8 +397,11 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
     } else {
       nextWaterText = DateFormat('dd/MM', 'fr_FR').format(_plant.nextWateringDate);
     }
-    final nextFertilizer = DateFormat('MMM yyyy', 'fr_FR').format(_plant.nextFertilizingDate);
-    final nextRepot = DateFormat('yyyy', 'fr_FR').format(_plant.nextRepottingDate);
+    // Même calcul que le calendrier : jamais une date passée
+    final today = DateTime.now();
+    final fertilizer = TaskService.nextFertilizer(_plant, today);
+    final repot = TaskService.nextRepot(_plant, today);
+    final prune = TaskService.nextPrune(_plant, today, _lastPruned);
     final speciesData = EncyclopediaService().getData(_plant.species);
 
     return Scaffold(
@@ -507,7 +525,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Opacity(
+                      Expanded(child: Opacity(
                         opacity: _plant.lifecycleStage == 'seed' ? 0.3 : 1.0, // <--- Grisé
                         child: _StatusBadge(
                           label: "Arrosage",
@@ -515,26 +533,33 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
                           icon: Icons.water_drop,
                           color: context.tint(Colors.blue),
                         ),
-                      ),
+                      )),
                       
-                      if(_plant.trackFertilizer && _plant.fertilizerFreq > 0)
-                        Opacity(
+                      if (fertilizer != null)
+                        Expanded(child: Opacity(
                           opacity: _plant.lifecycleStage == 'seed' ? 0.3 : 1.0, // <--- Grisé
                           child: _StatusBadge(
                             label: "Engrais",
-                            date: nextFertilizer,
+                            date: _careText(fertilizer),
                             icon: Icons.science,
                             color: context.tint(Colors.purple),
                           ),
-                        ),
+                        )),
                         
-                      if(_plant.repottingFreq > 0)
-                        _StatusBadge(
+                      if (repot != null)
+                        Expanded(child: _StatusBadge(
                           label: "Rempotage",
-                          date: nextRepot,
+                          date: _careText(repot),
                           icon: Icons.change_circle,
                           color: context.tint(Colors.orange),
-                        ),
+                        )),
+                      if (prune != null && _plant.lifecycleStage != 'seed')
+                        Expanded(child: _StatusBadge(
+                          label: "Taille",
+                          date: _careText(prune),
+                          icon: Icons.content_cut,
+                          color: context.tint(Colors.green),
+                        )),
                     ],
                   ),
 
@@ -655,7 +680,7 @@ class _StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
       child: Column(
         children: [
           Container(
@@ -667,10 +692,11 @@ class _StatusBadge extends StatelessWidget {
             child: Icon(icon, color: context.muted, size: 24),
           ),
           const SizedBox(height: 8),
-          Text(label, style: TextStyle(fontSize: 12, color: context.muted)),
-          Text(
-            date,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+          // Réduit plutôt que couper quand 4 pastilles se partagent la ligne
+          FittedBox(fit: BoxFit.scaleDown, child: Text(label, style: TextStyle(fontSize: 12, color: context.muted))),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(date, style: const TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),

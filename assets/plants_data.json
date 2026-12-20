@@ -38,7 +38,12 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "climber",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Faux philodendron",
+      "Monstera",
+      "Monstera adansonii"
+    ]
   },
   "2": {
     "species": "Sansevieria",
@@ -79,7 +84,12 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Dracaena trifasciata",
+      "Langue de belle-mère",
+      "Sansevière"
+    ]
   },
   "3": {
     "species": "Zamioculcas",
@@ -93,11 +103,9 @@
     "water_summer": 15,
     "water_winter": 30,
     "fertilize_freq": 30,
-    "repot_freq": 12,
+    "repot_freq": 36,
     "sowing_months": [],
-    "planting_months": [
-      3
-    ],
+    "planting_months": [],
     "harvest_months": [],
     "flowering_months": [],
     "repotting_months": [
@@ -119,7 +127,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Plante ZZ",
+      "Zamioculcas zamiifolia"
+    ]
   },
   "4": {
     "species": "Pothos",
@@ -160,7 +172,12 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "hanging",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Epipremnum",
+      "Lierre du diable",
+      "Scindapsus"
+    ]
   },
   "5": {
     "species": "Chlorophytum",
@@ -197,7 +214,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "hanging",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Phalangère",
+      "Plante araignée"
+    ]
   },
   "6": {
     "species": "Crassula",
@@ -210,7 +231,7 @@
     "cycle": "perennial",
     "water_summer": 15,
     "water_winter": 30,
-    "fertilize_freq": 0,
+    "fertilize_freq": 30,
     "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [],
@@ -241,7 +262,12 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Arbre de jade",
+      "Crassula ovata",
+      "Plante à argent"
+    ]
   },
   "7": {
     "species": "Aloe Vera",
@@ -254,7 +280,7 @@
     "cycle": "perennial",
     "water_summer": 14,
     "water_winter": 21,
-    "fertilize_freq": 182,
+    "fertilize_freq": 30,
     "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [],
@@ -281,7 +307,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Aloe",
+      "Aloès"
+    ]
   },
   "8": {
     "species": "Ficus Elastica",
@@ -295,7 +325,7 @@
     "water_summer": 7,
     "water_winter": 15,
     "fertilize_freq": 30,
-    "repot_freq": 0,
+    "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [],
     "harvest_months": [],
@@ -322,7 +352,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Caoutchouc",
+      "Ficus robusta"
+    ]
   },
   "9": {
     "species": "Ficus Benjamina",
@@ -364,7 +398,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Ficus",
+      "Figuier pleureur"
+    ]
   },
   "10": {
     "species": "Ficus Lyrata",
@@ -405,7 +443,10 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Figuier lyre"
+    ]
   },
   "11": {
     "species": "Dracaena Marginata",
@@ -416,8 +457,8 @@
     "temperature": "frostTender",
     "toxicity": "low",
     "cycle": "perennial",
-    "water_summer": 5,
-    "water_winter": 15,
+    "water_summer": 10,
+    "water_winter": 21,
     "fertilize_freq": 15,
     "repot_freq": 24,
     "sowing_months": [],
@@ -446,7 +487,12 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Dracaena",
+      "Dracaena fragrans",
+      "Dragonnier"
+    ]
   },
   "12": {
     "species": "Yucca elephantipes",
@@ -500,7 +546,7 @@
     "cycle": "perennial",
     "water_summer": 7,
     "water_winter": 15,
-    "fertilize_freq": 0,
+    "fertilize_freq": 30,
     "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [],
@@ -571,7 +617,11 @@
     "esthetic": "flowering",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Fleur de lune",
+      "Lys de la paix"
+    ]
   },
   "15": {
     "species": "Anthurium",
@@ -647,7 +697,10 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Goeppertia"
+    ]
   },
   "17": {
     "species": "Alocasia",
@@ -658,14 +711,12 @@
     "temperature": "frostTender",
     "toxicity": "high",
     "cycle": "perennial",
-    "water_summer": 3,
+    "water_summer": 5,
     "water_winter": 10,
     "fertilize_freq": 15,
-    "repot_freq": 0,
+    "repot_freq": 24,
     "sowing_months": [],
-    "planting_months": [
-      3
-    ],
+    "planting_months": [],
     "harvest_months": [],
     "flowering_months": [
       6,
@@ -692,7 +743,10 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Oreille d'éléphant"
+    ]
   },
   "18": {
     "species": "Pilea Peperomioides",
@@ -728,7 +782,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Pilea",
+      "Plante à monnaie chinoise"
+    ]
   },
   "19": {
     "species": "Maranta",
@@ -766,7 +824,10 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Plante qui prie"
+    ]
   },
   "20": {
     "species": "Begonia Maculata",
@@ -828,9 +889,7 @@
     "fertilize_freq": 30,
     "repot_freq": 24,
     "sowing_months": [],
-    "planting_months": [
-      3
-    ],
+    "planting_months": [],
     "harvest_months": [],
     "flowering_months": [
       5,
@@ -858,7 +917,11 @@
     "esthetic": "flowering",
     "foliage": "evergreen",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Oiseau de paradis",
+      "Strelitzia"
+    ]
   },
   "22": {
     "species": "Orchidée",
@@ -909,7 +972,11 @@
     "esthetic": "flowering",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Orchidée papillon",
+      "Phalaenopsis"
+    ]
   },
   "23": {
     "species": "Kalanchoe",
@@ -933,8 +1000,8 @@
       4
     ],
     "repotting_months": [
-      9,
-      10
+      4,
+      5
     ],
     "pruning_months": [
       5
@@ -952,7 +1019,10 @@
     "esthetic": "flowering",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Kalanchoé"
+    ]
   },
   "24": {
     "species": "Cyclamen",
@@ -989,10 +1059,14 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      6,
+      7,
+      8
+    ],
     "soil": "Mélange léger et bien drainé",
     "pruning": "Ôtez régulièrement fleurs et feuilles fanées.",
-    "care": "Arrosez régulièrement mais avec parcimonie pour conserver une motte légèrement humide.",
+    "care": "Arrosez régulièrement mais avec parcimonie pour conserver une motte légèrement humide. Après la floraison, laissez-le au repos tout l'été (peu d'eau, pas d'engrais).",
     "general": "Le cyclamen est une plante d'intérieur qui fleurit de novembre à mars et apprécie la fraîcheur.",
     "esthetic": "flowering",
     "foliage": "deciduous",
@@ -1016,15 +1090,10 @@
     "planting_months": [],
     "harvest_months": [],
     "flowering_months": [
-      9,
-      10,
-      11,
       12,
       1,
       2,
-      3,
-      4,
-      5
+      3
     ],
     "repotting_months": [
       3,
@@ -1103,8 +1172,8 @@
     "cycle": "perennial",
     "water_summer": 21,
     "water_winter": 30,
-    "fertilize_freq": 0,
-    "repot_freq": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [],
     "harvest_months": [],
@@ -1139,7 +1208,7 @@
     "temperature": "frostTender",
     "toxicity": "none",
     "cycle": "perennial",
-    "water_summer": 7,
+    "water_summer": 10,
     "water_winter": 15,
     "fertilize_freq": 15,
     "repot_freq": 24,
@@ -1147,7 +1216,9 @@
     "planting_months": [],
     "harvest_months": [],
     "flowering_months": [
-      12
+      11,
+      12,
+      1
     ],
     "repotting_months": [
       2,
@@ -1157,15 +1228,25 @@
       1,
       2
     ],
-    "wintering_months": [],
+    "wintering_months": [
+      10,
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Utiliser un terreau léger comme ceux préconisés pour les plantes cactées.",
     "pruning": "Pincer les tiges après la floraison pour garder un port compact.",
-    "care": "Laisser sécher le terreau entre 2 arrosages et éviter l'eau stagnante.",
+    "care": "Laisser sécher le terreau entre 2 arrosages et éviter l'eau stagnante. Pas d'engrais d'octobre à février : le repos et la fraîcheur d'automne font venir les fleurs.",
     "general": "Le cactus de Noël fleurit entre novembre et janvier et nécessite des nuits longues pour initier ses boutons.",
     "esthetic": "flowering",
     "foliage": "evergreen",
     "height": "hanging",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Cactus de Pâques",
+      "Schlumbergera"
+    ]
   },
   "29": {
     "species": "Sedum",
@@ -1205,7 +1286,7 @@
     "care": "Arroser modérément, surtout en période de sécheresse.",
     "general": "Sedum spurium est une plante vivace résistante à la sécheresse, idéale comme couvre-sol.",
     "esthetic": "foliage",
-    "foliage": "semi_evergreen",
+    "foliage": "semiEvergreen",
     "height": "ground",
     "vegType": ""
   },
@@ -1245,7 +1326,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Howea",
+      "Palmier Kentia"
+    ]
   },
   "31": {
     "species": "Pachira",
@@ -1297,8 +1382,8 @@
     "temperature": "frostTender",
     "toxicity": "none",
     "cycle": "perennial",
-    "water_summer": 3,
-    "water_winter": 15,
+    "water_summer": 4,
+    "water_winter": 7,
     "fertilize_freq": 15,
     "repot_freq": 24,
     "sowing_months": [],
@@ -1337,7 +1422,7 @@
     "difficulty": "medium",
     "humidity": "medium",
     "temperature": "frostTender",
-    "toxicity": "high",
+    "toxicity": "low",
     "cycle": "perennial",
     "water_summer": 7,
     "water_winter": 15,
@@ -1392,7 +1477,7 @@
     "water_summer": 7,
     "water_winter": 15,
     "fertilize_freq": 15,
-    "repot_freq": 0,
+    "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [],
     "harvest_months": [],
@@ -1422,7 +1507,10 @@
     "esthetic": "foliage",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Étoile de Noël"
+    ]
   },
   "35": {
     "species": "Peperomia Obtusifolia",
@@ -1460,7 +1548,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Peperomia",
+      "Pépéromia"
+    ]
   },
   "36": {
     "species": "Beaucarnea",
@@ -1471,8 +1563,8 @@
     "temperature": "frostTender",
     "toxicity": "none",
     "cycle": "perennial",
-    "water_summer": 30,
-    "water_winter": 0,
+    "water_summer": 14,
+    "water_winter": 30,
     "fertilize_freq": 30,
     "repot_freq": 36,
     "sowing_months": [],
@@ -1496,7 +1588,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Nolina",
+      "Pied d'éléphant"
+    ]
   },
   "37": {
     "species": "Fougère de Boston",
@@ -1534,7 +1630,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "hanging",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Fougère",
+      "Nephrolepis"
+    ]
   },
   "38": {
     "species": "Areca",
@@ -1572,7 +1672,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Dypsis",
+      "Palmier Areca"
+    ]
   },
   "39": {
     "species": "Chaîne de cœurs",
@@ -1586,7 +1690,7 @@
     "water_summer": 10,
     "water_winter": 20,
     "fertilize_freq": 30,
-    "repot_freq": 0,
+    "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [],
     "harvest_months": [],
@@ -1612,7 +1716,10 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "hanging",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Ceropegia"
+    ]
   },
   "40": {
     "species": "Misère",
@@ -1653,7 +1760,10 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "hanging",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Tradescantia"
+    ]
   },
   "41": {
     "species": "Dieffenbachia",
@@ -1780,7 +1890,10 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": "fruit"
+    "vegType": "fruit",
+    "synonyms": [
+      "Tomate cerise"
+    ]
   },
   "44": {
     "species": "Courgette",
@@ -2016,12 +2129,15 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "climber",
-    "vegType": "fruit"
+    "vegType": "fruit",
+    "synonyms": [
+      "Cornichon"
+    ]
   },
   "49": {
     "species": "Fraisier",
     "category": "vegetable",
-    "light": "partial",
+    "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
     "temperature": "hardy",
@@ -2075,12 +2191,15 @@
     "esthetic": "fruit",
     "foliage": "evergreen",
     "height": "ground",
-    "vegType": "fruit"
+    "vegType": "fruit",
+    "synonyms": [
+      "Fraise"
+    ]
   },
   "50": {
     "species": "Framboisier",
     "category": "vegetable",
-    "light": "brightInd",
+    "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
     "temperature": "hardy",
@@ -2130,12 +2249,15 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": "fruit"
+    "vegType": "fruit",
+    "synonyms": [
+      "Framboise"
+    ]
   },
   "51": {
     "species": "Carotte",
     "category": "vegetable",
-    "light": "partial",
+    "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
     "temperature": "hardy",
@@ -2204,22 +2326,15 @@
       8,
       9
     ],
-    "planting_months": [
-      3,
+    "planting_months": [],
+    "harvest_months": [
       4,
       5,
       6,
       7,
       8,
-      9
-    ],
-    "harvest_months": [
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
+      9,
+      10
     ],
     "flowering_months": [],
     "repotting_months": [],
@@ -2237,7 +2352,10 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": "root"
+    "vegType": "root",
+    "synonyms": [
+      "Radis noir"
+    ]
   },
   "53": {
     "species": "Pomme de terre",
@@ -2252,13 +2370,11 @@
     "water_winter": 15,
     "fertilize_freq": 30,
     "repot_freq": 0,
-    "sowing_months": [
-      3,
-      4
-    ],
+    "sowing_months": [],
     "planting_months": [
       3,
-      4
+      4,
+      5
     ],
     "harvest_months": [
       6,
@@ -2318,10 +2434,11 @@
       8
     ],
     "harvest_months": [
-      5,
       6,
       7,
-      8
+      8,
+      9,
+      10
     ],
     "flowering_months": [],
     "repotting_months": [],
@@ -2349,22 +2466,21 @@
     "humidity": "medium",
     "temperature": "hardy",
     "toxicity": "none",
-    "cycle": "biennial",
+    "cycle": "annual",
     "water_summer": 20,
     "water_winter": 45,
     "fertilize_freq": 0,
     "repot_freq": 0,
-    "sowing_months": [
+    "sowing_months": [],
+    "planting_months": [
       10,
       11,
       2,
       3
     ],
-    "planting_months": [],
     "harvest_months": [
       6,
-      7,
-      8
+      7
     ],
     "flowering_months": [],
     "repotting_months": [],
@@ -2435,17 +2551,18 @@
     "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
-    "temperature": "frostTender",
+    "temperature": "hardy",
     "toxicity": "none",
-    "cycle": "biennial",
+    "cycle": "annual",
     "water_summer": 5,
     "water_winter": 15,
     "fertilize_freq": 0,
     "repot_freq": 0,
-    "sowing_months": [
+    "sowing_months": [],
+    "planting_months": [
+      2,
       3
     ],
-    "planting_months": [],
     "harvest_months": [
       6,
       7,
@@ -2481,7 +2598,7 @@
     "humidity": "medium",
     "temperature": "hardy",
     "toxicity": "none",
-    "cycle": "biennial",
+    "cycle": "annual",
     "water_summer": 5,
     "water_winter": 10,
     "fertilize_freq": 30,
@@ -2497,9 +2614,13 @@
       9
     ],
     "planting_months": [
+      3,
+      4,
+      5,
+      6,
+      7,
       8,
-      9,
-      10
+      9
     ],
     "harvest_months": [
       4,
@@ -2531,7 +2652,13 @@
     "esthetic": "foliage",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": "leaf"
+    "vegType": "leaf",
+    "synonyms": [
+      "Batavia",
+      "Feuille de chêne",
+      "Laitue",
+      "Scarole"
+    ]
   },
   "59": {
     "species": "Epinard",
@@ -2539,7 +2666,7 @@
     "light": "partial",
     "difficulty": "easy",
     "humidity": "medium",
-    "temperature": "frostTender",
+    "temperature": "hardy",
     "toxicity": "none",
     "cycle": "annual",
     "water_summer": 3,
@@ -2755,7 +2882,10 @@
     "esthetic": "foliage",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": "herb"
+    "vegType": "herb",
+    "synonyms": [
+      "Menthe verte"
+    ]
   },
   "63": {
     "species": "Persil",
@@ -2763,8 +2893,8 @@
     "light": "partial",
     "difficulty": "easy",
     "humidity": "medium",
-    "temperature": "frostTender",
-    "toxicity": "low",
+    "temperature": "hardy",
+    "toxicity": "none",
     "cycle": "biennial",
     "water_summer": 5,
     "water_winter": 15,
@@ -2879,7 +3009,10 @@
     "esthetic": "foliage",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": "herb"
+    "vegType": "herb",
+    "synonyms": [
+      "Ciboule"
+    ]
   },
   "65": {
     "species": "Thym",
@@ -3075,15 +3208,11 @@
       3
     ],
     "planting_months": [
-      10,
-      11,
-      12,
-      1,
-      2,
       3,
       4,
       5,
-      6
+      9,
+      10
     ],
     "harvest_months": [
       1,
@@ -3127,7 +3256,7 @@
     "care": "Arrosez modérément, surtout en cas de fortes chaleurs prolongées.",
     "general": "La sauge officinale est une plante aromatique vivace, résistante et parfumée, appréciée pour ses qualités gustatives et ornementales.",
     "esthetic": "foliage",
-    "foliage": "semi_evergreen",
+    "foliage": "semiEvergreen",
     "height": "shrub",
     "vegType": "herb"
   },
@@ -3185,7 +3314,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Laurier d'Apollon",
+      "Laurier noble"
+    ]
   },
   "70": {
     "species": "Haricot vert",
@@ -3235,12 +3368,15 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "climber",
-    "vegType": "fruit"
+    "vegType": "fruit",
+    "synonyms": [
+      "Haricot"
+    ]
   },
   "71": {
     "species": "Petit pois",
     "category": "vegetable",
-    "light": "brightInd",
+    "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
     "temperature": "frostTender",
@@ -3257,10 +3393,7 @@
       10,
       11
     ],
-    "planting_months": [
-      4,
-      5
-    ],
+    "planting_months": [],
     "harvest_months": [
       6,
       7,
@@ -3294,7 +3427,7 @@
   "72": {
     "species": "Poireau",
     "category": "vegetable",
-    "light": "brightInd",
+    "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
     "temperature": "hardy",
@@ -3419,7 +3552,13 @@
     "esthetic": "foliage",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": "leaf"
+    "vegType": "leaf",
+    "synonyms": [
+      "Chou de Bruxelles",
+      "Chou kale",
+      "Chou rouge",
+      "Chou-fleur"
+    ]
   },
   "74": {
     "species": "Citrouille",
@@ -3442,8 +3581,8 @@
       5
     ],
     "harvest_months": [
-      10,
-      11
+      9,
+      10
     ],
     "flowering_months": [
       6,
@@ -3471,7 +3610,13 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "climber",
-    "vegType": "fruit"
+    "vegType": "fruit",
+    "synonyms": [
+      "Butternut",
+      "Courge",
+      "Potimarron",
+      "Potiron"
+    ]
   },
   "75": {
     "species": "Melon",
@@ -3551,9 +3696,7 @@
       4,
       5,
       6,
-      7,
-      8,
-      9
+      7
     ],
     "flowering_months": [],
     "repotting_months": [
@@ -3732,12 +3875,16 @@
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Pelargonium",
+      "Pélargonium"
+    ]
   },
   "80": {
     "species": "Pétunia",
     "category": "outdoor",
-    "light": "partial",
+    "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
     "temperature": "frostTender",
@@ -3830,7 +3977,11 @@
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Tagetes",
+      "Tagète"
+    ]
   },
   "82": {
     "species": "Lavande",
@@ -3879,7 +4030,10 @@
     "esthetic": "flowering",
     "foliage": "evergreen",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Lavandin"
+    ]
   },
   "83": {
     "species": "Hortensia",
@@ -3930,7 +4084,10 @@
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Hydrangea"
+    ]
   },
   "84": {
     "species": "Pivoine",
@@ -3997,10 +4154,8 @@
     "repot_freq": 0,
     "sowing_months": [],
     "planting_months": [
-      9,
       10,
-      11,
-      12
+      11
     ],
     "harvest_months": [],
     "flowering_months": [
@@ -4041,11 +4196,7 @@
     "water_winter": 15,
     "fertilize_freq": 30,
     "repot_freq": 0,
-    "sowing_months": [
-      9,
-      10,
-      11
-    ],
+    "sowing_months": [],
     "planting_months": [
       9,
       10,
@@ -4089,14 +4240,11 @@
     "water_winter": 15,
     "fertilize_freq": 30,
     "repot_freq": 0,
-    "sowing_months": [
-      4,
-      5
-    ],
+    "sowing_months": [],
     "planting_months": [
-      4,
-      5,
-      9
+      9,
+      10,
+      11
     ],
     "harvest_months": [],
     "flowering_months": [
@@ -4118,8 +4266,8 @@
     ],
     "soil": "Riche, humifère, drainé et frais en été.",
     "pruning": "Supprimez les hampes florales fanées mais ne touchez pas au feuillage.",
-    "care": "Maintenez le sol frais au printemps et en été.",
-    "general": "Plante bulbeuse vivace, fleurit de juillet à septembre, rustique jusqu'à -15°C.",
+    "care": "Maintenez le sol frais pendant la floraison, puis laissez le feuillage jaunir avant de couper.",
+    "general": "Plante bulbeuse vivace très parfumée, qui fleurit au printemps (mars à mai), rustique jusqu'à -15°C.",
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "ground",
@@ -4138,9 +4286,7 @@
     "water_winter": 15,
     "fertilize_freq": 15,
     "repot_freq": 0,
-    "sowing_months": [
-      4
-    ],
+    "sowing_months": [],
     "planting_months": [
       4,
       5
@@ -4180,7 +4326,7 @@
     "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
-    "temperature": "hardy",
+    "temperature": "frostTender",
     "toxicity": "none",
     "cycle": "annual",
     "water_summer": 7,
@@ -4325,7 +4471,10 @@
     "esthetic": "flowering",
     "foliage": "evergreen",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Nerium"
+    ]
   },
   "92": {
     "species": "Laurier Palme",
@@ -4375,7 +4524,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Laurier cerise",
+      "Prunus laurocerasus"
+    ]
   },
   "93": {
     "species": "Photinia",
@@ -4469,7 +4622,10 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Thuja"
+    ]
   },
   "95": {
     "species": "Buis",
@@ -4777,10 +4933,7 @@
     "water_winter": 20,
     "fertilize_freq": 365,
     "repot_freq": 0,
-    "sowing_months": [
-      3,
-      4
-    ],
+    "sowing_months": [],
     "planting_months": [
       4,
       10
@@ -4860,7 +5013,7 @@
     "care": "Surveiller l'arrosage au début de sa croissance.",
     "general": "Le chèvrefeuille arbustif est un arbuste à feuillage persistant, très dense, qui se prête à la formation de haies basses.",
     "esthetic": "foliage",
-    "foliage": "semi_evergreen",
+    "foliage": "semiEvergreen",
     "height": "climber",
     "vegType": ""
   },
@@ -4985,7 +5138,6 @@
       3
     ],
     "harvest_months": [
-      9,
       10,
       11,
       12
@@ -5058,7 +5210,13 @@
     "esthetic": "foliage",
     "foliage": "deciduous",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Acer palmatum",
+      "Erable japonais",
+      "Érable du Japon",
+      "Érable japonais"
+    ]
   },
   "107": {
     "species": "Palmier",
@@ -5066,20 +5224,17 @@
     "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
-    "temperature": "frostTender",
+    "temperature": "semiHardy",
     "toxicity": "none",
     "cycle": "perennial",
     "water_summer": 7,
     "water_winter": 15,
     "fertilize_freq": 30,
     "repot_freq": 0,
-    "sowing_months": [
-      5,
-      6
-    ],
+    "sowing_months": [],
     "planting_months": [
-      5,
-      6
+      4,
+      5
     ],
     "harvest_months": [],
     "flowering_months": [
@@ -5108,7 +5263,11 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Palmier de Chine",
+      "Trachycarpus"
+    ]
   },
   "108": {
     "species": "Citronnier",
@@ -5168,7 +5327,11 @@
     "esthetic": "fruit",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": "fruitTree"
+    "vegType": "fruitTree",
+    "synonyms": [
+      "Agrume",
+      "Citrus"
+    ]
   },
   "109": {
     "species": "Mimosa",
@@ -5176,11 +5339,11 @@
     "light": "direct",
     "difficulty": "medium",
     "humidity": "medium",
-    "temperature": "frostTender",
+    "temperature": "semiHardy",
     "toxicity": "none",
     "cycle": "perennial",
     "water_summer": 10,
-    "water_winter": 7,
+    "water_winter": 20,
     "fertilize_freq": 15,
     "repot_freq": 24,
     "sowing_months": [],
@@ -5481,7 +5644,11 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "tree",
-    "vegType": "fruitTree"
+    "vegType": "fruitTree",
+    "synonyms": [
+      "Brugnonier",
+      "Nectarinier"
+    ]
   },
   "115": {
     "species": "Abricotier",
@@ -5738,7 +5905,10 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "climber",
-    "vegType": "fruit"
+    "vegType": "fruitTree",
+    "synonyms": [
+      "Raisin"
+    ]
   },
   "120": {
     "species": "Kiwi",
@@ -5803,7 +5973,7 @@
     "water_summer": 7,
     "water_winter": 15,
     "fertilize_freq": 15,
-    "repot_freq": 12,
+    "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [
       3,
@@ -5895,7 +6065,10 @@
     "esthetic": "fruit",
     "foliage": "evergreen",
     "height": "tree",
-    "vegType": "fruitTree"
+    "vegType": "fruitTree",
+    "synonyms": [
+      "Clémentinier"
+    ]
   },
   "123": {
     "species": "Kumquat",
@@ -6003,9 +6176,7 @@
     "water_winter": 20,
     "fertilize_freq": 0,
     "repot_freq": 0,
-    "sowing_months": [
-      9
-    ],
+    "sowing_months": [],
     "planting_months": [
       9,
       10
@@ -6051,17 +6222,11 @@
     "water_winter": 20,
     "fertilize_freq": 0,
     "repot_freq": 0,
-    "sowing_months": [
-      3,
-      4
-    ],
+    "sowing_months": [],
     "planting_months": [
       9
     ],
-    "harvest_months": [
-      5,
-      6
-    ],
+    "harvest_months": [],
     "flowering_months": [
       4
     ],
@@ -6136,7 +6301,10 @@
     "esthetic": "foliage",
     "foliage": "deciduous",
     "height": "tree",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Érable"
+    ]
   },
   "128": {
     "species": "Tilleul",
@@ -6283,7 +6451,10 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Phyllostachys"
+    ]
   },
   "131": {
     "species": "Rhododendron",
@@ -6398,7 +6569,7 @@
     "toxicity": "none",
     "cycle": "perennial",
     "water_summer": 10,
-    "water_winter": 7,
+    "water_winter": 20,
     "fertilize_freq": 15,
     "repot_freq": 12,
     "sowing_months": [],
@@ -6571,7 +6742,7 @@
     "care": "Arrosez lorsque 2–3 cm de substrat sont secs",
     "general": "Vivace rhizomateuse originaire d'Afrique du Sud, fleurit de juin à août",
     "esthetic": "flowering",
-    "foliage": "semi_evergreen",
+    "foliage": "semiEvergreen",
     "height": "ground",
     "vegType": ""
   },
@@ -6635,7 +6806,7 @@
     "cycle": "perennial",
     "water_summer": 5,
     "water_winter": 15,
-    "fertilize_freq": 0,
+    "fertilize_freq": 30,
     "repot_freq": 12,
     "sowing_months": [],
     "planting_months": [
@@ -6643,6 +6814,7 @@
     ],
     "harvest_months": [],
     "flowering_months": [
+      1,
       2,
       3,
       4
@@ -6656,13 +6828,18 @@
       5
     ],
     "wintering_months": [
+      8,
+      9,
       10,
-      11
+      11,
+      12,
+      1,
+      2
     ],
     "soil": "Terre de bruyère, acide, frais, bien drainé.",
     "pruning": "Juste après la floraison, taillez légèrement pour harmoniser la silhouette ; retirez les fleurs fanées.",
     "care": "Arrosage régulier et abondant, surtout en cas de chaleur.",
-    "general": "Le camélia du Japon est un arbuste persistant qui fleurit de décembre à avril.",
+    "general": "Le camélia du Japon est un arbuste persistant qui fleurit en fin d'hiver et au printemps (janvier à avril).",
     "esthetic": "flowering",
     "foliage": "evergreen",
     "height": "shrub",
@@ -6871,7 +7048,11 @@
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Lis",
+      "Lys"
+    ]
   },
   "143": {
     "species": "Saule Pleureur",
@@ -7074,10 +7255,7 @@
     "water_winter": 20,
     "fertilize_freq": 0,
     "repot_freq": 0,
-    "sowing_months": [
-      3,
-      4
-    ],
+    "sowing_months": [],
     "planting_months": [
       9,
       10
@@ -7213,8 +7391,8 @@
     "cycle": "perennial",
     "water_summer": 20,
     "water_winter": 45,
-    "fertilize_freq": 14,
-    "repot_freq": 12,
+    "fertilize_freq": 30,
+    "repot_freq": 36,
     "sowing_months": [],
     "planting_months": [],
     "harvest_months": [],
@@ -7234,7 +7412,7 @@
     ],
     "soil": "Mélange de sable, tourbe et terre de jardin.",
     "pruning": "Ne pas couper les feuilles jaunies, laissez-les sécher avant de les enlever.",
-    "care": "Arroser tous les 10 jours en hiver et 2 à 3 fois par semaine en été.",
+    "care": "Très peu d'arrosage : seulement en cas de longue sécheresse en été, jamais en hiver en pleine terre.",
     "general": "Le Yucca elephantipes est une plante exotique qui se plaît au soleil et produit une floraison spectaculaire.",
     "esthetic": "foliage",
     "foliage": "evergreen",
@@ -7247,18 +7425,14 @@
     "light": "direct",
     "difficulty": "medium",
     "humidity": "medium",
-    "temperature": "frostTender",
+    "temperature": "semiHardy",
     "toxicity": "low",
     "cycle": "perennial",
     "water_summer": 5,
     "water_winter": 15,
     "fertilize_freq": 30,
     "repot_freq": 0,
-    "sowing_months": [
-      6,
-      7,
-      8
-    ],
+    "sowing_months": [],
     "planting_months": [
       3,
       4,
@@ -7293,7 +7467,7 @@
     "care": "Arrosez régulièrement durant l’été et en cas de forte chaleur.",
     "general": "La passiflore est une plante grimpante originaire d’Amérique tropicale offrant une floraison exceptionnelle.",
     "esthetic": "flowering",
-    "foliage": "semi_evergreen",
+    "foliage": "semiEvergreen",
     "height": "climber",
     "vegType": ""
   },
@@ -7364,7 +7538,13 @@
     "fertilize_freq": 30,
     "repot_freq": 0,
     "sowing_months": [],
-    "planting_months": [],
+    "planting_months": [
+      10,
+      11,
+      12,
+      2,
+      3
+    ],
     "harvest_months": [],
     "flowering_months": [
       5,
@@ -7401,7 +7581,7 @@
   "154": {
     "species": "Rosier Buisson",
     "category": "outdoor",
-    "light": "partial",
+    "light": "direct",
     "difficulty": "medium",
     "humidity": "medium",
     "temperature": "hardy",
@@ -7413,8 +7593,11 @@
     "repot_freq": 0,
     "sowing_months": [],
     "planting_months": [
-      3,
-      4
+      10,
+      11,
+      12,
+      2,
+      3
     ],
     "harvest_months": [],
     "flowering_months": [
@@ -7445,7 +7628,11 @@
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Rose",
+      "Rosier"
+    ]
   },
   "155": {
     "species": "Iris",
@@ -7460,17 +7647,14 @@
     "water_winter": 15,
     "fertilize_freq": 0,
     "repot_freq": 0,
-    "sowing_months": [
-      10,
-      11
-    ],
+    "sowing_months": [],
     "planting_months": [
-      10,
-      11
+      7,
+      8,
+      9
     ],
     "harvest_months": [],
     "flowering_months": [
-      4,
       5,
       6
     ],
@@ -7488,8 +7672,8 @@
     ],
     "soil": "Sol frais, drainé",
     "pruning": "Couper les feuilles jaunies/sèches.",
-    "care": "Les bulbes doivent rester assez secs pendant l'été et l'automne.",
-    "general": "Iris reticulata est l’une des premières fleurs du printemps, fleurissant en même temps que les perce-neige et les crocus précoces.",
+    "care": "Les rhizomes doivent rester assez secs en été : plantez-les à fleur de terre, sans les enterrer complètement.",
+    "general": "L'iris est une vivace à rhizome, facile et très rustique, qui fleurit de la fin du printemps au début de l'été.",
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "ground",
@@ -7508,10 +7692,7 @@
     "water_winter": 15,
     "fertilize_freq": 30,
     "repot_freq": 0,
-    "sowing_months": [
-      3,
-      4
-    ],
+    "sowing_months": [],
     "planting_months": [
       4,
       5
@@ -7562,9 +7743,7 @@
       3,
       10
     ],
-    "harvest_months": [
-      5
-    ],
+    "harvest_months": [],
     "flowering_months": [
       4,
       5
@@ -7706,7 +7885,10 @@
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Violette"
+    ]
   },
   "160": {
     "species": "Anémone",
@@ -7721,10 +7903,7 @@
     "water_winter": 15,
     "fertilize_freq": 0,
     "repot_freq": 0,
-    "sowing_months": [
-      9,
-      10
-    ],
+    "sowing_months": [],
     "planting_months": [
       9,
       10
@@ -7770,10 +7949,10 @@
     "water_winter": 0,
     "fertilize_freq": 15,
     "repot_freq": 0,
-    "sowing_months": [
-      3
-    ],
+    "sowing_months": [],
     "planting_months": [
+      2,
+      3,
       4
     ],
     "harvest_months": [],
@@ -7876,10 +8055,7 @@
       9,
       10
     ],
-    "planting_months": [
-      3,
-      4
-    ],
+    "planting_months": [],
     "harvest_months": [],
     "flowering_months": [
       5,
@@ -8024,20 +8200,7 @@
     "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [],
-    "harvest_months": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
+    "harvest_months": [],
     "flowering_months": [
       2,
       6
@@ -8176,15 +8339,10 @@
     "water_winter": 15,
     "fertilize_freq": 10,
     "repot_freq": 24,
-    "sowing_months": [
-      3
-    ],
+    "sowing_months": [],
     "planting_months": [
       4,
-      5,
-      6,
-      7,
-      8
+      5
     ],
     "harvest_months": [],
     "flowering_months": [
@@ -8301,7 +8459,12 @@
       5
     ],
     "pruning_months": [],
-    "wintering_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
     "soil": "Plutôt riche, bien drainé",
     "pruning": "Supprimez les fleurs fanées au fur et à mesure.",
     "care": "Arrosez régulièrement après la mise en terre, surtout pour le bégonia en pot ou jardinière.",
@@ -8355,7 +8518,10 @@
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Impatience"
+    ]
   },
   "173": {
     "species": "Bruyère",
@@ -8618,7 +8784,7 @@
     "light": "partial",
     "difficulty": "medium",
     "humidity": "medium",
-    "temperature": "frostTender",
+    "temperature": "hardy",
     "toxicity": "high",
     "cycle": "biennial",
     "water_summer": 7,
@@ -8950,7 +9116,10 @@
     "esthetic": "foliage",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Cortaderia"
+    ]
   },
   "185": {
     "species": "Charme",
@@ -9042,7 +9211,7 @@
     "care": "Arroser régulièrement en cas de sécheresse, surtout en pot.",
     "general": "Le troène est un arbuste semi-persistant, souvent utilisé pour les haies.",
     "esthetic": "foliage",
-    "foliage": "semi_evergreen",
+    "foliage": "semiEvergreen",
     "height": "shrub",
     "vegType": ""
   },
@@ -9103,7 +9272,7 @@
     "cycle": "perennial",
     "water_summer": 7,
     "water_winter": 15,
-    "fertilize_freq": 12,
+    "fertilize_freq": 30,
     "repot_freq": 0,
     "sowing_months": [],
     "planting_months": [
@@ -9273,7 +9442,7 @@
     "care": "Arroser régulièrement en été, surtout lors de périodes sèches.",
     "general": "La viorne est un arbuste ornemental apprécié pour sa floraison et son feuillage.",
     "esthetic": "flowering",
-    "foliage": "semi_evergreen",
+    "foliage": "semiEvergreen",
     "height": "shrub",
     "vegType": ""
   },
@@ -9368,7 +9537,10 @@
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": ""
+    "vegType": "",
+    "synonyms": [
+      "Weigela"
+    ]
   },
   "194": {
     "species": "Spirée",
@@ -9434,7 +9606,7 @@
     "cycle": "perennial",
     "water_summer": 10,
     "water_winter": 20,
-    "fertilize_freq": 24,
+    "fertilize_freq": 30,
     "repot_freq": 0,
     "sowing_months": [],
     "planting_months": [
@@ -9586,16 +9758,15 @@
     "water_winter": 20,
     "fertilize_freq": 0,
     "repot_freq": 0,
-    "sowing_months": [
-      10
-    ],
+    "sowing_months": [],
     "planting_months": [
       10,
-      4
+      11,
+      12,
+      2,
+      3
     ],
-    "harvest_months": [
-      10
-    ],
+    "harvest_months": [],
     "flowering_months": [
       4
     ],
@@ -9763,7 +9934,7 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": "fruit"
+    "vegType": "fruitTree"
   },
   "202": {
     "species": "Cassis",
@@ -9774,7 +9945,7 @@
     "temperature": "hardy",
     "toxicity": "none",
     "cycle": "perennial",
-    "water_summer": 4,
+    "water_summer": 7,
     "water_winter": 15,
     "fertilize_freq": 30,
     "repot_freq": 0,
@@ -9814,7 +9985,7 @@
     "esthetic": "fruit",
     "foliage": "deciduous",
     "height": "shrub",
-    "vegType": "fruit"
+    "vegType": "fruitTree"
   },
   "203": {
     "species": "Mûrier",
@@ -10087,7 +10258,8 @@
       3
     ],
     "harvest_months": [
-      10
+      10,
+      11
     ],
     "flowering_months": [
       6,
@@ -10186,15 +10358,14 @@
       10
     ],
     "harvest_months": [
+      3,
+      4,
+      5,
       6,
       7,
       8,
       9,
-      10,
-      11,
-      12,
-      1,
-      2
+      10
     ],
     "flowering_months": [],
     "repotting_months": [
@@ -10272,7 +10443,10 @@
     "esthetic": "foliage",
     "foliage": "deciduous",
     "height": "ground",
-    "vegType": "leaf"
+    "vegType": "leaf",
+    "synonyms": [
+      "Céleri"
+    ]
   },
   "212": {
     "species": "Navet",
@@ -10294,10 +10468,7 @@
       8,
       9
     ],
-    "planting_months": [
-      2,
-      3
-    ],
+    "planting_months": [],
     "harvest_months": [
       5,
       6,
@@ -10346,13 +10517,7 @@
       5,
       6
     ],
-    "planting_months": [
-      2,
-      3,
-      4,
-      5,
-      6
-    ],
+    "planting_months": [],
     "harvest_months": [
       10,
       11,
@@ -10441,20 +10606,15 @@
     "temperature": "hardy",
     "toxicity": "none",
     "cycle": "perennial",
-    "water_summer": 20,
-    "water_winter": 45,
+    "water_summer": 7,
+    "water_winter": 30,
     "fertilize_freq": 30,
     "repot_freq": 0,
-    "sowing_months": [
-      2,
-      3,
-      4
-    ],
+    "sowing_months": [],
     "planting_months": [
       2,
       3,
-      4,
-      5
+      4
     ],
     "harvest_months": [
       11,
@@ -10588,5 +10748,2686 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "ground"
+  },
+  "218": {
+    "species": "Philodendron",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "high",
+    "temperature": "frostTender",
+    "toxicity": "high",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 14,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      3,
+      4
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau pour plantes vertes, léger et drainant (ajout d'écorce ou de perlite).",
+    "pruning": "Au printemps, raccourcir les tiges trop longues juste au-dessus d'une feuille.",
+    "care": "Arrosez quand les premiers centimètres de terre sont secs ; brumisez par temps sec.",
+    "general": "Le philodendron est une plante tropicale grimpante ou retombante, très facile, qui supporte une lumière moyenne.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "climber",
+    "vegType": "",
+    "synonyms": [
+      "Philodendron scandens",
+      "Philodendron grimpant"
+    ]
+  },
+  "219": {
+    "species": "Aglaonema",
+    "category": "indoor",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "high",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 14,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau pour plantes vertes bien drainé.",
+    "pruning": "Retirez les feuilles jaunies à la base.",
+    "care": "Laissez sécher la surface entre deux arrosages ; craint les courants d'air froid.",
+    "general": "L'aglaonema a un beau feuillage panaché et se contente de peu de lumière.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": [
+      "Aglaonéma"
+    ]
+  },
+  "220": {
+    "species": "Syngonium",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "high",
+    "temperature": "frostTender",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 14,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      3,
+      4
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau pour plantes vertes léger.",
+    "pruning": "Au printemps, pincez les tiges pour garder une plante touffue.",
+    "care": "Gardez le terreau légèrement humide au printemps et en été, plus sec en hiver.",
+    "general": "Le syngonium, aux feuilles en forme de flèche, pousse vite et devient grimpant avec l'âge.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "climber",
+    "vegType": "",
+    "synonyms": []
+  },
+  "221": {
+    "species": "Aspidistra",
+    "category": "indoor",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 21,
+    "fertilize_freq": 30,
+    "repot_freq": 36,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau ordinaire mélangé à un peu de terre de jardin.",
+    "pruning": "Coupez à la base les feuilles abîmées.",
+    "care": "Arrosez peu, laissez sécher entre deux arrosages ; supporte l'ombre et l'oubli.",
+    "general": "Surnommée « plante de fer », l'aspidistra est presque indestructible et pousse même dans les coins sombres.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Plante de fer"
+    ]
+  },
+  "222": {
+    "species": "Hoya",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 21,
+    "fertilize_freq": 30,
+    "repot_freq": 36,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau léger et très drainant (terreau orchidées + terreau plantes vertes).",
+    "pruning": "Ne coupez jamais les tiges qui ont fleuri : les fleurs reviennent au même endroit.",
+    "care": "Laissez sécher le terreau entre deux arrosages ; ne déplacez pas la plante pendant la floraison.",
+    "general": "Le hoya, ou fleur de porcelaine, donne des bouquets de fleurs étoilées et parfumées.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "hanging",
+    "vegType": "",
+    "synonyms": [
+      "Fleur de porcelaine",
+      "Fleur de cire",
+      "Hoya carnosa"
+    ]
+  },
+  "223": {
+    "species": "Saintpaulia",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "medium",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 5,
+    "water_winter": 10,
+    "fertilize_freq": 15,
+    "repot_freq": 12,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      12,
+      1
+    ],
+    "soil": "Terreau spécial saintpaulias, léger et acide.",
+    "pruning": "Retirez les fleurs et feuilles fanées à la base.",
+    "care": "Arrosez par le dessous (soucoupe 20 minutes) avec de l'eau à température ambiante ; jamais d'eau sur les feuilles.",
+    "general": "La violette africaine fleurit presque toute l'année devant une fenêtre lumineuse sans soleil direct.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Violette africaine",
+      "Violette du Cap"
+    ]
+  },
+  "224": {
+    "species": "Amaryllis",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "high",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 0,
+    "fertilize_freq": 15,
+    "repot_freq": 36,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [
+      12,
+      1,
+      2,
+      3
+    ],
+    "repotting_months": [
+      11,
+      12
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      9,
+      10,
+      11
+    ],
+    "soil": "Terreau riche et drainant ; laissez dépasser le tiers du bulbe.",
+    "pruning": "Coupez la hampe fanée à 5 cm du bulbe, gardez les feuilles.",
+    "care": "Après la floraison, arrosez et nourrissez jusqu'à la fin de l'été, puis laissez au sec et au frais de septembre à novembre pour qu'il refleurisse.",
+    "general": "L'amaryllis (Hippeastrum) offre en hiver d'immenses fleurs en trompette.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": [
+      "Hippeastrum"
+    ]
+  },
+  "225": {
+    "species": "Clivia",
+    "category": "indoor",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "high",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 21,
+    "fertilize_freq": 30,
+    "repot_freq": 48,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [
+      2,
+      3,
+      4
+    ],
+    "repotting_months": [
+      5,
+      6
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1
+    ],
+    "soil": "Terreau riche et drainant ; aime être un peu à l'étroit.",
+    "pruning": "Coupez la hampe fanée à la base.",
+    "care": "En hiver, gardez-le au frais (10-12 °C) et presque au sec pendant 2 mois : c'est ce qui le fait refleurir.",
+    "general": "Le clivia porte des bouquets de fleurs orange au printemps et vit très longtemps.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": []
+  },
+  "226": {
+    "species": "Broméliacée",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "high",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 14,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Mélange léger pour orchidées ou broméliacées.",
+    "pruning": "Après la floraison, la plante mère s'éteint : gardez les rejets.",
+    "care": "Versez l'eau dans le cœur de la rosette et videz-le de temps en temps ; brumisez.",
+    "general": "Guzmania, vriesea, ananas d'ornement : leurs bractées colorées durent plusieurs mois.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Guzmania",
+      "Vriesea",
+      "Bromelia",
+      "Broméliacées"
+    ]
+  },
+  "227": {
+    "species": "Tillandsia",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "high",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 14,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Pas de terre : posée ou suspendue.",
+    "pruning": "Aucune taille.",
+    "care": "Trempez-la 20 minutes dans l'eau de pluie une fois par semaine (deux en été), puis laissez-la sécher tête en bas.",
+    "general": "La « fille de l'air » vit sans terre et se nourrit par ses feuilles.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Fille de l'air"
+    ]
+  },
+  "228": {
+    "species": "Collier de perles",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "frostTender",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 21,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau pour cactées et plantes grasses.",
+    "pruning": "Raccourcissez les tiges trop longues et bouturez-les.",
+    "care": "Arrosez quand les perles commencent à se plisser ; très peu en hiver.",
+    "general": "Le collier de perles retombe en longs chapelets de petites billes vertes.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "hanging",
+    "vegType": "",
+    "synonyms": [
+      "Senecio rowleyanus"
+    ]
+  },
+  "229": {
+    "species": "Ficus Ginseng",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 14,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      3,
+      4,
+      5
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau pour bonsaï ou plantes vertes, drainant.",
+    "pruning": "Au printemps, taillez les nouvelles pousses à 2-3 feuilles pour garder la forme.",
+    "care": "Laissez sécher la surface entre deux arrosages ; évitez de le déplacer (perte de feuilles).",
+    "general": "Le ficus ginseng, avec ses grosses racines apparentes, est le bonsaï d'intérieur le plus facile.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": [
+      "Ficus microcarpa",
+      "Bonsaï"
+    ]
+  },
+  "230": {
+    "species": "Oxalis triangularis",
+    "category": "indoor",
+    "light": "brightInd",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 14,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau léger et drainant.",
+    "pruning": "Retirez les feuilles fanées.",
+    "care": "Si le feuillage disparaît, c'est le repos : arrêtez d'arroser 1 à 2 mois, il repartira.",
+    "general": "L'oxalis pourpre replie ses feuilles en forme de papillon chaque soir.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Oxalis",
+      "Trèfle pourpre"
+    ]
+  },
+  "231": {
+    "species": "Bougainvillier",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "medium",
+    "humidity": "low",
+    "temperature": "semiHardy",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 21,
+    "fertilize_freq": 15,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [
+      4,
+      5
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      2,
+      3
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau bien drainé, enrichi.",
+    "pruning": "En fin d'hiver, raccourcissez les rameaux de l'an passé à 2-3 yeux.",
+    "care": "Arrosez quand la terre est sèche ; en pot, rentrez-le hors gel en hiver, au sec.",
+    "general": "Le bougainvillier se couvre de bractées colorées tout l'été en plein soleil.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "climber",
+    "vegType": "",
+    "synonyms": [
+      "Bougainvillée",
+      "Bougainvillea"
+    ]
+  },
+  "232": {
+    "species": "Hellébore",
+    "category": "outdoor",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "veryHardy",
+    "toxicity": "high",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 15,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      9,
+      10
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      12,
+      1,
+      2,
+      3
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      11,
+      12
+    ],
+    "wintering_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "soil": "Terre riche, fraîche et bien drainée.",
+    "pruning": "En fin d'automne, coupez les vieilles feuilles abîmées pour dégager les fleurs.",
+    "care": "Arrosez en été par temps sec ; craint l'excès d'eau.",
+    "general": "La rose de Noël fleurit en plein hiver, à l'ombre légère des arbustes.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Rose de Noël",
+      "Helleborus"
+    ]
+  },
+  "233": {
+    "species": "Laurier-tin",
+    "category": "outdoor",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      9,
+      10,
+      3,
+      4
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      4,
+      5
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Tous sols, même calcaires, bien drainés.",
+    "pruning": "Taillez juste après la floraison, au printemps.",
+    "care": "Arrosez la première année ; ensuite il supporte bien la sécheresse.",
+    "general": "Le laurier-tin (Viburnum tinus) fleurit tout l'hiver ; idéal en haie persistante.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": [
+      "Viburnum tinus"
+    ]
+  },
+  "234": {
+    "species": "Fusain",
+    "category": "outdoor",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "high",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      9,
+      10,
+      3,
+      4
+    ],
+    "harvest_months": [],
+    "flowering_months": [],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      5,
+      6,
+      9
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Tous sols bien drainés.",
+    "pruning": "Taillez en mai-juin puis en septembre pour une haie nette.",
+    "care": "Peu d'arrosage une fois installé.",
+    "general": "Le fusain du Japon, souvent panaché, fait des haies et des bordures persistantes.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": [
+      "Euonymus",
+      "Fusain du Japon"
+    ]
+  },
+  "235": {
+    "species": "Eleagnus",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 15,
+    "water_winter": 30,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      9,
+      10,
+      3,
+      4
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      10,
+      11
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      8,
+      9
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Tous sols, même pauvres ou secs.",
+    "pruning": "Taillez en fin d'été pour garder la haie dense.",
+    "care": "Très résistant à la sécheresse et au vent une fois installé.",
+    "general": "Le chalef fait des haies persistantes et parfumées en automne, même en bord de mer.",
+    "esthetic": "foliage",
+    "foliage": "evergreen",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": [
+      "Chalef",
+      "Elaeagnus"
+    ]
+  },
+  "236": {
+    "species": "Abélia",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      9,
+      10,
+      3,
+      4
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      2,
+      3
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol ordinaire, frais et bien drainé.",
+    "pruning": "En fin d'hiver, supprimez quelques vieilles branches à la base.",
+    "care": "Arrosez en été par temps sec.",
+    "general": "L'abélia fleurit de juin aux gelées, très mellifère.",
+    "esthetic": "flowering",
+    "foliage": "semiEvergreen",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": [
+      "Abelia"
+    ]
+  },
+  "237": {
+    "species": "Lilas des Indes",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "medium",
+    "humidity": "medium",
+    "temperature": "semiHardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 20,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      4,
+      5
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      7,
+      8,
+      9
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      2,
+      3
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol fertile, frais et bien drainé.",
+    "pruning": "En fin d'hiver, raccourcissez les rameaux de l'année à 2-3 yeux.",
+    "care": "Arrosez régulièrement en été les premières années.",
+    "general": "Le lagerstroemia fleurit en plein été et offre de belles couleurs d'automne.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "tree",
+    "vegType": "",
+    "synonyms": [
+      "Lagerstroemia"
+    ]
+  },
+  "238": {
+    "species": "Cerisier du Japon",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      10,
+      11,
+      12,
+      2,
+      3
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      3,
+      4
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      5,
+      6
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol ordinaire bien drainé.",
+    "pruning": "Taille légère après la floraison, seulement le bois mort ou mal placé.",
+    "care": "Arrosez les deux premières années en été.",
+    "general": "Le cerisier à fleurs (Prunus serrulata) se couvre de fleurs roses au printemps.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "tree",
+    "vegType": "",
+    "synonyms": [
+      "Prunus serrulata",
+      "Cerisier à fleurs",
+      "Sakura"
+    ]
+  },
+  "239": {
+    "species": "Arbre de Judée",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      10,
+      11,
+      3
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      4,
+      5
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      5,
+      6
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol calcaire, sec et bien drainé.",
+    "pruning": "Taille légère après la floraison.",
+    "care": "Résiste bien à la sécheresse une fois installé.",
+    "general": "Ses fleurs roses apparaissent directement sur les branches, avant les feuilles.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "tree",
+    "vegType": "",
+    "synonyms": [
+      "Cercis"
+    ]
+  },
+  "240": {
+    "species": "Lantana",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "frostTender",
+    "toxicity": "high",
+    "cycle": "perennial",
+    "water_summer": 5,
+    "water_winter": 15,
+    "fertilize_freq": 15,
+    "repot_freq": 12,
+    "sowing_months": [],
+    "planting_months": [
+      5
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      2,
+      3
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau léger et drainant.",
+    "pruning": "En fin d'hiver, rabattez de moitié ; supprimez les fleurs fanées.",
+    "care": "Arrosez régulièrement en été ; rentrez-le hors gel en hiver.",
+    "general": "Le lantana fleurit sans arrêt en été, en couleurs changeantes.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": []
+  },
+  "241": {
+    "species": "Verveine",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 5,
+    "water_winter": 0,
+    "fertilize_freq": 15,
+    "repot_freq": 0,
+    "sowing_months": [
+      3,
+      4
+    ],
+    "planting_months": [
+      5
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol léger et bien drainé.",
+    "pruning": "Coupez les fleurs fanées pour prolonger la floraison.",
+    "care": "Arrosez régulièrement en pot, sans excès.",
+    "general": "La verveine ornementale fleurit de mai aux gelées en massifs ou suspensions.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Verbena"
+    ]
+  },
+  "242": {
+    "species": "Gazania",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 7,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      3,
+      4
+    ],
+    "planting_months": [
+      5
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol sableux, très drainant.",
+    "pruning": "Supprimez les fleurs fanées.",
+    "care": "Peu d'arrosage : il adore le soleil et la chaleur.",
+    "general": "Le gazania ouvre ses grandes fleurs au soleil et les ferme le soir.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": []
+  },
+  "243": {
+    "species": "Marguerite",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 15,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      3,
+      4
+    ],
+    "planting_months": [
+      3,
+      4,
+      9,
+      10
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      10,
+      11
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol ordinaire bien drainé.",
+    "pruning": "Coupez les fleurs fanées ; rabattez la touffe à l'automne.",
+    "care": "Arrosez en été par temps sec.",
+    "general": "La grande marguerite fleurit tout l'été, facile et rustique.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Leucanthemum",
+      "Argyranthemum",
+      "Anthémis"
+    ]
+  },
+  "244": {
+    "species": "Rudbeckia",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 15,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      3,
+      4
+    ],
+    "planting_months": [
+      3,
+      4,
+      10
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      2,
+      3
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol ordinaire, frais et bien drainé.",
+    "pruning": "En fin d'hiver, rabattez les tiges sèches au ras.",
+    "care": "Arrosez en été par temps sec.",
+    "general": "Le rudbeckia illumine la fin d'été de grandes fleurs jaunes à cœur noir.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": []
+  },
+  "245": {
+    "species": "Échinacée",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 15,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      3,
+      4
+    ],
+    "planting_months": [
+      3,
+      4,
+      10
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      7,
+      8,
+      9
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      2,
+      3
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol ordinaire bien drainé.",
+    "pruning": "En fin d'hiver, rabattez les tiges sèches.",
+    "care": "Résiste bien à la sécheresse une fois installée.",
+    "general": "L'échinacée pourpre fleurit tout l'été et attire les papillons.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Echinacea",
+      "Echinacée"
+    ]
+  },
+  "246": {
+    "species": "Hémérocalle",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "veryHardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 15,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      3,
+      4,
+      9,
+      10
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      6,
+      7,
+      8
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      10,
+      11
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Tous sols.",
+    "pruning": "Coupez les hampes fanées ; à l'automne, retirez le feuillage sec.",
+    "care": "Arrosez en été par temps sec.",
+    "general": "Chaque fleur ne dure qu'un jour, mais la floraison se renouvelle tout l'été.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Hemerocallis",
+      "Lis d'un jour"
+    ]
+  },
+  "247": {
+    "species": "Sauge arbustive",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      4,
+      5
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      3,
+      4
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol léger et bien drainé.",
+    "pruning": "En fin d'hiver, rabattez de moitié.",
+    "care": "Supporte bien la sécheresse.",
+    "general": "Les sauges ornementales (Salvia microphylla, greggii…) fleurissent du printemps aux gelées.",
+    "esthetic": "flowering",
+    "foliage": "semiEvergreen",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": [
+      "Salvia",
+      "Sauge ornementale"
+    ]
+  },
+  "248": {
+    "species": "Souci",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 5,
+    "water_winter": 15,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [
+      3,
+      4,
+      5,
+      9
+    ],
+    "planting_months": [],
+    "harvest_months": [],
+    "flowering_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Tous sols.",
+    "pruning": "Coupez les fleurs fanées pour prolonger la floraison.",
+    "care": "Arrosez en période sèche.",
+    "general": "Le souci (calendula) fleurit longtemps et ses pétales sont comestibles ; il protège le potager.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Calendula"
+    ]
+  },
+  "249": {
+    "species": "Crocus",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "veryHardy",
+    "toxicity": "low",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 15,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      9,
+      10,
+      11
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      2,
+      3
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol léger et bien drainé.",
+    "pruning": "Laissez le feuillage jaunir avant de le couper.",
+    "care": "Aucun arrosage particulier.",
+    "general": "Le crocus est l'une des premières fleurs de l'année, à planter en grand nombre.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": []
+  },
+  "250": {
+    "species": "Lobélia",
+    "category": "outdoor",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "high",
+    "cycle": "annual",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 15,
+    "repot_freq": 0,
+    "sowing_months": [
+      2,
+      3
+    ],
+    "planting_months": [
+      5
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      7
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terreau riche et frais.",
+    "pruning": "Rabattez de moitié en juillet pour une seconde floraison.",
+    "care": "Gardez la terre fraîche, surtout en pot.",
+    "general": "Le lobélia forme des coussins de petites fleurs bleues en bordure ou en suspension.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "hanging",
+    "vegType": "",
+    "synonyms": [
+      "Lobelia"
+    ]
+  },
+  "251": {
+    "species": "Miscanthus",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "veryHardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      3,
+      4,
+      10
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      2,
+      3
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Tous sols frais.",
+    "pruning": "En fin d'hiver, rabattez toute la touffe à 10 cm du sol.",
+    "care": "Arrosez la première année en été.",
+    "general": "Graminée ornementale haute, décorative tout l'hiver avec ses épis.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "shrub",
+    "vegType": "",
+    "synonyms": [
+      "Roseau de Chine",
+      "Graminée"
+    ]
+  },
+  "252": {
+    "species": "Pervenche",
+    "category": "outdoor",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "high",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      3,
+      4,
+      9,
+      10
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      3,
+      4,
+      5
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      3
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Tous sols.",
+    "pruning": "Rabattez au printemps si elle s'étend trop.",
+    "care": "Peu d'entretien ; supporte l'ombre sèche.",
+    "general": "Couvre-sol persistant aux fleurs bleues, idéal sous les arbres.",
+    "esthetic": "flowering",
+    "foliage": "evergreen",
+    "height": "ground",
+    "vegType": "",
+    "synonyms": [
+      "Vinca"
+    ]
+  },
+  "253": {
+    "species": "Vigne vierge",
+    "category": "outdoor",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "veryHardy",
+    "toxicity": "high",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      10,
+      11,
+      3,
+      4
+    ],
+    "harvest_months": [],
+    "flowering_months": [],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      12,
+      1,
+      2
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Tous sols.",
+    "pruning": "En hiver, raccourcissez les pousses qui envahissent gouttières et fenêtres.",
+    "care": "Aucun arrosage une fois installée.",
+    "general": "La vigne vierge couvre vite un mur et rougit superbement à l'automne.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "climber",
+    "vegType": "",
+    "synonyms": [
+      "Parthenocissus"
+    ]
+  },
+  "254": {
+    "species": "Jasmin officinal",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "semiHardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 15,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [
+      4,
+      5,
+      9,
+      10
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      9,
+      10
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol ordinaire bien drainé.",
+    "pruning": "Après la floraison, éclaircissez et raccourcissez les tiges.",
+    "care": "Arrosez en été par temps sec.",
+    "general": "Grimpante aux fleurs blanches très parfumées tout l'été.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "climber",
+    "vegType": "",
+    "synonyms": [
+      "Jasmin"
+    ]
+  },
+  "255": {
+    "species": "Myrtillier",
+    "category": "outdoor",
+    "light": "partial",
+    "difficulty": "medium",
+    "humidity": "medium",
+    "temperature": "veryHardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 5,
+    "water_winter": 15,
+    "fertilize_freq": 30,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [
+      10,
+      11,
+      3
+    ],
+    "harvest_months": [
+      7,
+      8
+    ],
+    "flowering_months": [
+      4,
+      5
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      2,
+      3
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Terre de bruyère obligatoire (sol acide), fraîche.",
+    "pruning": "En fin d'hiver, supprimez les vieux rameaux qui ont produit.",
+    "care": "Arrosez à l'eau de pluie (le calcaire le fait jaunir) ; paillez.",
+    "general": "Le myrtillier donne ses baies bleues en été ; plantez-en deux variétés pour une meilleure récolte.",
+    "esthetic": "fruit",
+    "foliage": "deciduous",
+    "height": "shrub",
+    "vegType": "fruitTree",
+    "synonyms": [
+      "Myrtille"
+    ]
+  },
+  "256": {
+    "species": "Cerisier acide",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "veryHardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 20,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      11,
+      12,
+      2,
+      3
+    ],
+    "harvest_months": [
+      6,
+      7
+    ],
+    "flowering_months": [
+      4
+    ],
+    "repotting_months": [
+      3,
+      4,
+      5
+    ],
+    "pruning_months": [
+      7,
+      8
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol ordinaire bien drainé.",
+    "pruning": "Après la récolte, raccourcissez les rameaux qui ont porté.",
+    "care": "Arrosez les deux premières années.",
+    "general": "Le griottier donne des cerises acidulées, parfaites pour les confitures et clafoutis.",
+    "esthetic": "fruit",
+    "foliage": "deciduous",
+    "height": "tree",
+    "vegType": "fruitTree",
+    "synonyms": [
+      "Griottier",
+      "Griotte"
+    ]
+  },
+  "257": {
+    "species": "Brocoli",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "medium",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "planting_months": [
+      5,
+      6,
+      7
+    ],
+    "harvest_months": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol riche, frais, enrichi en compost.",
+    "pruning": "Après la tête principale, laissez les pousses latérales se former.",
+    "care": "Arrosez régulièrement : le manque d'eau le fait monter en graines.",
+    "general": "Le brocoli se récolte quand la tête est bien serrée, avant l'ouverture des fleurs.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "shrub",
+    "vegType": "leaf",
+    "synonyms": []
+  },
+  "258": {
+    "species": "Roquette",
+    "category": "vegetable",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 3,
+    "water_winter": 7,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "planting_months": [],
+    "harvest_months": [
+      4,
+      5,
+      6,
+      9,
+      10,
+      11
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Tous sols frais.",
+    "pruning": "Coupez les fleurs pour prolonger la récolte.",
+    "care": "Gardez la terre fraîche, sinon elle monte vite en graines.",
+    "general": "La roquette pousse en 4 semaines ; semez-la en plusieurs fois au printemps et à la fin de l'été.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "leaf",
+    "synonyms": []
+  },
+  "259": {
+    "species": "Blette",
+    "category": "vegetable",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "biennial",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      4,
+      5,
+      6
+    ],
+    "planting_months": [
+      5,
+      6
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol riche et frais.",
+    "pruning": "Cueillez les feuilles extérieures au fur et à mesure.",
+    "care": "Arrosez régulièrement en été.",
+    "general": "La blette (ou bette) donne feuilles et côtes de juin aux gelées.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "leaf",
+    "synonyms": [
+      "Bette",
+      "Poirée"
+    ]
+  },
+  "260": {
+    "species": "Fenouil",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "medium",
+    "humidity": "medium",
+    "temperature": "semiHardy",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 3,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      5,
+      6,
+      7
+    ],
+    "planting_months": [],
+    "harvest_months": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol riche, léger et frais.",
+    "pruning": "Buttez le bulbe quand il grossit pour qu'il reste blanc.",
+    "care": "Arrosez souvent : il ne doit jamais manquer d'eau.",
+    "general": "Le fenouil bulbeux se sème de préférence en été pour une récolte en automne.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "leaf",
+    "synonyms": []
+  },
+  "261": {
+    "species": "Maïs",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 3,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      4,
+      5
+    ],
+    "planting_months": [
+      5,
+      6
+    ],
+    "harvest_months": [
+      8,
+      9
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol riche et profond.",
+    "pruning": "Buttez les pieds quand ils atteignent 40 cm.",
+    "care": "Arrosez copieusement à la floraison.",
+    "general": "Le maïs doux se sème en carré (pas en ligne) pour bien se polliniser.",
+    "esthetic": "fruit",
+    "foliage": "deciduous",
+    "height": "tree",
+    "vegType": "fruit",
+    "synonyms": [
+      "Maïs doux"
+    ]
+  },
+  "262": {
+    "species": "Patate douce",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "medium",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      5,
+      6
+    ],
+    "harvest_months": [
+      9,
+      10
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol léger, riche et chaud.",
+    "pruning": "Aucune taille.",
+    "care": "Arrosez régulièrement jusqu'en août, puis moins.",
+    "general": "La patate douce se plante en boutures après les dernières gelées et se récolte avant les premières.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "root",
+    "synonyms": []
+  },
+  "263": {
+    "species": "Courge spaghetti",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      4,
+      5
+    ],
+    "planting_months": [
+      5,
+      6
+    ],
+    "harvest_months": [
+      9,
+      10
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol très riche (compost).",
+    "pruning": "Pincez les tiges après 3-4 fruits.",
+    "care": "Arrosez au pied, sans mouiller les feuilles.",
+    "general": "Sa chair se défait en filaments, comme des spaghettis.",
+    "esthetic": "fruit",
+    "foliage": "deciduous",
+    "height": "climber",
+    "vegType": "fruit",
+    "synonyms": []
+  },
+  "264": {
+    "species": "Pastèque",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "medium",
+    "humidity": "low",
+    "temperature": "frostTender",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      4,
+      5
+    ],
+    "planting_months": [
+      5,
+      6
+    ],
+    "harvest_months": [
+      8,
+      9
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol riche, léger et chaud.",
+    "pruning": "Pincez après 2-3 fruits.",
+    "care": "Arrosez régulièrement jusqu'à ce que les fruits grossissent, puis moins.",
+    "general": "La pastèque demande beaucoup de chaleur ; elle est mûre quand la vrille près du fruit sèche.",
+    "esthetic": "fruit",
+    "foliage": "deciduous",
+    "height": "climber",
+    "vegType": "fruit",
+    "synonyms": [
+      "Melon d'eau"
+    ]
+  },
+  "265": {
+    "species": "Estragon",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 7,
+    "water_winter": 0,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [],
+    "planting_months": [
+      4,
+      5
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [
+      10,
+      11
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol léger et bien drainé.",
+    "pruning": "Rabattez les tiges à l'automne.",
+    "care": "Craint surtout l'excès d'eau l'hiver.",
+    "general": "L'estragon français se multiplie par division ; il disparaît l'hiver et repart au printemps.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "herb",
+    "synonyms": []
+  },
+  "266": {
+    "species": "Aneth",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "semiHardy",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [
+      4,
+      5,
+      6
+    ],
+    "planting_months": [],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol léger et frais.",
+    "pruning": "Coupez les fleurs pour prolonger la récolte des feuilles.",
+    "care": "Arrosez régulièrement, sans excès.",
+    "general": "L'aneth parfume poissons et salades ; il se sème directement en place.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "herb",
+    "synonyms": []
+  },
+  "267": {
+    "species": "Origan",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "low",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 10,
+    "water_winter": 0,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [
+      4,
+      5
+    ],
+    "planting_months": [
+      4,
+      5,
+      9
+    ],
+    "harvest_months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "flowering_months": [
+      7,
+      8
+    ],
+    "repotting_months": [],
+    "pruning_months": [
+      9
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol pauvre, sec et drainé.",
+    "pruning": "Rabattez après la floraison.",
+    "care": "Très peu d'arrosage.",
+    "general": "L'origan (ou marjolaine sauvage) parfume pizzas et grillades, et attire les abeilles.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "herb",
+    "synonyms": [
+      "Marjolaine"
+    ]
+  },
+  "268": {
+    "species": "Mélisse",
+    "category": "vegetable",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 5,
+    "water_winter": 0,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [
+      4,
+      5
+    ],
+    "planting_months": [
+      4,
+      5,
+      9
+    ],
+    "harvest_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [
+      7
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol frais.",
+    "pruning": "Rabattez après la floraison pour une nouvelle pousse.",
+    "care": "Arrosez par temps sec.",
+    "general": "La mélisse au parfum citronné se plaît à mi-ombre et repousse chaque année.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "herb",
+    "synonyms": [
+      "Citronnelle"
+    ]
+  },
+  "269": {
+    "species": "Cerfeuil",
+    "category": "vegetable",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "planting_months": [],
+    "harvest_months": [
+      4,
+      5,
+      6,
+      9,
+      10,
+      11
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol frais et humifère.",
+    "pruning": "Coupez les tiges à fleurs.",
+    "care": "Gardez la terre fraîche, à l'ombre en été.",
+    "general": "Le cerfeuil se sème en plusieurs fois et se récolte 6 semaines plus tard.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "herb",
+    "synonyms": []
+  },
+  "270": {
+    "species": "Chicorée",
+    "category": "vegetable",
+    "light": "partial",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "hardy",
+    "toxicity": "none",
+    "cycle": "annual",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 0,
+    "repot_freq": 0,
+    "sowing_months": [
+      6,
+      7
+    ],
+    "planting_months": [
+      7,
+      8
+    ],
+    "harvest_months": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol frais et riche.",
+    "pruning": "Aucune taille.",
+    "care": "Arrosez régulièrement en été.",
+    "general": "Frisée, scarole ou pain de sucre : les chicorées se récoltent de l'automne au début de l'hiver.",
+    "esthetic": "foliage",
+    "foliage": "deciduous",
+    "height": "ground",
+    "vegType": "leaf",
+    "synonyms": [
+      "Frisée",
+      "Endive"
+    ]
+  },
+  "271": {
+    "species": "Physalis",
+    "category": "vegetable",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "frostTender",
+    "toxicity": "low",
+    "cycle": "annual",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 30,
+    "repot_freq": 0,
+    "sowing_months": [
+      2,
+      3
+    ],
+    "planting_months": [
+      5
+    ],
+    "harvest_months": [
+      8,
+      9,
+      10
+    ],
+    "flowering_months": [],
+    "repotting_months": [],
+    "pruning_months": [],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "soil": "Sol léger et riche.",
+    "pruning": "Aucune taille nécessaire.",
+    "care": "Arrosez régulièrement, sans excès.",
+    "general": "Le physalis (amour en cage) donne de petits fruits sucrés dans une lanterne de papier.",
+    "esthetic": "fruit",
+    "foliage": "deciduous",
+    "height": "shrub",
+    "vegType": "fruit",
+    "synonyms": [
+      "Amour en cage",
+      "Coqueret"
+    ]
   }
 }

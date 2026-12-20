@@ -19,6 +19,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v2.9.0 - "Fiches revues"
+
+Prochaine période (et plus jamais une date passée) dans la fiche, pastille Taille, relecture
+complète de l'encyclopédie, 54 nouvelles plantes. Détails : `docs/releases/v2.9.0.md`.
+
 ### v2.8.0 - "Reporter ou arrêter une tâche"
 
 « Pas cette fois » et « Ne plus proposer » sur les tâches, rappel de récolte dans la fiche,

@@ -20,4 +20,19 @@ void main() {
     }
     expect(EncyclopediaService().getData('Olivier')!.pruningMonths, [3, 4]);
   });
+
+  test('plantes courantes ajoutées et autres noms reconnus', () async {
+    await EncyclopediaService().load();
+    final e = EncyclopediaService();
+    for (final name in ['Philodendron', 'Hellébore', 'Brocoli', 'Myrtillier', 'Saintpaulia']) {
+      expect(e.getData(name)?.species, name);
+    }
+    expect(e.getData('Violette africaine')?.species, 'Saintpaulia');
+    expect(e.getData('Laurier cerise')?.species, 'Laurier Palme');
+    expect(e.getData('Langue de belle-mère')?.species, 'Sansevieria');
+    final names = <String>{};
+    for (final data in e.getAll()) {
+      expect(names.add(data.species.toLowerCase()), isTrue, reason: data.species);
+    }
+  });
 }

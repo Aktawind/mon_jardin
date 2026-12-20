@@ -158,6 +158,58 @@ class TaskService {
   static String periodText(List<int> run) =>
       run.length == 1 ? "En ${_monthNames[run.first - 1]}" : "Jusqu'en ${_monthNames[run.last - 1]}";
 
+  // --- PROCHAINE FOIS, POUR LA FICHE ---
+  // Jamais une date passée : « à faire » pendant la période, sinon le début de la prochaine.
+
+  /// Décale [d] au premier jour hors du repos d'hiver de la plante.
+  static DateTime _afterRest(Plant plant, DateTime d) {
+    final rest = EncyclopediaService().getData(plant.species)?.winteringMonths ?? EncyclopediaService.defaultRestMonths;
+    if (rest.isEmpty || rest.length >= 12) return d;
+    var day = d;
+    while (rest.contains(day.month)) {
+      day = DateTime(day.year, day.month + 1, 1);
+    }
+    return day;
+  }
+
+  static NextCare? nextFertilizer(Plant plant, DateTime today) {
+    if (!plant.trackFertilizer || plant.fertilizerFreq <= 0) return null;
+    final day = _dateOnly(today);
+    final due = fertilizerDue(plant, day);
+    if (due != null) return NextCare(due, now: true);
+    final next = fertilizerNext(plant);
+    // Pas dû alors que la date est passée : c'est le repos, il reprendra au réveil
+    return NextCare(_afterRest(plant, next.isAfter(day) ? next : day), now: false);
+  }
+
+  static NextCare? nextRepot(Plant plant, DateTime today) {
+    if (!plant.trackRepotting || plant.repottingFreq <= 0) return null;
+    final day = _dateOnly(today);
+    final window = repotWindow(plant, day);
+    final due = repotDue(plant, day);
+    if (due != null) return NextCare(due, now: true, until: window?.$2);
+    if (window != null) return NextCare(window.$1, now: false, until: window.$2);
+    return NextCare(_dateOnly(plant.nextRepottingDate), now: false);
+  }
+
+  /// Prochaine taille selon la fréquence, la dernière taille ([lastPruned]) et un éventuel report.
+  static NextCare? nextPrune(Plant plant, DateTime today, DateTime? lastPruned) {
+    final months = EncyclopediaService().getData(plant.species)?.pruningMonths ?? const <int>[];
+    if (months.isEmpty || plant.pruneEveryYears <= 0) return null;
+    final day = _dateOnly(today);
+    for (var i = 0; i < 12 * 6; i++) {
+      final m = DateTime(day.year, day.month + i);
+      final run = runContaining(months, m.month);
+      if (run == null) continue;
+      final start = runStart(run, m.month, m.year);
+      if (seasonalDue(lastPruned, start, everyYears: plant.pruneEveryYears) && notSkipped(plant, TaskType.prune, start)) {
+        final end = DateTime(start.year, start.month + run.length, 0);
+        return NextCare(start, now: !start.isAfter(day), until: end);
+      }
+    }
+    return null;
+  }
+
   // --- TÂCHES DE SAISON D'UN MOIS ---
 
   /// Semis, mise en terre, récolte, taille et période de rempotage à faire pendant ce mois.
@@ -416,4 +468,13 @@ class TaskService {
   bool isSameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
 
   static bool _inMonth(DateTime d, int month, int year) => d.month == month && d.year == year;
+}
+
+/// Prochaine fois qu'un soin est à faire : maintenant ([now], jusqu'à [until]) ou à partir de [date].
+class NextCare {
+  final DateTime date;
+  final bool now;
+  final DateTime? until;
+
+  const NextCare(this.date, {required this.now, this.until});
 }

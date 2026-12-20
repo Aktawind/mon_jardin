@@ -99,4 +99,24 @@ void main() {
     expect(TaskService.fertilizerDue(unknown, DateTime(2026, 12, 20)), isNull);
     expect(TaskService.fertilizerDue(unknown, DateTime(2027, 3, 10)), isNotNull);
   });
+
+  test('fiche : jamais une date passée, « à faire » ou début de la prochaine période', () {
+    // Engrais en retard depuis mars, mais on est en décembre (repos) : reprise en mars
+    final p = plant(); // Engrais prévu le 31 mars 2026
+    final fert = TaskService.nextFertilizer(p, DateTime(2026, 12, 20))!;
+    expect(fert.now, isFalse);
+    expect(fert.date, DateTime(2027, 3, 1));
+    expect(TaskService.nextFertilizer(p, DateTime(2026, 6, 1))!.now, isTrue);
+
+    // Rempotage dû en avril 2026, raté : prochaine période en mars 2027
+    final repot = TaskService.nextRepot(p, DateTime(2026, 12, 20))!;
+    expect((repot.now, repot.date), (false, DateTime(2027, 3)));
+
+    // Taille en novembre-décembre : à faire maintenant ; taillée ou reportée → l'hiver prochain
+    expect(TaskService.nextPrune(p, DateTime(2026, 12, 20), null)!.now, isTrue);
+    expect(TaskService.nextPrune(p, DateTime(2026, 12, 20), DateTime(2026, 11, 15))!.date, DateTime(2027, 11));
+    final skipped = plant(skips: {'prune': DateTime(2026, 12, 20)});
+    expect(TaskService.nextPrune(skipped, DateTime(2026, 12, 20), null)!.date, DateTime(2027, 11));
+    expect(TaskService.nextPrune(plant().copyWith(pruneEveryYears: 0), DateTime(2026, 12, 20), null), isNull);
+  });
 }
