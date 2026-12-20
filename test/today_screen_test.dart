@@ -67,7 +67,10 @@ void main() {
     expect(find.text('Ficus'), findsNothing);
 
     await tester.tap(find.byTooltip('Arroser').first); // Calathea (la plus en retard)
-    await settle(tester);
+    // Base, rappels puis rechargement : on attend (plus lent sur GitHub)
+    for (var i = 0; i < 30 && find.text('Calathea').evaluate().isNotEmpty; i++) {
+      await settle(tester);
+    }
     expect(find.text('Calathea'), findsNothing);
     expect(find.text('Monstera'), findsOneWidget);
 
