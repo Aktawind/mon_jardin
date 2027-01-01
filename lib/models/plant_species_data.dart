@@ -144,3 +144,9 @@ factory PlantSpeciesData.fromJson(Map<String, dynamic> json) {
     }
   }
 }
+
+/// Terre : le type à acheter ou préparer, puis la précision propre à la plante.
+String soilText(PlantSpeciesData data) {
+  final detail = data.soilInfo.trim();
+  return detail.isEmpty ? '${data.soilKind.label}.\n${data.soilKind.hint}' : '${data.soilKind.label}.\n$detail';
+}

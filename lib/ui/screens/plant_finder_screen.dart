@@ -9,8 +9,8 @@ import '../../models/enums.dart';
 import '../../services/plant_match_maker.dart';
 import '../../models/plant_species_data.dart';
 import '../common/main_drawer.dart';
-import 'encyclopedia_detail_screen.dart';
-import '../common/ui_helpers.dart';
+import 'detail_pager.dart';
+import 'encyclopedia_list_screen.dart';
 
 class PlantFinderScreen extends StatefulWidget {
   const PlantFinderScreen({super.key});
@@ -21,7 +21,7 @@ class PlantFinderScreen extends StatefulWidget {
 
 class _PlantFinderScreenState extends State<PlantFinderScreen> {
   // État du formulaire
-  final _criteria = PlantMatchCriteria();
+  var _criteria = PlantMatchCriteria();
   
   // Résultats
   List<PlantSpeciesData>? _results;
@@ -37,11 +37,7 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
 
   void _reset() {
     setState(() {
-      // Réinitialisation manuelle ou recréer l'objet
-      _criteria.category = null;
-      _criteria.light = null;
-      _criteria.lowMaintenance = null;
-      _criteria.petSafe = null;
+      _criteria = PlantMatchCriteria();
       _results = null;
       _hasSearched = false;
     });
@@ -151,7 +147,8 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
           icon: Icons.wb_sunny,
           child: Column(
             children: [
-              _buildRadioLight("Ombre / Peu de lumière", LightLevel.low),
+              _buildRadioLight("Peu de lumière (loin d'une fenêtre)", LightLevel.low),
+              _buildRadioLight("Lumière tamisée", LightLevel.partial),
               _buildRadioLight("Lumineux (sans soleil direct)", LightLevel.brightInd),
               _buildRadioLight("Plein Soleil", LightLevel.direct),
             ],
@@ -184,13 +181,13 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
             children: [
               SwitchListTile(
                 title: const Text("Facile (Oublis d'arrosage)"),
-                subtitle: const Text("Plantes résistantes"),
+                subtitle: const Text("Plantes faciles qui supportent d'attendre l'arrosage"),
                 value: _criteria.lowMaintenance ?? false,
                 onChanged: (v) => setState(() => _criteria.lowMaintenance = v),
               ),
               SwitchListTile(
                 title: const Text("Animaux / Enfants"),
-                subtitle: const Text("Exclure les plantes toxiques"),
+                subtitle: const Text("Exclure les plantes toxiques, même légèrement"),
                 value: _criteria.petSafe ?? false,
                 onChanged: (v) => setState(() => _criteria.petSafe = v),
               ),
@@ -250,6 +247,7 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
             children: [
               _buildRadioTileGeneric("Plante Verte", FoliageType.foliage, _criteria.aesthetic, (v) => _criteria.aesthetic = v),
               _buildRadioTileGeneric("Plante à Fleurs", FoliageType.flowering, _criteria.aesthetic, (v) => _criteria.aesthetic = v),
+              _buildRadioTileGeneric("Plante à fruits", FoliageType.fruit, _criteria.aesthetic, (v) => _criteria.aesthetic = v),
             ],
           ),
         ),
@@ -386,18 +384,18 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
               return Card(
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.2),
-                    child: Icon(getPlantIcon(plantData), color:Theme.of(context).colorScheme.primary.withValues(alpha: 0.7)),
-                  ),
+                  leading: EncyclopediaAvatar(data: plantData),
                   title: Text(plantData.species, style: const TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: Text(plantData.difficulty.label), // Utilise ton extension .label
+                  subtitle: Text([
+                    if (plantData.latin.isNotEmpty) plantData.latin,
+                    plantData.difficulty.label,
+                  ].join(' · ')),
                   trailing: Icon(Icons.chevron_right, color: context.muted),
 
                   onTap: () {
                     Navigator.push(
                       context, 
-                      MaterialPageRoute(builder: (_) => EncyclopediaDetailScreen(data: plantData))
+                      encyclopediaPagerRoute(_results!, plantData)
                     );
                   },
                 ),
@@ -441,11 +439,9 @@ class _PlantFinderScreenState extends State<PlantFinderScreen> {
       groupValue: _criteria.category,
       onChanged: (v) {
         setState(() {
-          _criteria.category = v!;
-          // Reset des critères spécifiques pour éviter les conflits
-          _criteria.minTemp = null;
-          _criteria.light = null; 
-          // etc.
+          // Nouvelle catégorie : on repart de zéro, pour qu'aucun critère
+          // caché (d'une autre catégorie) ne filtre les résultats.
+          _criteria = PlantMatchCriteria()..category = v!;
         });
       },
       contentPadding: EdgeInsets.zero,

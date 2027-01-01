@@ -5,7 +5,7 @@
 * Utilise le modèle PlantSpeciesData pour structurer les données.
 */
 
-import '../common/square_photo.dart';
+import '../common/photo_header.dart';
 import '../../services/encyclopedia_photos.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -36,151 +36,118 @@ class EncyclopediaDetailScreen extends StatelessWidget {
         initialData: EncyclopediaPhotos.instance.cached(data),
         builder: (context, snapshot) {
           final photo = snapshot.data;
-          return CustomScrollView(
-            slivers: [
-              // La photo en grand, comme sur la fiche d'une plante
-              SliverAppBar(
-                expandedHeight: squareHeaderHeight(context),
-                pinned: true,
-                backgroundColor: context.barBg,
-                foregroundColor: Colors.white,
-                flexibleSpace: FlexibleSpaceBar(
-                  title: Text(
-                    data.species,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      shadows: [Shadow(color: Colors.black45, blurRadius: 10)],
-                    ),
-                  ),
-                  background: SquarePhoto(
-                    background: context.barBg,
-                    image: photo != null
-                        ? Image.file(photo.file, fit: BoxFit.cover)
-                        : Container(
-                            color: context.barBg,
-                            child: Icon(getPlantIcon(data), size: 80, color: Colors.white.withValues(alpha: 0.5)),
-                          ),
-                  ),
+          final file = photo?.file;
+          return FutureBuilder<double?>(
+            future: PhotoAspect.of(file),
+            initialData: PhotoAspect.cached(file),
+            builder: (context, aspect) => CustomScrollView(
+              slivers: [
+                // La photo : en grand sur téléphone, à gauche des infos sur tablette
+                ...photoHeaderSlivers(
+                  context,
+                  title: data.species,
+                  aspect: aspect.data,
+                  background: context.barBg,
+                  photo: photo != null
+                      ? Image.file(photo.file, fit: BoxFit.cover)
+                      : Container(
+                          color: context.barBg,
+                          child: Icon(getPlantIcon(data), size: 80, color: Colors.white.withValues(alpha: 0.5)),
+                        ),
+                  side: _identity(context, photo, wide: true),
                 ),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (photo != null)
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Text(
-                            'Photo : ${photo.credit}',
-                            style: TextStyle(fontSize: 11, color: context.muted),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      if (data.latin.isNotEmpty)
-                        Center(
-                          child: Text(
-                            data.latin,
-                            style: TextStyle(fontSize: 18, fontStyle: FontStyle.italic, color: context.muted),
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      if (_otherNames(data).isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Center(
-                            child: Text(
-                              'Aussi appelé : ${_otherNames(data).join(', ')}',
-                              style: TextStyle(fontSize: 13, color: context.muted),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (!isWideLayout(context)) _identity(context, photo, wide: false),
+                        const SizedBox(height: 16),
+                        Divider(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)),
+                        const SizedBox(height: 16),
 
-                      const SizedBox(height: 16),
-                      Divider(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)),
-                      const SizedBox(height: 16),
-
-                      // 1. CARTE D'IDENTITÉ
-                      _buildSectionTitle("Identité"),
-                      Card(
-                        child: Column(
-                          children: [
-                            _buildRow(Icons.category, "Catégorie", _catToString(data.category)),
-                            _buildRow(Icons.loop, "Cycle de vie", _cycleToString(data.cycle)),
-                            _buildRow(Icons.signal_cellular_alt, "Difficulté", "${data.difficulty.label} — ${data.difficulty.hint}"),
-                            if (data.foliage != null) _buildRow(Icons.palette, "Esthétique", data.foliage!.label),
-                          ],
-                        ),
-                      ),
-
-                      // 2. BESOINS VITAUX
-                      _buildSectionTitle("Besoins & Environnement"),
-                      Card(
-                        child: Column(
-                          children: [
-                            _buildRow(Icons.wb_sunny, "Lumière", data.light.label),
-                            _buildRow(Icons.thermostat, "Rusticité (Hiver)", data.temperature.label),
-                            _buildRow(
-                              Icons.water_drop,
-                              "Besoin en eau",
-                              _waterNeedToString(data.waterSummer),
-                            ), // Logique simple
-                            _buildRow(Icons.science, "Engrais", _fertilizerToString(data.fertilizeFreq)),
-                            _buildRow(Icons.water, "Humidité air", data.humidity.label),
-                            _buildRow(Icons.grass, "Type de terre", "${data.soilKind.label}\n${data.soilKind.hint}"),
-                            _buildRow(Icons.grass, "Sol idéal", data.soilInfo),
-                          ],
-                        ),
-                      ),
-
-                      // 3. CALENDRIER THEORIQUE
-                      if (hasCalendarData) ...[
-                        _buildSectionTitle("Calendrier"),
+                        // 1. CARTE D'IDENTITÉ
+                        _buildSectionTitle("Identité"),
                         Card(
                           child: Column(
                             children: [
-                              if (data.sowingMonths.isNotEmpty)
-                                _buildCalendarRow(Icons.grain, "Semis", data.sowingMonths),
-                              if (data.plantingMonths.isNotEmpty)
-                                _buildCalendarRow(Icons.agriculture, "Plantation", data.plantingMonths),
-                              if (data.harvestMonths.isNotEmpty)
-                                _buildCalendarRow(Icons.shopping_basket, "Récolte", data.harvestMonths),
-                              if (data.floweringMonths.isNotEmpty)
-                                _buildCalendarRow(Icons.local_florist, "Floraison", data.floweringMonths),
-                              if (data.pruningMonths.isNotEmpty)
-                                _buildCalendarRow(Icons.content_cut, "Taille", data.pruningMonths),
-                              if (data.repottingMonths.isNotEmpty)
-                                _buildCalendarRow(Icons.change_circle, "Rempotage", data.repottingMonths),
+                              _buildRow(Icons.category, "Catégorie", _catToString(data.category)),
+                              _buildRow(Icons.loop, "Cycle de vie", _cycleToString(data.cycle)),
+                              _buildRow(
+                                Icons.signal_cellular_alt,
+                                "Difficulté",
+                                "${data.difficulty.label} — ${data.difficulty.hint}",
+                              ),
+                              if (data.foliage != null) _buildRow(Icons.palette, "Esthétique", data.foliage!.label),
                             ],
                           ),
                         ),
-                      ],
 
-                      // 4. INFOS SUPPLEMENTAIRES
-                      _buildSectionTitle("Bon à savoir"),
-                      Card(
-                        child: Column(
-                          children: [
-                            _buildRow(Icons.pets, "Toxicité", data.toxicity.label),
-                            if (data.pruningInfo.isNotEmpty)
-                              _buildRow(Icons.info_outline, "Entretien", data.pruningInfo),
-                            if (data.careInfo.isNotEmpty) _buildRow(Icons.local_hospital, "Soins", data.careInfo),
-                            if (data.generalInfo.isNotEmpty)
-                              _buildRow(Icons.menu_book, "Généralités", data.generalInfo),
-                          ],
+                        // 2. BESOINS VITAUX
+                        _buildSectionTitle("Besoins & Environnement"),
+                        Card(
+                          child: Column(
+                            children: [
+                              _buildRow(Icons.wb_sunny, "Lumière", data.light.label),
+                              _buildRow(Icons.thermostat, "Rusticité (Hiver)", data.temperature.label),
+                              _buildRow(
+                                Icons.water_drop,
+                                "Besoin en eau",
+                                _waterNeedToString(data.waterSummer),
+                              ), // Logique simple
+                              _buildRow(Icons.science, "Engrais", _fertilizerToString(data.fertilizeFreq)),
+                              _buildRow(Icons.water, "Humidité air", data.humidity.label),
+                              _buildRow(Icons.grass, "Terre", soilText(data)),
+                            ],
+                          ),
                         ),
-                      ),
 
-                      const SizedBox(height: 80), // Espace pour le FAB
-                    ],
+                        // 3. CALENDRIER THEORIQUE
+                        if (hasCalendarData) ...[
+                          _buildSectionTitle("Calendrier"),
+                          Card(
+                            child: Column(
+                              children: [
+                                if (data.sowingMonths.isNotEmpty)
+                                  _buildCalendarRow(Icons.grain, "Semis", data.sowingMonths),
+                                if (data.plantingMonths.isNotEmpty)
+                                  _buildCalendarRow(Icons.agriculture, "Plantation", data.plantingMonths),
+                                if (data.harvestMonths.isNotEmpty)
+                                  _buildCalendarRow(Icons.shopping_basket, "Récolte", data.harvestMonths),
+                                if (data.floweringMonths.isNotEmpty)
+                                  _buildCalendarRow(Icons.local_florist, "Floraison", data.floweringMonths),
+                                if (data.pruningMonths.isNotEmpty)
+                                  _buildCalendarRow(Icons.content_cut, "Taille", data.pruningMonths),
+                                if (data.repottingMonths.isNotEmpty)
+                                  _buildCalendarRow(Icons.change_circle, "Rempotage", data.repottingMonths),
+                              ],
+                            ),
+                          ),
+                        ],
+
+                        // 4. INFOS SUPPLEMENTAIRES
+                        _buildSectionTitle("Bon à savoir"),
+                        Card(
+                          child: Column(
+                            children: [
+                              _buildRow(Icons.pets, "Toxicité", data.toxicity.label),
+                              if (data.pruningInfo.isNotEmpty)
+                                _buildRow(Icons.info_outline, "Entretien", data.pruningInfo),
+                              if (data.careInfo.isNotEmpty) _buildRow(Icons.local_hospital, "Soins", data.careInfo),
+                              if (data.generalInfo.isNotEmpty)
+                                _buildRow(Icons.menu_book, "Généralités", data.generalInfo),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 80), // Espace pour le FAB
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           );
         },
       ),
@@ -218,6 +185,61 @@ class EncyclopediaDetailScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  /// Nom latin, autres noms et crédit photo : sous la photo (téléphone) ou à
+  /// côté (tablette, avec le nom en grand).
+  Widget _identity(BuildContext context, EncyclopediaPhoto? photo, {required bool wide}) {
+    final align = wide ? TextAlign.start : TextAlign.center;
+    final cross = wide ? CrossAxisAlignment.start : CrossAxisAlignment.center;
+    final others = _otherNames(data);
+    return Column(
+      crossAxisAlignment: cross,
+      children: [
+        if (!wide && photo != null)
+          Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              'Photo : ${photo.credit}',
+              style: TextStyle(fontSize: 11, color: context.muted),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        if (wide) Text(data.species, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+        if (data.latin.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              data.latin,
+              textAlign: align,
+              style: TextStyle(fontSize: 18, fontStyle: FontStyle.italic, color: context.muted),
+            ),
+          ),
+        if (others.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              'Aussi appelé : ${others.join(', ')}',
+              textAlign: align,
+              style: TextStyle(fontSize: 13, color: context.muted),
+            ),
+          ),
+        if (wide) ...[
+          const SizedBox(height: 16),
+          Text(
+            '${_catToString(data.category)} · ${data.difficulty.label}',
+            style: TextStyle(fontSize: 15, color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 6),
+          Text('${data.light.label} · ${data.temperature.label}', style: TextStyle(fontSize: 14, color: context.muted)),
+          if (photo != null) ...[
+            const SizedBox(height: 16),
+            Text('Photo : ${photo.credit}', style: TextStyle(fontSize: 11, color: context.muted)),
+          ],
+        ],
+      ],
     );
   }
 

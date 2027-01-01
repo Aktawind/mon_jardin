@@ -18,6 +18,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v3.2.0 - "Fiches qui défilent"
+
+Glisser d'une fiche à l'autre, photos à leur format (et à gauche sur tablette), terre en une
+ligne, guide d'achat corrigé. Détails : `docs/releases/v3.2.0.md`.
+
 ### v3.1.3 - "Photos carrées, type de terre et difficulté"
 
 Photos carrées partout, type de terre par plante, difficulté sur la fiche de tes plantes.

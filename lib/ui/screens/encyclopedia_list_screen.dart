@@ -5,7 +5,7 @@ import '../../services/encyclopedia_service.dart';
 import '../../models/plant_species_data.dart';
 import '../../models/enums.dart';
 import '../common/main_drawer.dart'; // Pour le menu
-import 'encyclopedia_detail_screen.dart';
+import 'detail_pager.dart';
 import '../common/ui_helpers.dart';
 
 class EncyclopediaListScreen extends StatefulWidget {
@@ -132,7 +132,7 @@ class _EncyclopediaListScreenState extends State<EncyclopediaListScreen> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => EncyclopediaDetailScreen(data: plant)),
+                      encyclopediaPagerRoute(_filteredPlants, plant),
                     );
                   },
                 );

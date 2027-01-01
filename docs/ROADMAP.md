@@ -180,4 +180,4 @@ Sève/
   diagnostic lancé depuis une plante et noté dans son journal.
 - **Mode vacances** : logique d'arrosage corrigée et basée sur tes fréquences, notifications en
   pause pendant l'absence, « tout remettre au vert » au retour.
-- **Guide d'achat** : à revoir après les corrections de l'encyclopédie.
+- **Guide d'achat** : revu en 3.2 (arbres fruitiers, débutant et hiver au potager, critères cachés, lumière tamisée, toxicité stricte).

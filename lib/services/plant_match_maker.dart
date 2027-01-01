@@ -35,56 +35,60 @@ class PlantMatchMaker {
     return allPlants.where((p) => _matches(p, criteria)).toList();
   }
 
+  /// Lumière que la plante accepte pour la lumière disponible : la sienne, ou
+  /// un cran voisin qui lui convient (mi-ombre dans un endroit lumineux…),
+  /// jamais une plante de lumière dans un coin sombre.
+  static const _lightOk = {
+    LightLevel.low: {LightLevel.low, LightLevel.partial},
+    LightLevel.partial: {LightLevel.partial, LightLevel.low},
+    LightLevel.brightInd: {LightLevel.brightInd, LightLevel.partial},
+    LightLevel.direct: {LightLevel.direct, LightLevel.brightInd},
+  };
+
   bool _matches(PlantSpeciesData p, PlantMatchCriteria c) {
+    final fruitTrees = c.category == PlantCategory.vegetable && c.vegType == VegetableType.fruitTree;
 
-    // 1. Catégorie (Filtrage strict)
-    if (c.category != null && p.category != c.category) return false;
+    // 1. Catégorie. Les arbres fruitiers sont rangés en extérieur : le potager
+    //    les propose quand on demande « Arbre fruitier ».
+    if (fruitTrees) {
+      if (p.vegType != VegetableType.fruitTree) return false;
+    } else if (c.category != null && p.category != c.category) {
+      return false;
+    }
 
-    // 2. Lumière (Filtrage souple)
-    // Si j'ai "Plein soleil", je peux accepter "Mi-ombre" ? Disons strict pour commencer.
-    // Si l'utilisateur dit "Ombre" (low), on ne propose pas "Plein soleil" (direct).
-    // Scénario A : Je veux du soleil.
-       if (c.light == LightLevel.direct) {
-          // On accepte direct OU brightInd (car brightInd c'est déjà très lumineux)
-          if (p.light != LightLevel.direct && p.light != LightLevel.brightInd) return false;
-       }
-       
-       // Scénario B : Je veux de l'ombre (Low).
-       else if (c.light == LightLevel.low) {
-          // On accepte low OU partial
-          if (p.light != LightLevel.low && p.light != LightLevel.partial) return false;
-       }
-       
-       // Scénario C : Cas exact pour les autres
-       else {
-          if (p.light != c.light) return false;
-       }
+    // 2. Lumière
+    if (c.light != null && !_lightOk[c.light]!.contains(p.light)) return false;
 
-    // 3. Facilité / Arrosage (Low Maintenance)
+    // 3. Facile : difficulté « Facile » ; hors potager, supporte aussi les
+    //    oublis d'arrosage (un légume se doit d'être arrosé souvent).
     if (c.lowMaintenance == true) {
-      // On veut : Facile ET (Arrosage faible OU moyen)
-      if (p.difficulty == Difficulty.hard) return false;
-      if (p.waterSummer < 7) return false; // Si faut arroser tous les 2 jours, c'est pas low maintenance (sauf potager)
+      if (p.difficulty != Difficulty.easy) return false;
+      if (c.category != PlantCategory.vegetable && p.waterSummer < 7) return false;
     }
 
-    // 4. Animaux (Pet Safe)
-    if (c.petSafe == true) {
-      if (p.toxicity == Toxicity.high) return false;
-      // On accepte 'low' (irritant) ou 'none'. Si on veut strict -> p.toxicity != Toxicity.none return false;
-    }
+    // 4. Animaux / enfants : aucune toxicité, même légère (irritante)
+    if (c.petSafe == true && p.toxicity != Toxicity.none) return false;
 
-    // 5. Température (Pour l'extérieur)
-    if (c.category == PlantCategory.outdoor && c.minTemp != null) {
-      // Comparaison d'enum (ordre d'index : frost_tender < semi_hardy < hardy < very_hardy)
-      // Si la plante est moins résistante que la température min de la région -> Rejet
-      if (p.temperature.index < c.minTemp!.index) return false;
+    // 5. Hiver : compte pour ce qui reste en place l'hiver (extérieur, arbres
+    //    fruitiers, légumes et aromatiques vivaces), pas pour les cultures d'été.
+    if (c.minTemp != null) {
+      final staysOutside = c.category == PlantCategory.outdoor || fruitTrees || p.cycle == PlantCycle.perennial;
+      if (staysOutside && p.temperature.index < c.minTemp!.index) return false;
     }
 
     // 6. Esthétique (FoliageType)
     if (c.aesthetic != null && p.foliage != c.aesthetic) return false;
 
-    // 7. Forme (PlantHeight)
-    if (c.shape != null && p.height != c.shape) return false;
+    // 7. Forme : en intérieur, « suspendue » = les retombantes, et « au sol /
+    //    sur table » tout le reste (les grimpantes s'y dressent sur un tuteur).
+    if (c.shape != null) {
+      if (c.category == PlantCategory.indoor) {
+        final hanging = p.height == PlantHeight.hanging;
+        if ((c.shape == PlantHeight.hanging) != hanging) return false;
+      } else if (p.height != c.shape) {
+        return false;
+      }
+    }
 
     // 8. Feuillage (LeafPersistence)
     if (c.persistence != null && p.persistence != c.persistence) return false;

@@ -5,7 +5,7 @@
 * Intègre un bouton flottant pour accéder rapidement au menu d'actions (arrosage, fertilisation, etc.).
 */
 
-import '../common/square_photo.dart';
+import '../common/photo_header.dart';
 import '../common/sync_widgets.dart';
 import '../../services/photo_storage.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +23,7 @@ import '../../models/plant_event.dart';
 import '../../services/encyclopedia_service.dart';
 import '../../services/task_service.dart';
 import '../../models/enums.dart';
+import '../../models/plant_species_data.dart';
 import 'encyclopedia_detail_screen.dart';
 import '../../models/plant_status.dart';
 import '../common/end_of_life_sheet.dart';
@@ -230,6 +231,41 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
 
   // --- WIDGETS D'AFFICHAGE (Helpers) ---
 
+  /// Espèce et lieu : sous la photo (téléphone) ou à côté (tablette, avec le
+  /// nom en grand).
+  Widget _identity({required bool wide}) {
+    final place = (_plant.room != null && _plant.room!.isNotEmpty) ? "${_plant.location} - ${_plant.room}" : _plant.location;
+    final data = EncyclopediaService().getData(_plant.species);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (wide) Text(_plant.displayName, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+        if (!wide || _plant.displayName != _plant.species)
+          Text(_plant.species, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic)),
+        if (wide && data != null && data.latin.isNotEmpty)
+          Text(data.latin, style: TextStyle(fontSize: 16, fontStyle: FontStyle.italic, color: context.muted)),
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            Icon(Icons.place, size: 16, color: context.muted),
+            const SizedBox(width: 4),
+            Flexible(child: Text(place, style: TextStyle(fontSize: 16, color: context.muted))),
+          ],
+        ),
+        if (wide) ...[
+          const SizedBox(height: 12),
+          Text("Chez toi depuis le ${DateFormat('d MMMM yyyy', 'fr_FR').format(_plant.dateAdded)}",
+              style: TextStyle(fontSize: 14, color: context.muted)),
+          if (data != null) ...[
+            const SizedBox(height: 12),
+            Text("${data.difficulty.label} · ${data.light.label}",
+                style: TextStyle(fontSize: 15, color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600)),
+          ],
+        ],
+      ],
+    );
+  }
+
   Widget _buildInfoRow(IconData icon, String title, String? value) {
     if (value == null || value.isEmpty) return const SizedBox.shrink();
     return Padding(
@@ -409,14 +445,19 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
     final prune = TaskService.nextPrune(_plant, today, _lastPruned);
     final speciesData = EncyclopediaService().getData(_plant.species);
 
+    final photoFile = _plant.photoPath == null ? null : PhotoStorage.file(_plant.photoPath!);
     return Scaffold(
-      body: CustomScrollView(
+      body: FutureBuilder<double?>(
+        future: PhotoAspect.of(photoFile),
+        initialData: PhotoAspect.cached(photoFile),
+        builder: (context, aspect) => CustomScrollView(
         slivers: [
-          // 1. L'IMAGE EN HAUT (SliverAppBar)
-          SliverAppBar(
-            expandedHeight: squareHeaderHeight(context),
-            pinned: true, // La barre reste visible quand on scrolle
-            backgroundColor: context.barBg,
+          // 1. LA PHOTO : en grand sur téléphone, à gauche des infos sur tablette
+          ...photoHeaderSlivers(
+            context,
+            title: _plant.displayName,
+            aspect: aspect.data,
+            background: context.barBg,
             actions: [
               Padding(
                 padding: const EdgeInsets.only(right: 8.0),
@@ -470,27 +511,16 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
                 ),
               ),
             ),
-            flexibleSpace: FlexibleSpaceBar(
-              title: Text(_plant.displayName, 
-                style: const TextStyle(
-                  color: Colors.white, 
-                  fontWeight: FontWeight.bold,
-                  shadows: [Shadow(color: Colors.black45, blurRadius: 10)]
-                )
-              ),
-              background: Hero(
-                tag: _plant.id, // L'animation Hero !
-                child: GestureDetector(
-                  onTap: _openAlbum, // Toucher la photo ouvre l'album
-                  child: SquarePhoto(
-                    background: context.barBg,
-                    image: _plant.photoPath != null
-                        ? Image.file(PhotoStorage.file(_plant.photoPath!), fit: BoxFit.cover)
-                        : Container(color: context.subtle, child: Icon(Icons.spa, size: 80, color: context.faint)),
-                  ),
-                ),
+            photo: Hero(
+              tag: _plant.id, // L'animation Hero !
+              child: GestureDetector(
+                onTap: _openAlbum, // Toucher la photo ouvre l'album
+                child: _plant.photoPath != null
+                    ? Image.file(PhotoStorage.file(_plant.photoPath!), fit: BoxFit.cover)
+                    : Container(color: context.subtle, child: Icon(Icons.spa, size: 80, color: context.faint)),
               ),
             ),
+            side: _identity(wide: true),
           ),
 
           // 2. LE CONTENU
@@ -500,21 +530,8 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Identité
-                  Text(_plant.species, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic)),
-                  Row(
-                    children: [
-                      Icon(Icons.place, size: 16, color: context.muted),
-                      const SizedBox(width: 4),
-                      Text(
-                        // Condition ternaire : Si on a une pièce, on l'affiche avec le tiret, sinon juste le lieu
-                        (_plant.room != null && _plant.room!.isNotEmpty)
-                            ? "${_plant.location} - ${_plant.room}"
-                            : _plant.location,
-                        style: TextStyle(fontSize: 16, color: context.muted),
-                      ),
-                    ],
-                  ),
+                  // Identité (sur tablette, elle est à côté de la photo)
+                  if (!isWideLayout(context)) _identity(wide: false),
                   
                   const Divider(height: 32),
 
@@ -595,9 +612,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
 
                   // ENTRETIEN
                   _buildSectionTitle("Soins & Entretien"),
-                  if (speciesData != null)
-                    _buildInfoRow(Icons.grass, "Type de terre", "${speciesData.soilKind.label}\n${speciesData.soilKind.hint}"),
-                  _buildInfoRow(Icons.grass, "Sol idéal", speciesData?.soilInfo ?? "Non renseigné"),
+                  _buildInfoRow(Icons.grass, "Terre", speciesData == null ? "Non renseigné" : soilText(speciesData)),
                   _buildInfoRow(Icons.content_cut, "Taille", speciesData?.pruningInfo ?? "Non renseigné"),
                   if ((speciesData?.pruningMonths.isNotEmpty ?? false) && !_plant.isArchived)
                     ListTile(
@@ -650,6 +665,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
             ),
           ),
         ],
+      ),
       ),
       
       // Petit bouton flottant pour valider l'arrosage rapidement

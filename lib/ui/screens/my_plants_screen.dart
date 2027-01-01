@@ -16,7 +16,7 @@ import '../../services/photo_storage.dart';
 import '../../services/plant_list_query.dart';
 import '../common/main_drawer.dart';
 import 'add_plant_screen.dart';
-import 'plant_detail_screen.dart';
+import 'detail_pager.dart';
 import 'settings_screen.dart';
 
 const _locations = ['Intérieur', 'Extérieur', 'Potager'];
@@ -160,6 +160,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
 
   late final TextEditingController _search = TextEditingController(text: widget.filter.query);
   List<Plant>? _plants;
+  List<Plant> _shown = const [];
 
   @override
   bool get wantKeepAlive => true;
@@ -357,6 +358,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
   }
 
   Widget _buildList(List<Plant> plants) {
+    _shown = plants; // Pour passer d'une fiche à la voisine dans le même ordre
     // En tri par pièce, on intercale un titre à chaque nouvelle pièce
     final items = <Object>[];
     String? currentRoom;
@@ -449,7 +451,7 @@ class _PlantListState extends State<_PlantList> with AutomaticKeepAliveClientMix
           _hideKeyboard();
           await Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => PlantDetailScreen(plant: plant)),
+            plantPagerRoute(_shown, plant),
           );
           await _load(); // La plante a pu changer (ou être supprimée)
         },
