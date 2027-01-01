@@ -18,6 +18,12 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v3.1.0 - "Encyclopédie illustrée"
+
+Correctif : la version publiée n'avait pas l'accès Internet (synchro impossible en 3.0.0).
+Photos des fiches, noms latins, 8 nouvelles fiches pour des plantes proches.
+Détails : `docs/releases/v3.1.0.md`.
+
 ### v3.0.0 - "Synchronisation Google Drive"
 
 Plantes, journal et photos synchronisés entre appareils via un dossier « Sève » de Google Drive :

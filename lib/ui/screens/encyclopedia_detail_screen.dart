@@ -5,6 +5,7 @@
 * Utilise le modèle PlantSpeciesData pour structurer les données.
 */
 
+import '../../services/encyclopedia_photos.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../../models/plant_species_data.dart';
@@ -40,12 +41,37 @@ class EncyclopediaDetailScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // EN-TÊTE
-            Center(
-              child: CircleAvatar(
-                radius: 40,
-                backgroundColor: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.2),
-                child: Icon(getPlantIcon(data), size: 40, color:Theme.of(context).colorScheme.primary.withValues(alpha: 0.7)),
-              ),
+            FutureBuilder<EncyclopediaPhoto?>(
+              future: EncyclopediaPhotos.instance.photoFor(data),
+              initialData: EncyclopediaPhotos.instance.cached(data),
+              builder: (context, snapshot) {
+                final photo = snapshot.data;
+                if (photo == null) {
+                  return Center(
+                    child: CircleAvatar(
+                      radius: 40,
+                      backgroundColor: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.2),
+                      child: Icon(getPlantIcon(data), size: 40, color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.7)),
+                    ),
+                  );
+                }
+                return Column(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.file(photo.file, height: 220, width: double.infinity, fit: BoxFit.cover),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Photo : ${photo.credit}',
+                      style: TextStyle(fontSize: 11, color: context.muted),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                );
+              },
             ),
             const SizedBox(height: 16),
             Center(
@@ -55,6 +81,25 @@ class EncyclopediaDetailScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
             ),
+            if (data.latin.isNotEmpty)
+              Center(
+                child: Text(
+                  data.latin,
+                  style: TextStyle(fontSize: 16, fontStyle: FontStyle.italic, color: context.muted),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            if (data.synonyms.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Center(
+                  child: Text(
+                    'Aussi appelé : ${data.synonyms.join(', ')}',
+                    style: TextStyle(fontSize: 13, color: context.muted),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
             
             const SizedBox(height: 16),
             Divider(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)),

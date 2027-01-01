@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../services/encyclopedia_photos.dart';
 import '../theme/app_theme.dart';
 import '../../services/encyclopedia_service.dart';
 import '../../models/plant_species_data.dart';
@@ -49,6 +50,7 @@ class _EncyclopediaListScreenState extends State<EncyclopediaListScreen> {
         if (_searchQuery.isNotEmpty) {
           final q = _searchQuery.toLowerCase();
           matchText = p.species.toLowerCase().contains(q) || 
+                      p.latin.toLowerCase().contains(q) ||
                       p.synonyms.any((s) => s.toLowerCase().contains(q));
         }
 
@@ -123,17 +125,26 @@ class _EncyclopediaListScreenState extends State<EncyclopediaListScreen> {
               itemBuilder: (context, index) {
                 final plant = _filteredPlants[index];
                 return ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.2),
-                    child: Icon(getPlantIcon(plant), color:Theme.of(context).colorScheme.primary.withValues(alpha: 0.7)),
-                  ),
+                  leading: Builder(builder: (context) {
+                    final photo = EncyclopediaPhotos.instance.cached(plant);
+                    return CircleAvatar(
+                      backgroundColor: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.2),
+                      backgroundImage: photo == null ? null : FileImage(photo.file),
+                      child: photo != null
+                          ? null
+                          : Icon(getPlantIcon(plant), color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.7)),
+                    );
+                  }),
                   title: Text(plant.species, style: const TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: Text(plant.difficulty.label),
+                  subtitle: Text(plant.latin.isEmpty ? plant.difficulty.label : plant.latin,
+                      style: plant.latin.isEmpty ? null : const TextStyle(fontStyle: FontStyle.italic)),
                   onTap: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => EncyclopediaDetailScreen(data: plant)),
-                    );
+                    ).then((_) {
+                      if (mounted) setState(() {}); // Photo téléchargée entre-temps
+                    });
                   },
                 );
               },

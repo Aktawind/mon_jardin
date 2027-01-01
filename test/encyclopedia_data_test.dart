@@ -35,4 +35,18 @@ void main() {
       expect(names.add(data.species.toLowerCase()), isTrue, reason: data.species);
     }
   });
+
+  test('nom latin partout ; plantes proches avec leur propre fiche', () async {
+    await EncyclopediaService().load();
+    final e = EncyclopediaService();
+    for (final data in e.getAll()) {
+      expect(data.latin, isNotEmpty, reason: data.species);
+    }
+    expect(e.getData('Chou-fleur')!.harvestMonths, isNot(contains(1)));
+    expect(e.getData('Potimarron')?.species, 'Potimarron');
+    expect(e.getData('Butternut')?.species, 'Courge butternut');
+    expect(e.getData('Clémentinier')?.species, 'Clémentinier');
+    expect(e.getData('Monstera adansonii')?.species, 'Monstera adansonii');
+    expect(e.search('Olea').map((d) => d.species), contains('Olivier'));
+  });
 }

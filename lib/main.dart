@@ -5,6 +5,7 @@ import 'data/database_service.dart';
 import 'services/notification_service.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'services/encyclopedia_service.dart';
+import 'services/encyclopedia_photos.dart';
 import 'services/share_receiver.dart';
 import 'ui/screens/today_screen.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -34,6 +35,7 @@ void main() async {
   await notifService.requestPermissions();
   try {
     await EncyclopediaService().load();
+    unawaited(EncyclopediaPhotos.instance.warmUp(EncyclopediaService().getAll()));
   } catch (e) {
     debugPrint("CRITICAL: Impossible de charger l'encyclopédie: $e");
     // On continue quand même pour lancer l'UI, sinon écran blanc

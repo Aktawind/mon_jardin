@@ -38,6 +38,7 @@ class EncyclopediaService {
   List<PlantSpeciesData> search(String query) {
   return _plants.where((p) => 
       p.species.toLowerCase().contains(query.toLowerCase()) || 
+      p.latin.toLowerCase().contains(query.toLowerCase()) ||
       p.synonyms.any((s) => s.toLowerCase().contains(query.toLowerCase()))
   ).toList();
   }

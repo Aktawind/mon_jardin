@@ -17,6 +17,7 @@ numéro de correctif (`2.1.1`, `2.1.2`…).
 | [2.8](#28--reporter-ou-arrêter-une-tâche) | Reporter ou arrêter une tâche | Publiée |
 | [2.9](#29--fiches-revues) | Fiches revues, prochaines dates | Publiée |
 | [3.0](#30--synchronisation-google-drive) | Synchronisation Google Drive | Publiée |
+| 3.1 | Encyclopédie : photos, noms latins, fiches séparées ; correctif synchro | Publiée |
 | [3.x](#3x--contenus) | Encyclopédie, Docteur, Vacances, Guide d'achat | À faire |
 
 ---
@@ -162,7 +163,11 @@ Sève/
   nouvelle clé (le projet Google Cloud des Recettes peut être réutilisé).
 
 ## 3.x — Contenus
-- **Encyclopédie** (même version que les photos des plantes) :
+- **Encyclopédie** — fait en 3.1 : photo par fiche (Wikipédia / Wikimedia Commons, téléchargée
+  depuis le téléphone à la première ouverture, auteur et licence affichés), nom latin partout,
+  fiches séparées pour les plantes proches. **Reste** : la passe Rustica (le site doit être
+  autorisé dans l'environnement cloud).
+- Rappel du plan initial :
   - une photo par plante (Wikimedia Commons, avec auteur et licence affichés) ;
   - nom latin pour chaque fiche ; identifiant stable entre tes plantes et l'encyclopédie ;
   - **passe complète comparée aux fiches Rustica** (périodes de semis, plantation, taille,

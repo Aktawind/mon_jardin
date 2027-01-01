@@ -10,6 +10,8 @@ import 'enums.dart';
 class PlantSpeciesData {
   final String species;
   final List<String> synonyms;
+  /// Nom scientifique (vide si inconnu).
+  final String latin;
   final PlantCategory category;
   final PlantCycle cycle;
   final Difficulty difficulty;
@@ -43,6 +45,7 @@ class PlantSpeciesData {
   const PlantSpeciesData({
     required this.species,
     this.synonyms = const [],
+    this.latin = '',
     required this.category,
     required this.cycle,
     required this.difficulty,
@@ -92,6 +95,7 @@ factory PlantSpeciesData.fromJson(Map<String, dynamic> json) {
       
       // Valeurs numériques
       synonyms: List<String>.from(json['synonyms'] ?? []),
+      latin: json['latin'] ?? '',
       waterSummer: json['water_summer'] ?? 7,
       waterWinter: json['water_winter'] ?? 14,
       fertilizeFreq: json['fertilize_freq'] ?? 30,
