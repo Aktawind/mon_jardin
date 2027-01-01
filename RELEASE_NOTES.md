@@ -18,6 +18,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v3.1.1 - "Photos de l'encyclopédie"
+
+Grande photo en haut de la fiche, vignettes photo partout dans la liste.
+Détails : `docs/releases/v3.1.1.md`.
+
 ### v3.1.0 - "Encyclopédie illustrée"
 
 Correctif : la version publiée n'avait pas l'accès Internet (synchro impossible en 3.0.0).

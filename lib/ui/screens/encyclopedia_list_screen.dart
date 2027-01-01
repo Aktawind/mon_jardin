@@ -125,16 +125,7 @@ class _EncyclopediaListScreenState extends State<EncyclopediaListScreen> {
               itemBuilder: (context, index) {
                 final plant = _filteredPlants[index];
                 return ListTile(
-                  leading: Builder(builder: (context) {
-                    final photo = EncyclopediaPhotos.instance.cached(plant);
-                    return CircleAvatar(
-                      backgroundColor: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.2),
-                      backgroundImage: photo == null ? null : FileImage(photo.file),
-                      child: photo != null
-                          ? null
-                          : Icon(getPlantIcon(plant), color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.7)),
-                    );
-                  }),
+                  leading: EncyclopediaAvatar(data: plant),
                   title: Text(plant.species, style: const TextStyle(fontWeight: FontWeight.bold)),
                   subtitle: Text(plant.latin.isEmpty ? plant.difficulty.label : plant.latin,
                       style: plant.latin.isEmpty ? null : const TextStyle(fontStyle: FontStyle.italic)),
@@ -142,9 +133,7 @@ class _EncyclopediaListScreenState extends State<EncyclopediaListScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => EncyclopediaDetailScreen(data: plant)),
-                    ).then((_) {
-                      if (mounted) setState(() {}); // Photo téléchargée entre-temps
-                    });
+                    );
                   },
                 );
               },
@@ -169,6 +158,48 @@ class _EncyclopediaListScreenState extends State<EncyclopediaListScreen> {
       checkmarkColor: Theme.of(context).colorScheme.onPrimary,
       selectedColor: Theme.of(context).colorScheme.primary,
       labelStyle: TextStyle(color: isSelected ? Theme.of(context).colorScheme.onPrimary : context.colors.onSurface),
+    );
+  }
+}
+
+/// Vignette de la liste : la photo de la fiche, téléchargée à l'affichage.
+/// Pendant le chargement, un simple rond (pas d'icône, pour ne pas mélanger
+/// icônes et photos) ; une icône seulement si aucune photo n'existe.
+class EncyclopediaAvatar extends StatefulWidget {
+  const EncyclopediaAvatar({super.key, required this.data});
+
+  final PlantSpeciesData data;
+
+  @override
+  State<EncyclopediaAvatar> createState() => _EncyclopediaAvatarState();
+}
+
+class _EncyclopediaAvatarState extends State<EncyclopediaAvatar> {
+  late Future<EncyclopediaPhoto?> _photo = EncyclopediaPhotos.instance.photoFor(widget.data);
+
+  @override
+  void didUpdateWidget(EncyclopediaAvatar old) {
+    super.didUpdateWidget(old);
+    if (old.data.species != widget.data.species) _photo = EncyclopediaPhotos.instance.photoFor(widget.data);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return FutureBuilder<EncyclopediaPhoto?>(
+      future: _photo,
+      initialData: EncyclopediaPhotos.instance.cached(widget.data),
+      builder: (context, snapshot) {
+        final photo = snapshot.data;
+        final done = snapshot.connectionState == ConnectionState.done;
+        return CircleAvatar(
+          backgroundColor: scheme.secondary.withValues(alpha: 0.2),
+          backgroundImage: photo == null ? null : FileImage(photo.file),
+          child: photo != null || !done
+              ? null
+              : Icon(getPlantIcon(widget.data), color: scheme.primary.withValues(alpha: 0.7)),
+        );
+      },
     );
   }
 }

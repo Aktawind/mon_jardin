@@ -92,10 +92,42 @@ class EncyclopediaPhotos {
         }
       }
 
+      // Sans réseau : pas de nouvel essai avant quelques minutes (liste qui défile)
+      final failed = _failedAt;
+      if (failed != null && DateTime.now().difference(failed) < const Duration(minutes: 5)) return null;
+
+      // Pas plus de quelques téléchargements à la fois (liste qui défile)
+      while (_active >= _maxActive) {
+        await (_slot ??= Completer<void>()).future;
+      }
+      _active++;
+      try {
+        return _memory[key] = await _download(data, image, meta);
+      } finally {
+        _active--;
+        final slot = _slot;
+        _slot = null;
+        slot?.complete();
+      }
+    } on Object catch (error) {
+      // Pas de réseau, Wikipédia indisponible : on réessaiera plus tard.
+      _failedAt = DateTime.now();
+      debugPrint('Photo de ${data.species} : $error');
+      return null;
+    }
+  }
+
+  int _active = 0;
+  DateTime? _failedAt;
+  Completer<void>? _slot;
+  static const _maxActive = 4;
+
+  Future<EncyclopediaPhoto?> _download(PlantSpeciesData data, File image, File meta) async {
+    {
       final found = await _find([if (data.latin.isNotEmpty) data.latin, data.species]);
       if (found == null) {
         await meta.writeAsString(jsonEncode({'none': true, 'date': DateTime.now().toIso8601String()}));
-        return _memory[key] = null;
+        return null;
       }
       final (thumbUrl, fileName) = found;
       final bytes = await _get(Uri.parse(thumbUrl));
@@ -104,11 +136,7 @@ class EncyclopediaPhotos {
       await partial.writeAsBytes(bytes, flush: true);
       await partial.rename(image.path);
       await meta.writeAsString(jsonEncode({'file': fileName, 'author': credits.$1, 'license': credits.$2}));
-      return _memory[key] = EncyclopediaPhoto(file: image, author: credits.$1, license: credits.$2, fileName: fileName);
-    } on Object catch (error) {
-      // Pas de réseau, Wikipédia indisponible : on réessaiera à la prochaine ouverture.
-      debugPrint('Photo de ${data.species} : $error');
-      return null;
+      return EncyclopediaPhoto(file: image, author: credits.$1, license: credits.$2, fileName: fileName);
     }
   }
 
