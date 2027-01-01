@@ -5,6 +5,7 @@
 * Intègre un bouton flottant pour accéder rapidement au menu d'actions (arrosage, fertilisation, etc.).
 */
 
+import '../common/square_photo.dart';
 import '../common/sync_widgets.dart';
 import '../../services/photo_storage.dart';
 import 'package:flutter/material.dart';
@@ -413,7 +414,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
         slivers: [
           // 1. L'IMAGE EN HAUT (SliverAppBar)
           SliverAppBar(
-            expandedHeight: 300.0,
+            expandedHeight: squareHeaderHeight(context),
             pinned: true, // La barre reste visible quand on scrolle
             backgroundColor: context.barBg,
             actions: [
@@ -481,9 +482,12 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
                 tag: _plant.id, // L'animation Hero !
                 child: GestureDetector(
                   onTap: _openAlbum, // Toucher la photo ouvre l'album
-                  child: _plant.photoPath != null
-                      ? Image.file(PhotoStorage.file(_plant.photoPath!), fit: BoxFit.cover)
-                      : Container(color: context.subtle, child: Icon(Icons.spa, size: 80, color: context.faint)),
+                  child: SquarePhoto(
+                    background: context.barBg,
+                    image: _plant.photoPath != null
+                        ? Image.file(PhotoStorage.file(_plant.photoPath!), fit: BoxFit.cover)
+                        : Container(color: context.subtle, child: Icon(Icons.spa, size: 80, color: context.faint)),
+                  ),
                 ),
               ),
             ),
@@ -577,6 +581,9 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
                       padding: const EdgeInsets.all(16.0),
                       child: Column(
                         children: [
+                          if (speciesData != null)
+                            _buildInfoRow(Icons.signal_cellular_alt, "Difficulté d'entretien",
+                                "${speciesData.difficulty.label} — ${speciesData.difficulty.hint}"),
                           _buildInfoRow(Icons.wb_sunny, "Lumière", speciesData?.light.label ?? "Non renseigné"),
                           _buildInfoRow(Icons.thermostat, "Rusticité", speciesData?.temperature.label ?? "Non renseigné"),
                           _buildInfoRow(Icons.water, "Humidité", speciesData?.humidity.label ?? "Non renseigné"),
@@ -588,7 +595,9 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
 
                   // ENTRETIEN
                   _buildSectionTitle("Soins & Entretien"),
-                  _buildInfoRow(Icons.grass, "Terreau recommandé", speciesData?.soilInfo ?? "Non renseigné"),
+                  if (speciesData != null)
+                    _buildInfoRow(Icons.grass, "Type de terre", "${speciesData.soilKind.label}\n${speciesData.soilKind.hint}"),
+                  _buildInfoRow(Icons.grass, "Sol idéal", speciesData?.soilInfo ?? "Non renseigné"),
                   _buildInfoRow(Icons.content_cut, "Taille", speciesData?.pruningInfo ?? "Non renseigné"),
                   if ((speciesData?.pruningMonths.isNotEmpty ?? false) && !_plant.isArchived)
                     ListTile(

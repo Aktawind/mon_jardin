@@ -43,7 +43,8 @@
       "Faux philodendron",
       "Monstera"
     ],
-    "latin": "Monstera deliciosa"
+    "latin": "Monstera deliciosa",
+    "soil_kind": "green"
   },
   "2": {
     "species": "Sansevieria",
@@ -90,7 +91,8 @@
       "Langue de belle-mère",
       "Sansevière"
     ],
-    "latin": "Dracaena trifasciata"
+    "latin": "Dracaena trifasciata",
+    "soil_kind": "cactus"
   },
   "3": {
     "species": "Zamioculcas",
@@ -133,7 +135,8 @@
       "Plante ZZ",
       "Zamioculcas zamiifolia"
     ],
-    "latin": "Zamioculcas zamiifolia"
+    "latin": "Zamioculcas zamiifolia",
+    "soil_kind": "green"
   },
   "4": {
     "species": "Pothos",
@@ -180,7 +183,8 @@
       "Lierre du diable",
       "Scindapsus"
     ],
-    "latin": "Epipremnum aureum"
+    "latin": "Epipremnum aureum",
+    "soil_kind": "green"
   },
   "5": {
     "species": "Chlorophytum",
@@ -226,7 +230,8 @@
       "Phalangère",
       "Plante araignée"
     ],
-    "latin": "Chlorophytum comosum"
+    "latin": "Chlorophytum comosum",
+    "soil_kind": "green"
   },
   "6": {
     "species": "Crassula",
@@ -279,7 +284,8 @@
       "Crassula ovata",
       "Plante à argent"
     ],
-    "latin": "Crassula ovata"
+    "latin": "Crassula ovata",
+    "soil_kind": "cactus"
   },
   "7": {
     "species": "Aloe Vera",
@@ -324,7 +330,8 @@
       "Aloe",
       "Aloès"
     ],
-    "latin": "Aloe vera"
+    "latin": "Aloe vera",
+    "soil_kind": "cactus"
   },
   "8": {
     "species": "Ficus Elastica",
@@ -370,7 +377,8 @@
       "Caoutchouc",
       "Ficus robusta"
     ],
-    "latin": "Ficus elastica"
+    "latin": "Ficus elastica",
+    "soil_kind": "green"
   },
   "9": {
     "species": "Ficus Benjamina",
@@ -417,7 +425,8 @@
       "Ficus",
       "Figuier pleureur"
     ],
-    "latin": "Ficus benjamina"
+    "latin": "Ficus benjamina",
+    "soil_kind": "green"
   },
   "10": {
     "species": "Ficus Lyrata",
@@ -462,7 +471,8 @@
     "synonyms": [
       "Figuier lyre"
     ],
-    "latin": "Ficus lyrata"
+    "latin": "Ficus lyrata",
+    "soil_kind": "green"
   },
   "11": {
     "species": "Dracaena Marginata",
@@ -508,7 +518,8 @@
       "Dracaena",
       "Dragonnier"
     ],
-    "latin": "Dracaena marginata"
+    "latin": "Dracaena marginata",
+    "soil_kind": "green"
   },
   "12": {
     "species": "Yucca elephantipes",
@@ -550,7 +561,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Yucca gigantea"
+    "latin": "Yucca gigantea",
+    "soil_kind": "cactus"
   },
   "13": {
     "species": "Schefflera",
@@ -592,7 +604,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Schefflera arboricola"
+    "latin": "Schefflera arboricola",
+    "soil_kind": "green"
   },
   "14": {
     "species": "Spathiphyllum",
@@ -640,7 +653,8 @@
       "Fleur de lune",
       "Lys de la paix"
     ],
-    "latin": "Spathiphyllum wallisii"
+    "latin": "Spathiphyllum wallisii",
+    "soil_kind": "flowering"
   },
   "15": {
     "species": "Anthurium",
@@ -681,13 +695,14 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Anthurium andraeanum"
+    "latin": "Anthurium andraeanum",
+    "soil_kind": "flowering"
   },
   "16": {
     "species": "Calathea",
     "category": "indoor",
     "light": "partial",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "humidity": "high",
     "temperature": "frostTender",
     "toxicity": "none",
@@ -723,13 +738,14 @@
     "synonyms": [
       "Goeppertia"
     ],
-    "latin": "Goeppertia"
+    "latin": "Goeppertia",
+    "soil_kind": "green"
   },
   "17": {
     "species": "Alocasia",
     "category": "indoor",
     "light": "brightInd",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "humidity": "high",
     "temperature": "frostTender",
     "toxicity": "high",
@@ -770,7 +786,8 @@
     "synonyms": [
       "Oreille d'éléphant"
     ],
-    "latin": "Alocasia"
+    "latin": "Alocasia",
+    "soil_kind": "green"
   },
   "18": {
     "species": "Pilea Peperomioides",
@@ -811,13 +828,14 @@
       "Pilea",
       "Plante à monnaie chinoise"
     ],
-    "latin": "Pilea peperomioides"
+    "latin": "Pilea peperomioides",
+    "soil_kind": "green"
   },
   "19": {
     "species": "Maranta",
     "category": "indoor",
     "light": "partial",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "humidity": "high",
     "temperature": "frostTender",
     "toxicity": "low",
@@ -853,7 +871,8 @@
     "synonyms": [
       "Plante qui prie"
     ],
-    "latin": "Maranta leuconeura"
+    "latin": "Maranta leuconeura",
+    "soil_kind": "green"
   },
   "20": {
     "species": "Begonia Maculata",
@@ -900,7 +919,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Begonia maculata"
+    "latin": "Begonia maculata",
+    "soil_kind": "flowering"
   },
   "21": {
     "species": "Strelitzia reginae",
@@ -949,7 +969,8 @@
       "Oiseau de paradis",
       "Strelitzia"
     ],
-    "latin": "Strelitzia reginae"
+    "latin": "Strelitzia reginae",
+    "soil_kind": "flowering"
   },
   "22": {
     "species": "Orchidée",
@@ -1005,7 +1026,8 @@
       "Orchidée papillon",
       "Phalaenopsis"
     ],
-    "latin": "Phalaenopsis"
+    "latin": "Phalaenopsis",
+    "soil_kind": "orchid"
   },
   "23": {
     "species": "Kalanchoe",
@@ -1052,7 +1074,8 @@
     "synonyms": [
       "Kalanchoé"
     ],
-    "latin": "Kalanchoe blossfeldiana"
+    "latin": "Kalanchoe blossfeldiana",
+    "soil_kind": "cactus"
   },
   "24": {
     "species": "Cyclamen",
@@ -1102,13 +1125,14 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Cyclamen persicum"
+    "latin": "Cyclamen persicum",
+    "soil_kind": "flowering"
   },
   "25": {
     "species": "Azalée",
     "category": "indoor",
     "light": "partial",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "humidity": "high",
     "temperature": "frostTender",
     "toxicity": "high",
@@ -1149,7 +1173,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Rhododendron simsii"
+    "latin": "Rhododendron simsii",
+    "soil_kind": "acid"
   },
   "26": {
     "species": "Echeveria",
@@ -1192,7 +1217,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Echeveria"
+    "latin": "Echeveria",
+    "soil_kind": "cactus"
   },
   "27": {
     "species": "Haworthia",
@@ -1235,7 +1261,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Haworthiopsis attenuata"
+    "latin": "Haworthiopsis attenuata",
+    "soil_kind": "cactus"
   },
   "28": {
     "species": "Cactus de Noël",
@@ -1282,7 +1309,8 @@
       "Cactus de Pâques",
       "Schlumbergera"
     ],
-    "latin": "Schlumbergera"
+    "latin": "Schlumbergera",
+    "soil_kind": "cactus"
   },
   "29": {
     "species": "Sedum",
@@ -1325,7 +1353,8 @@
     "foliage": "semiEvergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Sedum"
+    "latin": "Sedum",
+    "soil_kind": "cactus"
   },
   "30": {
     "species": "Kentia",
@@ -1368,7 +1397,8 @@
       "Howea",
       "Palmier Kentia"
     ],
-    "latin": "Howea forsteriana"
+    "latin": "Howea forsteriana",
+    "soil_kind": "green"
   },
   "31": {
     "species": "Pachira",
@@ -1410,7 +1440,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Pachira aquatica"
+    "latin": "Pachira aquatica",
+    "soil_kind": "green"
   },
   "32": {
     "species": "Fittonia",
@@ -1453,7 +1484,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Fittonia albivenis"
+    "latin": "Fittonia albivenis",
+    "soil_kind": "green"
   },
   "33": {
     "species": "Coffea arabica",
@@ -1504,7 +1536,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Coffea arabica"
+    "latin": "Coffea arabica",
+    "soil_kind": "green"
   },
   "34": {
     "species": "Poinsettia",
@@ -1552,7 +1585,8 @@
     "synonyms": [
       "Étoile de Noël"
     ],
-    "latin": "Euphorbia pulcherrima"
+    "latin": "Euphorbia pulcherrima",
+    "soil_kind": "flowering"
   },
   "35": {
     "species": "Peperomia Obtusifolia",
@@ -1595,7 +1629,8 @@
       "Peperomia",
       "Pépéromia"
     ],
-    "latin": "Peperomia obtusifolia"
+    "latin": "Peperomia obtusifolia",
+    "soil_kind": "green"
   },
   "36": {
     "species": "Beaucarnea",
@@ -1636,7 +1671,8 @@
       "Nolina",
       "Pied d'éléphant"
     ],
-    "latin": "Beaucarnea recurvata"
+    "latin": "Beaucarnea recurvata",
+    "soil_kind": "cactus"
   },
   "37": {
     "species": "Fougère de Boston",
@@ -1679,7 +1715,8 @@
       "Fougère",
       "Nephrolepis"
     ],
-    "latin": "Nephrolepis exaltata"
+    "latin": "Nephrolepis exaltata",
+    "soil_kind": "green"
   },
   "38": {
     "species": "Areca",
@@ -1722,7 +1759,8 @@
       "Dypsis",
       "Palmier Areca"
     ],
-    "latin": "Dypsis lutescens"
+    "latin": "Dypsis lutescens",
+    "soil_kind": "green"
   },
   "39": {
     "species": "Chaîne de cœurs",
@@ -1767,7 +1805,8 @@
     "synonyms": [
       "Ceropegia"
     ],
-    "latin": "Ceropegia woodii"
+    "latin": "Ceropegia woodii",
+    "soil_kind": "cactus"
   },
   "40": {
     "species": "Misère",
@@ -1814,7 +1853,8 @@
     "synonyms": [
       "Tradescantia"
     ],
-    "latin": "Tradescantia zebrina"
+    "latin": "Tradescantia zebrina",
+    "soil_kind": "flowering"
   },
   "41": {
     "species": "Dieffenbachia",
@@ -1853,13 +1893,14 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Dieffenbachia seguine"
+    "latin": "Dieffenbachia seguine",
+    "soil_kind": "green"
   },
   "42": {
     "species": "Croton",
     "category": "indoor",
     "light": "brightInd",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "humidity": "high",
     "temperature": "frostTender",
     "toxicity": "low",
@@ -1895,7 +1936,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Codiaeum variegatum"
+    "latin": "Codiaeum variegatum",
+    "soil_kind": "green"
   },
   "43": {
     "species": "Tomate",
@@ -1947,7 +1989,8 @@
     "synonyms": [
       "Tomate cerise"
     ],
-    "latin": "Solanum lycopersicum"
+    "latin": "Solanum lycopersicum",
+    "soil_kind": "veg"
   },
   "44": {
     "species": "Courgette",
@@ -1992,7 +2035,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "fruit",
-    "latin": "Cucurbita pepo"
+    "latin": "Cucurbita pepo",
+    "soil_kind": "veg"
   },
   "45": {
     "species": "Aubergine",
@@ -2041,7 +2085,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "fruit",
-    "latin": "Solanum melongena"
+    "latin": "Solanum melongena",
+    "soil_kind": "veg"
   },
   "46": {
     "species": "Poivron",
@@ -2085,7 +2130,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "fruit",
-    "latin": "Capsicum annuum"
+    "latin": "Capsicum annuum",
+    "soil_kind": "veg"
   },
   "47": {
     "species": "Piment",
@@ -2136,7 +2182,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "fruit",
-    "latin": "Capsicum annuum"
+    "latin": "Capsicum annuum",
+    "soil_kind": "veg"
   },
   "48": {
     "species": "Concombre",
@@ -2191,7 +2238,8 @@
     "synonyms": [
       "Cornichon"
     ],
-    "latin": "Cucumis sativus"
+    "latin": "Cucumis sativus",
+    "soil_kind": "veg"
   },
   "49": {
     "species": "Fraisier",
@@ -2256,7 +2304,8 @@
     "synonyms": [
       "Fraise"
     ],
-    "latin": "Fragaria × ananassa"
+    "latin": "Fragaria × ananassa",
+    "soil_kind": "veg"
   },
   "50": {
     "species": "Framboisier",
@@ -2315,7 +2364,8 @@
     "synonyms": [
       "Framboise"
     ],
-    "latin": "Rubus idaeus"
+    "latin": "Rubus idaeus",
+    "soil_kind": "veg"
   },
   "51": {
     "species": "Carotte",
@@ -2365,7 +2415,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "root",
-    "latin": "Daucus carota"
+    "latin": "Daucus carota",
+    "soil_kind": "veg"
   },
   "52": {
     "species": "Radis",
@@ -2420,7 +2471,8 @@
     "synonyms": [
       "Radis noir"
     ],
-    "latin": "Raphanus sativus"
+    "latin": "Raphanus sativus",
+    "soil_kind": "veg"
   },
   "53": {
     "species": "Pomme de terre",
@@ -2469,7 +2521,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "root",
-    "latin": "Solanum tuberosum"
+    "latin": "Solanum tuberosum",
+    "soil_kind": "veg"
   },
   "54": {
     "species": "Betterave",
@@ -2523,7 +2576,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "root",
-    "latin": "Beta vulgaris"
+    "latin": "Beta vulgaris",
+    "soil_kind": "veg"
   },
   "55": {
     "species": "Ail",
@@ -2566,7 +2620,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "root",
-    "latin": "Allium sativum"
+    "latin": "Allium sativum",
+    "soil_kind": "veg"
   },
   "56": {
     "species": "Oignon",
@@ -2617,7 +2672,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "root",
-    "latin": "Allium cepa"
+    "latin": "Allium cepa",
+    "soil_kind": "veg"
   },
   "57": {
     "species": "Echalote",
@@ -2663,7 +2719,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "root",
-    "latin": "Allium ascalonicum"
+    "latin": "Allium ascalonicum",
+    "soil_kind": "veg"
   },
   "58": {
     "species": "Salade",
@@ -2734,7 +2791,8 @@
       "Laitue",
       "Scarole"
     ],
-    "latin": "Lactuca sativa"
+    "latin": "Lactuca sativa",
+    "soil_kind": "veg"
   },
   "59": {
     "species": "Epinard",
@@ -2804,7 +2862,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "leaf",
-    "latin": "Spinacia oleracea"
+    "latin": "Spinacia oleracea",
+    "soil_kind": "veg"
   },
   "60": {
     "species": "Mâche",
@@ -2858,7 +2917,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "leaf",
-    "latin": "Valerianella locusta"
+    "latin": "Valerianella locusta",
+    "soil_kind": "veg"
   },
   "61": {
     "species": "Basilic",
@@ -2911,7 +2971,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "herb",
-    "latin": "Ocimum basilicum"
+    "latin": "Ocimum basilicum",
+    "soil_kind": "veg"
   },
   "62": {
     "species": "Menthe",
@@ -2969,7 +3030,8 @@
     "synonyms": [
       "Menthe verte"
     ],
-    "latin": "Mentha spicata"
+    "latin": "Mentha spicata",
+    "soil_kind": "veg"
   },
   "63": {
     "species": "Persil",
@@ -3034,7 +3096,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "herb",
-    "latin": "Petroselinum crispum"
+    "latin": "Petroselinum crispum",
+    "soil_kind": "veg"
   },
   "64": {
     "species": "Ciboulette",
@@ -3098,7 +3161,8 @@
     "synonyms": [
       "Ciboule"
     ],
-    "latin": "Allium schoenoprasum"
+    "latin": "Allium schoenoprasum",
+    "soil_kind": "veg"
   },
   "65": {
     "species": "Thym",
@@ -3162,7 +3226,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "herb",
-    "latin": "Thymus vulgaris"
+    "latin": "Thymus vulgaris",
+    "soil_kind": "light"
   },
   "66": {
     "species": "Romarin",
@@ -3224,7 +3289,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "herb",
-    "latin": "Salvia rosmarinus"
+    "latin": "Salvia rosmarinus",
+    "soil_kind": "light"
   },
   "67": {
     "species": "Coriandre",
@@ -3278,7 +3344,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "herb",
-    "latin": "Coriandrum sativum"
+    "latin": "Coriandrum sativum",
+    "soil_kind": "veg"
   },
   "68": {
     "species": "Sauge",
@@ -3348,7 +3415,8 @@
     "foliage": "semiEvergreen",
     "height": "shrub",
     "vegType": "herb",
-    "latin": "Salvia officinalis"
+    "latin": "Salvia officinalis",
+    "soil_kind": "light"
   },
   "69": {
     "species": "Laurier Sauce",
@@ -3409,7 +3477,8 @@
       "Laurier d'Apollon",
       "Laurier noble"
     ],
-    "latin": "Laurus nobilis"
+    "latin": "Laurus nobilis",
+    "soil_kind": "citrus"
   },
   "70": {
     "species": "Haricot vert",
@@ -3463,7 +3532,8 @@
     "synonyms": [
       "Haricot"
     ],
-    "latin": "Phaseolus vulgaris"
+    "latin": "Phaseolus vulgaris",
+    "soil_kind": "veg"
   },
   "71": {
     "species": "Petit pois",
@@ -3515,7 +3585,8 @@
     "foliage": "deciduous",
     "height": "climber",
     "vegType": "fruit",
-    "latin": "Pisum sativum"
+    "latin": "Pisum sativum",
+    "soil_kind": "veg"
   },
   "72": {
     "species": "Poireau",
@@ -3581,7 +3652,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "leaf",
-    "latin": "Allium porrum"
+    "latin": "Allium porrum",
+    "soil_kind": "veg"
   },
   "73": {
     "species": "Chou",
@@ -3652,7 +3724,8 @@
     "synonyms": [
       "Chou rouge"
     ],
-    "latin": "Brassica oleracea"
+    "latin": "Brassica oleracea",
+    "soil_kind": "veg"
   },
   "74": {
     "species": "Citrouille",
@@ -3709,7 +3782,8 @@
       "Courge",
       "Potiron"
     ],
-    "latin": "Cucurbita maxima"
+    "latin": "Cucurbita maxima",
+    "soil_kind": "veg"
   },
   "75": {
     "species": "Melon",
@@ -3761,7 +3835,8 @@
     "foliage": "deciduous",
     "height": "climber",
     "vegType": "fruit",
-    "latin": "Cucumis melo"
+    "latin": "Cucumis melo",
+    "soil_kind": "veg"
   },
   "76": {
     "species": "Rhubarbe",
@@ -3813,7 +3888,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "leaf",
-    "latin": "Rheum rhabarbarum"
+    "latin": "Rheum rhabarbarum",
+    "soil_kind": "veg"
   },
   "77": {
     "species": "Asperge",
@@ -3867,7 +3943,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "leaf",
-    "latin": "Asparagus officinalis"
+    "latin": "Asparagus officinalis",
+    "soil_kind": "veg"
   },
   "78": {
     "species": "Artichaut",
@@ -3920,7 +3997,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "leaf",
-    "latin": "Cynara scolymus"
+    "latin": "Cynara scolymus",
+    "soil_kind": "veg"
   },
   "79": {
     "species": "Géranium",
@@ -3977,7 +4055,8 @@
       "Pelargonium",
       "Pélargonium"
     ],
-    "latin": "Pelargonium"
+    "latin": "Pelargonium",
+    "soil_kind": "flowering"
   },
   "80": {
     "species": "Pétunia",
@@ -4026,7 +4105,8 @@
     "foliage": "deciduous",
     "height": "hanging",
     "vegType": "",
-    "latin": "Petunia × atkinsiana"
+    "latin": "Petunia × atkinsiana",
+    "soil_kind": "flowering"
   },
   "81": {
     "species": "Oeillet d'Inde",
@@ -4081,7 +4161,8 @@
       "Tagetes",
       "Tagète"
     ],
-    "latin": "Tagetes patula"
+    "latin": "Tagetes patula",
+    "soil_kind": "flowering"
   },
   "82": {
     "species": "Lavande",
@@ -4134,7 +4215,8 @@
     "synonyms": [
       "Lavandin"
     ],
-    "latin": "Lavandula angustifolia"
+    "latin": "Lavandula angustifolia",
+    "soil_kind": "light"
   },
   "83": {
     "species": "Hortensia",
@@ -4189,7 +4271,8 @@
     "synonyms": [
       "Hydrangea"
     ],
-    "latin": "Hydrangea macrophylla"
+    "latin": "Hydrangea macrophylla",
+    "soil_kind": "acid"
   },
   "84": {
     "species": "Pivoine",
@@ -4240,7 +4323,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Paeonia"
+    "latin": "Paeonia",
+    "soil_kind": "garden"
   },
   "85": {
     "species": "Tulipe",
@@ -4285,7 +4369,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Tulipa"
+    "latin": "Tulipa",
+    "soil_kind": "garden"
   },
   "86": {
     "species": "Narcisse",
@@ -4330,7 +4415,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Narcissus"
+    "latin": "Narcissus",
+    "soil_kind": "rich"
   },
   "87": {
     "species": "Jacinthe",
@@ -4377,7 +4463,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Hyacinthus orientalis"
+    "latin": "Hyacinthus orientalis",
+    "soil_kind": "rich"
   },
   "88": {
     "species": "Dahlia",
@@ -4425,7 +4512,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Dahlia"
+    "latin": "Dahlia",
+    "soil_kind": "flowering"
   },
   "89": {
     "species": "Cosmos",
@@ -4473,7 +4561,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Cosmos bipinnatus"
+    "latin": "Cosmos bipinnatus",
+    "soil_kind": "flowering"
   },
   "90": {
     "species": "Tournesol",
@@ -4527,7 +4616,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Helianthus annuus"
+    "latin": "Helianthus annuus",
+    "soil_kind": "rich"
   },
   "91": {
     "species": "Laurier Rose",
@@ -4584,7 +4674,8 @@
     "synonyms": [
       "Nerium"
     ],
-    "latin": "Nerium oleander"
+    "latin": "Nerium oleander",
+    "soil_kind": "citrus"
   },
   "92": {
     "species": "Laurier Palme",
@@ -4639,7 +4730,8 @@
       "Laurier cerise",
       "Prunus laurocerasus"
     ],
-    "latin": "Prunus laurocerasus"
+    "latin": "Prunus laurocerasus",
+    "soil_kind": "garden"
   },
   "93": {
     "species": "Photinia",
@@ -4688,7 +4780,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Photinia × fraseri"
+    "latin": "Photinia × fraseri",
+    "soil_kind": "garden"
   },
   "94": {
     "species": "Thuya",
@@ -4738,7 +4831,8 @@
     "synonyms": [
       "Thuja"
     ],
-    "latin": "Thuja occidentalis"
+    "latin": "Thuja occidentalis",
+    "soil_kind": "rich"
   },
   "95": {
     "species": "Buis",
@@ -4787,7 +4881,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Buxus sempervirens"
+    "latin": "Buxus sempervirens",
+    "soil_kind": "garden"
   },
   "96": {
     "species": "Forsythia",
@@ -4838,7 +4933,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Forsythia × intermedia"
+    "latin": "Forsythia × intermedia",
+    "soil_kind": "garden"
   },
   "97": {
     "species": "Lilas",
@@ -4886,7 +4982,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Syringa vulgaris"
+    "latin": "Syringa vulgaris",
+    "soil_kind": "rich"
   },
   "98": {
     "species": "Hibiscus",
@@ -4936,7 +5033,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Hibiscus syriacus"
+    "latin": "Hibiscus syriacus",
+    "soil_kind": "flowering"
   },
   "99": {
     "species": "Buddleia",
@@ -4985,7 +5083,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Buddleja davidii"
+    "latin": "Buddleja davidii",
+    "soil_kind": "garden"
   },
   "100": {
     "species": "Clématite",
@@ -5038,7 +5137,8 @@
     "foliage": "deciduous",
     "height": "climber",
     "vegType": "",
-    "latin": "Clematis"
+    "latin": "Clematis",
+    "soil_kind": "garden"
   },
   "101": {
     "species": "Glycine",
@@ -5089,7 +5189,8 @@
     "foliage": "deciduous",
     "height": "climber",
     "vegType": "",
-    "latin": "Wisteria sinensis"
+    "latin": "Wisteria sinensis",
+    "soil_kind": "garden"
   },
   "102": {
     "species": "Chèvrefeuille",
@@ -5137,7 +5238,8 @@
     "foliage": "semiEvergreen",
     "height": "climber",
     "vegType": "",
-    "latin": "Lonicera periclymenum"
+    "latin": "Lonicera periclymenum",
+    "soil_kind": "rich"
   },
   "103": {
     "species": "Jasmin étoilé",
@@ -5190,7 +5292,8 @@
     "foliage": "evergreen",
     "height": "climber",
     "vegType": "",
-    "latin": "Trachelospermum jasminoides"
+    "latin": "Trachelospermum jasminoides",
+    "soil_kind": "rich"
   },
   "104": {
     "species": "Lierre",
@@ -5241,7 +5344,8 @@
     "foliage": "evergreen",
     "height": "climber",
     "vegType": "",
-    "latin": "Hedera helix"
+    "latin": "Hedera helix",
+    "soil_kind": "garden"
   },
   "105": {
     "species": "Olivier",
@@ -5294,7 +5398,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Olea europaea"
+    "latin": "Olea europaea",
+    "soil_kind": "citrus"
   },
   "106": {
     "species": "Erable du Japon",
@@ -5346,7 +5451,8 @@
       "Érable du Japon",
       "Érable japonais"
     ],
-    "latin": "Acer palmatum"
+    "latin": "Acer palmatum",
+    "soil_kind": "acid"
   },
   "107": {
     "species": "Palmier",
@@ -5398,7 +5504,8 @@
       "Palmier de Chine",
       "Trachycarpus"
     ],
-    "latin": "Trachycarpus fortunei"
+    "latin": "Trachycarpus fortunei",
+    "soil_kind": "garden"
   },
   "108": {
     "species": "Citronnier",
@@ -5463,7 +5570,8 @@
       "Agrume",
       "Citrus"
     ],
-    "latin": "Citrus limon"
+    "latin": "Citrus limon",
+    "soil_kind": "citrus"
   },
   "109": {
     "species": "Mimosa",
@@ -5511,7 +5619,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Acacia dealbata"
+    "latin": "Acacia dealbata",
+    "soil_kind": "acid"
   },
   "110": {
     "species": "Pommier",
@@ -5568,7 +5677,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Malus domestica"
+    "latin": "Malus domestica",
+    "soil_kind": "rich"
   },
   "111": {
     "species": "Poirier",
@@ -5628,7 +5738,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Pyrus communis"
+    "latin": "Pyrus communis",
+    "soil_kind": "rich"
   },
   "112": {
     "species": "Cerisier",
@@ -5684,7 +5795,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Prunus avium"
+    "latin": "Prunus avium",
+    "soil_kind": "garden"
   },
   "113": {
     "species": "Prunier",
@@ -5739,7 +5851,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Prunus domestica"
+    "latin": "Prunus domestica",
+    "soil_kind": "rich"
   },
   "114": {
     "species": "Pêcher",
@@ -5798,7 +5911,8 @@
       "Brugnonier",
       "Nectarinier"
     ],
-    "latin": "Prunus persica"
+    "latin": "Prunus persica",
+    "soil_kind": "garden"
   },
   "115": {
     "species": "Abricotier",
@@ -5855,7 +5969,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Prunus armeniaca"
+    "latin": "Prunus armeniaca",
+    "soil_kind": "light"
   },
   "116": {
     "species": "Figuier",
@@ -5903,7 +6018,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Ficus carica"
+    "latin": "Ficus carica",
+    "soil_kind": "garden"
   },
   "117": {
     "species": "Noisetier",
@@ -5960,7 +6076,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "fruitTree",
-    "latin": "Corylus avellana"
+    "latin": "Corylus avellana",
+    "soil_kind": "garden"
   },
   "118": {
     "species": "Noyer",
@@ -6010,7 +6127,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Juglans regia"
+    "latin": "Juglans regia",
+    "soil_kind": "garden"
   },
   "119": {
     "species": "Vigne",
@@ -6066,7 +6184,8 @@
     "synonyms": [
       "Raisin"
     ],
-    "latin": "Vitis vinifera"
+    "latin": "Vitis vinifera",
+    "soil_kind": "light"
   },
   "120": {
     "species": "Kiwi",
@@ -6118,7 +6237,8 @@
     "foliage": "deciduous",
     "height": "climber",
     "vegType": "fruitTree",
-    "latin": "Actinidia deliciosa"
+    "latin": "Actinidia deliciosa",
+    "soil_kind": "garden"
   },
   "121": {
     "species": "Oranger",
@@ -6173,7 +6293,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Citrus sinensis"
+    "latin": "Citrus sinensis",
+    "soil_kind": "citrus"
   },
   "122": {
     "species": "Mandarinier",
@@ -6227,7 +6348,8 @@
     "height": "tree",
     "vegType": "fruitTree",
     "synonyms": [],
-    "latin": "Citrus reticulata"
+    "latin": "Citrus reticulata",
+    "soil_kind": "citrus"
   },
   "123": {
     "species": "Kumquat",
@@ -6280,7 +6402,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Citrus japonica"
+    "latin": "Citrus japonica",
+    "soil_kind": "citrus"
   },
   "124": {
     "species": "Catalpa",
@@ -6327,7 +6450,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Catalpa bignonioides"
+    "latin": "Catalpa bignonioides",
+    "soil_kind": "garden"
   },
   "125": {
     "species": "Hêtre",
@@ -6374,7 +6498,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Fagus sylvatica"
+    "latin": "Fagus sylvatica",
+    "soil_kind": "garden"
   },
   "126": {
     "species": "Frêne",
@@ -6420,7 +6545,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Fraxinus excelsior"
+    "latin": "Fraxinus excelsior",
+    "soil_kind": "rich"
   },
   "127": {
     "species": "Erable",
@@ -6473,7 +6599,8 @@
     "synonyms": [
       "Érable"
     ],
-    "latin": "Acer"
+    "latin": "Acer",
+    "soil_kind": "rich"
   },
   "128": {
     "species": "Tilleul",
@@ -6522,7 +6649,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Tilia cordata"
+    "latin": "Tilia cordata",
+    "soil_kind": "rich"
   },
   "129": {
     "species": "Millepertuis",
@@ -6576,7 +6704,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Hypericum"
+    "latin": "Hypericum",
+    "soil_kind": "rich"
   },
   "130": {
     "species": "Bambou",
@@ -6626,7 +6755,8 @@
     "synonyms": [
       "Phyllostachys"
     ],
-    "latin": "Phyllostachys"
+    "latin": "Phyllostachys",
+    "soil_kind": "rich"
   },
   "131": {
     "species": "Rhododendron",
@@ -6676,7 +6806,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Rhododendron"
+    "latin": "Rhododendron",
+    "soil_kind": "acid"
   },
   "132": {
     "species": "Mahonia",
@@ -6731,7 +6862,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Mahonia aquifolium"
+    "latin": "Mahonia aquifolium",
+    "soil_kind": "rich"
   },
   "133": {
     "species": "Jasmin d'hiver",
@@ -6778,7 +6910,8 @@
     "foliage": "deciduous",
     "height": "climber",
     "vegType": "",
-    "latin": "Jasminum nudiflorum"
+    "latin": "Jasminum nudiflorum",
+    "soil_kind": "garden"
   },
   "134": {
     "species": "Arbre à papier",
@@ -6827,7 +6960,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Edgeworthia chrysantha"
+    "latin": "Edgeworthia chrysantha",
+    "soil_kind": "rich"
   },
   "135": {
     "species": "Myrte commune",
@@ -6877,7 +7011,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Myrtus communis"
+    "latin": "Myrtus communis",
+    "soil_kind": "citrus"
   },
   "136": {
     "species": "Agapanthe",
@@ -6922,7 +7057,8 @@
     "foliage": "semiEvergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Agapanthus"
+    "latin": "Agapanthus",
+    "soil_kind": "citrus"
   },
   "137": {
     "species": "Bambou sacré",
@@ -6972,7 +7108,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Nandina domestica"
+    "latin": "Nandina domestica",
+    "soil_kind": "garden"
   },
   "138": {
     "species": "Camélia Japonais",
@@ -7023,7 +7160,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Camellia japonica"
+    "latin": "Camellia japonica",
+    "soil_kind": "acid"
   },
   "139": {
     "species": "Ciste des corbières",
@@ -7075,7 +7213,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Cistus × purpureus"
+    "latin": "Cistus × purpureus",
+    "soil_kind": "light"
   },
   "140": {
     "species": "Céanothe",
@@ -7127,7 +7266,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Ceanothus"
+    "latin": "Ceanothus",
+    "soil_kind": "light"
   },
   "141": {
     "species": "Gaura",
@@ -7182,7 +7322,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Gaura lindheimeri"
+    "latin": "Gaura lindheimeri",
+    "soil_kind": "light"
   },
   "142": {
     "species": "Fleur de Lys",
@@ -7236,7 +7377,8 @@
       "Lis",
       "Lys"
     ],
-    "latin": "Lilium"
+    "latin": "Lilium",
+    "soil_kind": "rich"
   },
   "143": {
     "species": "Saule Pleureur",
@@ -7284,7 +7426,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Salix babylonica"
+    "latin": "Salix babylonica",
+    "soil_kind": "rich"
   },
   "144": {
     "species": "Bouleau",
@@ -7333,7 +7476,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Betula pendula"
+    "latin": "Betula pendula",
+    "soil_kind": "rich"
   },
   "145": {
     "species": "Chêne",
@@ -7383,7 +7527,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Quercus robur"
+    "latin": "Quercus robur",
+    "soil_kind": "garden"
   },
   "146": {
     "species": "Pin",
@@ -7430,7 +7575,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Pinus"
+    "latin": "Pinus",
+    "soil_kind": "garden"
   },
   "147": {
     "species": "Sapin",
@@ -7472,7 +7618,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Abies"
+    "latin": "Abies",
+    "soil_kind": "garden"
   },
   "148": {
     "species": "Ginkgo Biloba",
@@ -7522,7 +7669,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Ginkgo biloba"
+    "latin": "Ginkgo biloba",
+    "soil_kind": "garden"
   },
   "149": {
     "species": "Magnolia",
@@ -7571,7 +7719,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Magnolia"
+    "latin": "Magnolia",
+    "soil_kind": "acid"
   },
   "150": {
     "species": "Yucca gloriosa",
@@ -7611,7 +7760,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Yucca gloriosa"
+    "latin": "Yucca gloriosa",
+    "soil_kind": "light"
   },
   "151": {
     "species": "Passiflore",
@@ -7664,7 +7814,8 @@
     "foliage": "semiEvergreen",
     "height": "climber",
     "vegType": "",
-    "latin": "Passiflora caerulea"
+    "latin": "Passiflora caerulea",
+    "soil_kind": "garden"
   },
   "152": {
     "species": "Bignone",
@@ -7718,7 +7869,8 @@
     "foliage": "deciduous",
     "height": "climber",
     "vegType": "",
-    "latin": "Campsis radicans"
+    "latin": "Campsis radicans",
+    "soil_kind": "rich"
   },
   "153": {
     "species": "Rosier Grimpant",
@@ -7774,7 +7926,8 @@
     "foliage": "deciduous",
     "height": "climber",
     "vegType": "",
-    "latin": "Rosa"
+    "latin": "Rosa",
+    "soil_kind": "garden"
   },
   "154": {
     "species": "Rosier Buisson",
@@ -7833,7 +7986,8 @@
       "Rose",
       "Rosier"
     ],
-    "latin": "Rosa"
+    "latin": "Rosa",
+    "soil_kind": "garden"
   },
   "155": {
     "species": "Iris",
@@ -7879,7 +8033,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Iris germanica"
+    "latin": "Iris germanica",
+    "soil_kind": "light"
   },
   "156": {
     "species": "Glaïeul",
@@ -7926,7 +8081,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Gladiolus"
+    "latin": "Gladiolus",
+    "soil_kind": "garden"
   },
   "157": {
     "species": "Muguet",
@@ -7971,7 +8127,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Convallaria majalis"
+    "latin": "Convallaria majalis",
+    "soil_kind": "rich"
   },
   "158": {
     "species": "Primevère",
@@ -8032,7 +8189,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Primula vulgaris"
+    "latin": "Primula vulgaris",
+    "soil_kind": "flowering"
   },
   "159": {
     "species": "Pensée",
@@ -8094,7 +8252,8 @@
     "synonyms": [
       "Violette"
     ],
-    "latin": "Viola × wittrockiana"
+    "latin": "Viola × wittrockiana",
+    "soil_kind": "flowering"
   },
   "160": {
     "species": "Anémone",
@@ -8141,7 +8300,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Anemone"
+    "latin": "Anemone",
+    "soil_kind": "rich"
   },
   "161": {
     "species": "Renoncule",
@@ -8188,7 +8348,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Ranunculus asiaticus"
+    "latin": "Ranunculus asiaticus",
+    "soil_kind": "garden"
   },
   "162": {
     "species": "Capucine",
@@ -8243,7 +8404,8 @@
     "foliage": "deciduous",
     "height": "climber",
     "vegType": "leaf",
-    "latin": "Tropaeolum majus"
+    "latin": "Tropaeolum majus",
+    "soil_kind": "light"
   },
   "163": {
     "species": "Coquelicot",
@@ -8295,7 +8457,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Papaver rhoeas"
+    "latin": "Papaver rhoeas",
+    "soil_kind": "light"
   },
   "164": {
     "species": "Bleuet",
@@ -8347,7 +8510,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Centaurea cyanus"
+    "latin": "Centaurea cyanus",
+    "soil_kind": "light"
   },
   "165": {
     "species": "Zinnia",
@@ -8395,7 +8559,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Zinnia elegans"
+    "latin": "Zinnia elegans",
+    "soil_kind": "flowering"
   },
   "166": {
     "species": "Ananas",
@@ -8437,7 +8602,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "fruit",
-    "latin": "Ananas comosus"
+    "latin": "Ananas comosus",
+    "soil_kind": "orchid"
   },
   "167": {
     "species": "Avocatier",
@@ -8488,13 +8654,14 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Persea americana"
+    "latin": "Persea americana",
+    "soil_kind": "citrus"
   },
   "168": {
     "species": "Manguier",
     "category": "outdoor",
     "light": "direct",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "humidity": "medium",
     "temperature": "frostTender",
     "toxicity": "none",
@@ -8539,7 +8706,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Mangifera indica"
+    "latin": "Mangifera indica",
+    "soil_kind": "citrus"
   },
   "169": {
     "species": "Bananier",
@@ -8585,7 +8753,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Musa"
+    "latin": "Musa",
+    "soil_kind": "garden"
   },
   "170": {
     "species": "Fuchsia",
@@ -8640,7 +8809,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Fuchsia"
+    "latin": "Fuchsia",
+    "soil_kind": "flowering"
   },
   "171": {
     "species": "Begonia",
@@ -8690,7 +8860,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Begonia"
+    "latin": "Begonia",
+    "soil_kind": "flowering"
   },
   "172": {
     "species": "Impatiens",
@@ -8742,7 +8913,8 @@
     "synonyms": [
       "Impatience"
     ],
-    "latin": "Impatiens walleriana"
+    "latin": "Impatiens walleriana",
+    "soil_kind": "flowering"
   },
   "173": {
     "species": "Bruyère",
@@ -8795,7 +8967,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Calluna vulgaris"
+    "latin": "Calluna vulgaris",
+    "soil_kind": "acid"
   },
   "174": {
     "species": "Chrysanthème",
@@ -8851,7 +9024,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Chrysanthemum × morifolium"
+    "latin": "Chrysanthemum × morifolium",
+    "soil_kind": "flowering"
   },
   "175": {
     "species": "Aster",
@@ -8904,7 +9078,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Aster"
+    "latin": "Aster",
+    "soil_kind": "garden"
   },
   "176": {
     "species": "Aubriète",
@@ -8951,7 +9126,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Aubrieta"
+    "latin": "Aubrieta",
+    "soil_kind": "light"
   },
   "177": {
     "species": "Campanule",
@@ -9003,7 +9179,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Campanula"
+    "latin": "Campanula",
+    "soil_kind": "garden"
   },
   "178": {
     "species": "Digitale",
@@ -9055,7 +9232,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Digitalis purpurea"
+    "latin": "Digitalis purpurea",
+    "soil_kind": "rich"
   },
   "179": {
     "species": "Lupinus",
@@ -9107,7 +9285,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Lupinus polyphyllus"
+    "latin": "Lupinus polyphyllus",
+    "soil_kind": "light"
   },
   "180": {
     "species": "Delphinium",
@@ -9160,7 +9339,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Delphinium"
+    "latin": "Delphinium",
+    "soil_kind": "garden"
   },
   "181": {
     "species": "Hosta",
@@ -9205,7 +9385,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "",
-    "latin": "Hosta"
+    "latin": "Hosta",
+    "soil_kind": "rich"
   },
   "182": {
     "species": "Heuchère",
@@ -9256,7 +9437,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Heuchera"
+    "latin": "Heuchera",
+    "soil_kind": "rich"
   },
   "183": {
     "species": "Fétuque bleue",
@@ -9307,7 +9489,8 @@
     "foliage": "evergreen",
     "height": "ground",
     "vegType": "",
-    "latin": "Festuca glauca"
+    "latin": "Festuca glauca",
+    "soil_kind": "light"
   },
   "184": {
     "species": "Herbe de la pampa",
@@ -9354,7 +9537,8 @@
     "synonyms": [
       "Cortaderia"
     ],
-    "latin": "Cortaderia selloana"
+    "latin": "Cortaderia selloana",
+    "soil_kind": "garden"
   },
   "185": {
     "species": "Charme",
@@ -9403,7 +9587,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Carpinus betulus"
+    "latin": "Carpinus betulus",
+    "soil_kind": "rich"
   },
   "186": {
     "species": "Troène",
@@ -9451,7 +9636,8 @@
     "foliage": "semiEvergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Ligustrum"
+    "latin": "Ligustrum",
+    "soil_kind": "garden"
   },
   "187": {
     "species": "Cyprès de Leyland",
@@ -9498,7 +9684,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "× Cuprocyparis leylandii"
+    "latin": "× Cuprocyparis leylandii",
+    "soil_kind": "garden"
   },
   "188": {
     "species": "Cotoneaster",
@@ -9544,7 +9731,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Cotoneaster"
+    "latin": "Cotoneaster",
+    "soil_kind": "garden"
   },
   "189": {
     "species": "Pyracantha",
@@ -9591,7 +9779,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Pyracantha"
+    "latin": "Pyracantha",
+    "soil_kind": "garden"
   },
   "190": {
     "species": "Houx",
@@ -9639,7 +9828,8 @@
     "foliage": "evergreen",
     "height": "tree",
     "vegType": "",
-    "latin": "Ilex aquifolium"
+    "latin": "Ilex aquifolium",
+    "soil_kind": "acid"
   },
   "191": {
     "species": "Viorne",
@@ -9688,7 +9878,8 @@
     "foliage": "semiEvergreen",
     "height": "shrub",
     "vegType": "",
-    "latin": "Viburnum"
+    "latin": "Viburnum",
+    "soil_kind": "garden"
   },
   "192": {
     "species": "Seringat",
@@ -9735,7 +9926,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Philadelphus"
+    "latin": "Philadelphus",
+    "soil_kind": "light"
   },
   "193": {
     "species": "Weigelia",
@@ -9786,7 +9978,8 @@
     "synonyms": [
       "Weigela"
     ],
-    "latin": "Weigela"
+    "latin": "Weigela",
+    "soil_kind": "rich"
   },
   "194": {
     "species": "Spirée",
@@ -9840,7 +10033,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Spiraea"
+    "latin": "Spiraea",
+    "soil_kind": "garden"
   },
   "195": {
     "species": "Cornouiller",
@@ -9888,7 +10082,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Cornus"
+    "latin": "Cornus",
+    "soil_kind": "rich"
   },
   "196": {
     "species": "Tamaris",
@@ -9942,7 +10137,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Tamarix"
+    "latin": "Tamarix",
+    "soil_kind": "light"
   },
   "197": {
     "species": "Albizia",
@@ -9993,7 +10189,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Albizia julibrissin"
+    "latin": "Albizia julibrissin",
+    "soil_kind": "garden"
   },
   "198": {
     "species": "Marronnier",
@@ -10044,7 +10241,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Aesculus hippocastanum"
+    "latin": "Aesculus hippocastanum",
+    "soil_kind": "rich"
   },
   "199": {
     "species": "Platane",
@@ -10090,7 +10288,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Platanus × hispanica"
+    "latin": "Platanus × hispanica",
+    "soil_kind": "rich"
   },
   "200": {
     "species": "Peuplier",
@@ -10138,7 +10337,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Populus"
+    "latin": "Populus",
+    "soil_kind": "rich"
   },
   "201": {
     "species": "Groseillier",
@@ -10193,7 +10393,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "fruitTree",
-    "latin": "Ribes rubrum"
+    "latin": "Ribes rubrum",
+    "soil_kind": "rich"
   },
   "202": {
     "species": "Cassis",
@@ -10245,7 +10446,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "fruitTree",
-    "latin": "Ribes nigrum"
+    "latin": "Ribes nigrum",
+    "soil_kind": "rich"
   },
   "203": {
     "species": "Mûrier",
@@ -10299,7 +10501,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Morus"
+    "latin": "Morus",
+    "soil_kind": "rich"
   },
   "204": {
     "species": "Mûrier Platane",
@@ -10348,7 +10551,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "",
-    "latin": "Morus alba"
+    "latin": "Morus alba",
+    "soil_kind": "garden"
   },
   "205": {
     "species": "Cognassier",
@@ -10402,7 +10606,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Cydonia oblonga"
+    "latin": "Cydonia oblonga",
+    "soil_kind": "rich"
   },
   "206": {
     "species": "Kaki",
@@ -10454,7 +10659,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Diospyros kaki"
+    "latin": "Diospyros kaki",
+    "soil_kind": "garden"
   },
   "207": {
     "species": "Grenadier",
@@ -10507,7 +10713,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Punica granatum"
+    "latin": "Punica granatum",
+    "soil_kind": "citrus"
   },
   "208": {
     "species": "Feijoa",
@@ -10557,7 +10764,8 @@
     "foliage": "evergreen",
     "height": "shrub",
     "vegType": "fruit",
-    "latin": "Acca sellowiana"
+    "latin": "Acca sellowiana",
+    "soil_kind": "citrus"
   },
   "209": {
     "species": "Amandier",
@@ -10605,7 +10813,8 @@
     "foliage": "deciduous",
     "height": "tree",
     "vegType": "fruitTree",
-    "latin": "Prunus dulcis"
+    "latin": "Prunus dulcis",
+    "soil_kind": "light"
   },
   "210": {
     "species": "Oseille",
@@ -10661,7 +10870,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "leaf",
-    "latin": "Rumex acetosa"
+    "latin": "Rumex acetosa",
+    "soil_kind": "veg"
   },
   "211": {
     "species": "Céleri branche",
@@ -10719,7 +10929,8 @@
     "synonyms": [
       "Céleri"
     ],
-    "latin": "Apium graveolens"
+    "latin": "Apium graveolens",
+    "soil_kind": "veg"
   },
   "212": {
     "species": "Navet",
@@ -10769,7 +10980,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "root",
-    "latin": "Brassica rapa"
+    "latin": "Brassica rapa",
+    "soil_kind": "veg"
   },
   "213": {
     "species": "Panais",
@@ -10817,7 +11029,8 @@
     "foliage": "deciduous",
     "height": "ground",
     "vegType": "root",
-    "latin": "Pastinaca sativa"
+    "latin": "Pastinaca sativa",
+    "soil_kind": "veg"
   },
   "214": {
     "species": "Fève",
@@ -10871,7 +11084,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "fruit",
-    "latin": "Vicia faba"
+    "latin": "Vicia faba",
+    "soil_kind": "veg"
   },
   "215": {
     "species": "Topinambour",
@@ -10923,7 +11137,8 @@
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "root",
-    "latin": "Helianthus tuberosus"
+    "latin": "Helianthus tuberosus",
+    "soil_kind": "veg"
   },
   "216": {
     "category": "indoor",
@@ -10977,7 +11192,8 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "ground",
-    "latin": "Cactaceae"
+    "latin": "Cactaceae",
+    "soil_kind": "cactus"
   },
   "217": {
     "category": "indoor",
@@ -11026,7 +11242,8 @@
     "esthetic": "foliage",
     "foliage": "evergreen",
     "height": "ground",
-    "latin": "Plantes succulentes"
+    "latin": "Plantes succulentes",
+    "soil_kind": "cactus"
   },
   "218": {
     "species": "Philodendron",
@@ -11072,7 +11289,8 @@
       "Philodendron scandens",
       "Philodendron grimpant"
     ],
-    "latin": "Philodendron"
+    "latin": "Philodendron",
+    "soil_kind": "green"
   },
   "219": {
     "species": "Aglaonema",
@@ -11114,7 +11332,8 @@
     "synonyms": [
       "Aglaonéma"
     ],
-    "latin": "Aglaonema"
+    "latin": "Aglaonema",
+    "soil_kind": "green"
   },
   "220": {
     "species": "Syngonium",
@@ -11157,7 +11376,8 @@
     "height": "climber",
     "vegType": "",
     "synonyms": [],
-    "latin": "Syngonium podophyllum"
+    "latin": "Syngonium podophyllum",
+    "soil_kind": "green"
   },
   "221": {
     "species": "Aspidistra",
@@ -11199,7 +11419,8 @@
     "synonyms": [
       "Plante de fer"
     ],
-    "latin": "Aspidistra elatior"
+    "latin": "Aspidistra elatior",
+    "soil_kind": "green"
   },
   "222": {
     "species": "Hoya",
@@ -11249,7 +11470,8 @@
       "Fleur de cire",
       "Hoya carnosa"
     ],
-    "latin": "Hoya carnosa"
+    "latin": "Hoya carnosa",
+    "soil_kind": "flowering"
   },
   "223": {
     "species": "Saintpaulia",
@@ -11303,7 +11525,8 @@
       "Violette africaine",
       "Violette du Cap"
     ],
-    "latin": "Saintpaulia"
+    "latin": "Saintpaulia",
+    "soil_kind": "acid"
   },
   "224": {
     "species": "Amaryllis",
@@ -11348,7 +11571,8 @@
     "synonyms": [
       "Hippeastrum"
     ],
-    "latin": "Hippeastrum"
+    "latin": "Hippeastrum",
+    "soil_kind": "flowering"
   },
   "225": {
     "species": "Clivia",
@@ -11390,7 +11614,8 @@
     "height": "shrub",
     "vegType": "",
     "synonyms": [],
-    "latin": "Clivia miniata"
+    "latin": "Clivia miniata",
+    "soil_kind": "flowering"
   },
   "226": {
     "species": "Broméliacée",
@@ -11448,7 +11673,8 @@
       "Bromelia",
       "Broméliacées"
     ],
-    "latin": "Bromeliaceae"
+    "latin": "Bromeliaceae",
+    "soil_kind": "orchid"
   },
   "227": {
     "species": "Tillandsia",
@@ -11486,7 +11712,8 @@
     "synonyms": [
       "Fille de l'air"
     ],
-    "latin": "Tillandsia"
+    "latin": "Tillandsia",
+    "soil_kind": "none"
   },
   "228": {
     "species": "Collier de perles",
@@ -11528,7 +11755,8 @@
     "synonyms": [
       "Senecio rowleyanus"
     ],
-    "latin": "Curio rowleyanus"
+    "latin": "Curio rowleyanus",
+    "soil_kind": "cactus"
   },
   "229": {
     "species": "Ficus Ginseng",
@@ -11575,7 +11803,8 @@
       "Ficus microcarpa",
       "Bonsaï"
     ],
-    "latin": "Ficus microcarpa"
+    "latin": "Ficus microcarpa",
+    "soil_kind": "green"
   },
   "230": {
     "species": "Oxalis triangularis",
@@ -11624,7 +11853,8 @@
       "Oxalis",
       "Trèfle pourpre"
     ],
-    "latin": "Oxalis triangularis"
+    "latin": "Oxalis triangularis",
+    "soil_kind": "flowering"
   },
   "231": {
     "species": "Bougainvillier",
@@ -11679,7 +11909,8 @@
       "Bougainvillée",
       "Bougainvillea"
     ],
-    "latin": "Bougainvillea"
+    "latin": "Bougainvillea",
+    "soil_kind": "citrus"
   },
   "232": {
     "species": "Hellébore",
@@ -11733,7 +11964,8 @@
       "Rose de Noël",
       "Helleborus"
     ],
-    "latin": "Helleborus niger"
+    "latin": "Helleborus niger",
+    "soil_kind": "rich"
   },
   "233": {
     "species": "Laurier-tin",
@@ -11790,7 +12022,8 @@
     "synonyms": [
       "Viburnum tinus"
     ],
-    "latin": "Viburnum tinus"
+    "latin": "Viburnum tinus",
+    "soil_kind": "garden"
   },
   "234": {
     "species": "Fusain",
@@ -11842,7 +12075,8 @@
       "Euonymus",
       "Fusain du Japon"
     ],
-    "latin": "Euonymus japonicus"
+    "latin": "Euonymus japonicus",
+    "soil_kind": "garden"
   },
   "235": {
     "species": "Eleagnus",
@@ -11896,7 +12130,8 @@
       "Chalef",
       "Elaeagnus"
     ],
-    "latin": "Elaeagnus × ebbingei"
+    "latin": "Elaeagnus × ebbingei",
+    "soil_kind": "light"
   },
   "236": {
     "species": "Abélia",
@@ -11952,7 +12187,8 @@
     "synonyms": [
       "Abelia"
     ],
-    "latin": "Abelia × grandiflora"
+    "latin": "Abelia × grandiflora",
+    "soil_kind": "rich"
   },
   "237": {
     "species": "Lilas des Indes",
@@ -12004,7 +12240,8 @@
     "synonyms": [
       "Lagerstroemia"
     ],
-    "latin": "Lagerstroemia indica"
+    "latin": "Lagerstroemia indica",
+    "soil_kind": "rich"
   },
   "238": {
     "species": "Cerisier du Japon",
@@ -12060,7 +12297,8 @@
       "Cerisier à fleurs",
       "Sakura"
     ],
-    "latin": "Prunus serrulata"
+    "latin": "Prunus serrulata",
+    "soil_kind": "garden"
   },
   "239": {
     "species": "Arbre de Judée",
@@ -12112,7 +12350,8 @@
     "synonyms": [
       "Cercis"
     ],
-    "latin": "Cercis siliquastrum"
+    "latin": "Cercis siliquastrum",
+    "soil_kind": "light"
   },
   "240": {
     "species": "Lantana",
@@ -12164,7 +12403,8 @@
     "height": "shrub",
     "vegType": "",
     "synonyms": [],
-    "latin": "Lantana camara"
+    "latin": "Lantana camara",
+    "soil_kind": "citrus"
   },
   "241": {
     "species": "Verveine",
@@ -12218,7 +12458,8 @@
     "synonyms": [
       "Verbena"
     ],
-    "latin": "Verbena"
+    "latin": "Verbena",
+    "soil_kind": "light"
   },
   "242": {
     "species": "Gazania",
@@ -12269,7 +12510,8 @@
     "height": "ground",
     "vegType": "",
     "synonyms": [],
-    "latin": "Gazania"
+    "latin": "Gazania",
+    "soil_kind": "light"
   },
   "243": {
     "species": "Marguerite",
@@ -12330,7 +12572,8 @@
       "Argyranthemum",
       "Anthémis"
     ],
-    "latin": "Leucanthemum × superbum"
+    "latin": "Leucanthemum × superbum",
+    "soil_kind": "garden"
   },
   "244": {
     "species": "Rudbeckia",
@@ -12385,7 +12628,8 @@
     "height": "ground",
     "vegType": "",
     "synonyms": [],
-    "latin": "Rudbeckia"
+    "latin": "Rudbeckia",
+    "soil_kind": "rich"
   },
   "245": {
     "species": "Échinacée",
@@ -12443,7 +12687,8 @@
       "Echinacea",
       "Echinacée"
     ],
-    "latin": "Echinacea purpurea"
+    "latin": "Echinacea purpurea",
+    "soil_kind": "garden"
   },
   "246": {
     "species": "Hémérocalle",
@@ -12498,7 +12743,8 @@
       "Hemerocallis",
       "Lis d'un jour"
     ],
-    "latin": "Hemerocallis"
+    "latin": "Hemerocallis",
+    "soil_kind": "garden"
   },
   "247": {
     "species": "Sauge arbustive",
@@ -12554,7 +12800,8 @@
       "Salvia",
       "Sauge ornementale"
     ],
-    "latin": "Salvia microphylla"
+    "latin": "Salvia microphylla",
+    "soil_kind": "light"
   },
   "248": {
     "species": "Souci",
@@ -12608,7 +12855,8 @@
     "synonyms": [
       "Calendula"
     ],
-    "latin": "Calendula officinalis"
+    "latin": "Calendula officinalis",
+    "soil_kind": "flowering"
   },
   "249": {
     "species": "Crocus",
@@ -12655,7 +12903,8 @@
     "height": "ground",
     "vegType": "",
     "synonyms": [],
-    "latin": "Crocus"
+    "latin": "Crocus",
+    "soil_kind": "garden"
   },
   "250": {
     "species": "Lobélia",
@@ -12710,7 +12959,8 @@
     "synonyms": [
       "Lobelia"
     ],
-    "latin": "Lobelia erinus"
+    "latin": "Lobelia erinus",
+    "soil_kind": "flowering"
   },
   "251": {
     "species": "Miscanthus",
@@ -12764,7 +13014,8 @@
       "Roseau de Chine",
       "Graminée"
     ],
-    "latin": "Miscanthus sinensis"
+    "latin": "Miscanthus sinensis",
+    "soil_kind": "rich"
   },
   "252": {
     "species": "Pervenche",
@@ -12817,7 +13068,8 @@
     "synonyms": [
       "Vinca"
     ],
-    "latin": "Vinca minor"
+    "latin": "Vinca minor",
+    "soil_kind": "garden"
   },
   "253": {
     "species": "Vigne vierge",
@@ -12868,7 +13120,8 @@
     "synonyms": [
       "Parthenocissus"
     ],
-    "latin": "Parthenocissus"
+    "latin": "Parthenocissus",
+    "soil_kind": "garden"
   },
   "254": {
     "species": "Jasmin officinal",
@@ -12923,7 +13176,8 @@
     "synonyms": [
       "Jasmin"
     ],
-    "latin": "Jasminum officinale"
+    "latin": "Jasminum officinale",
+    "soil_kind": "garden"
   },
   "255": {
     "species": "Myrtillier",
@@ -12978,7 +13232,8 @@
     "synonyms": [
       "Myrtille"
     ],
-    "latin": "Vaccinium corymbosum"
+    "latin": "Vaccinium corymbosum",
+    "soil_kind": "acid"
   },
   "256": {
     "species": "Cerisier acide",
@@ -13034,7 +13289,8 @@
       "Griottier",
       "Griotte"
     ],
-    "latin": "Prunus cerasus"
+    "latin": "Prunus cerasus",
+    "soil_kind": "garden"
   },
   "257": {
     "species": "Brocoli",
@@ -13085,7 +13341,8 @@
     "height": "shrub",
     "vegType": "leaf",
     "synonyms": [],
-    "latin": "Brassica oleracea var. italica"
+    "latin": "Brassica oleracea var. italica",
+    "soil_kind": "veg"
   },
   "258": {
     "species": "Roquette",
@@ -13134,7 +13391,8 @@
     "height": "ground",
     "vegType": "leaf",
     "synonyms": [],
-    "latin": "Eruca vesicaria"
+    "latin": "Eruca vesicaria",
+    "soil_kind": "veg"
   },
   "259": {
     "species": "Blette",
@@ -13187,7 +13445,8 @@
       "Bette",
       "Poirée"
     ],
-    "latin": "Beta vulgaris subsp. vulgaris"
+    "latin": "Beta vulgaris subsp. vulgaris",
+    "soil_kind": "veg"
   },
   "260": {
     "species": "Fenouil",
@@ -13232,7 +13491,8 @@
     "height": "ground",
     "vegType": "leaf",
     "synonyms": [],
-    "latin": "Foeniculum vulgare"
+    "latin": "Foeniculum vulgare",
+    "soil_kind": "veg"
   },
   "261": {
     "species": "Maïs",
@@ -13279,7 +13539,8 @@
     "synonyms": [
       "Maïs doux"
     ],
-    "latin": "Zea mays"
+    "latin": "Zea mays",
+    "soil_kind": "veg"
   },
   "262": {
     "species": "Patate douce",
@@ -13321,7 +13582,8 @@
     "height": "ground",
     "vegType": "root",
     "synonyms": [],
-    "latin": "Ipomoea batatas"
+    "latin": "Ipomoea batatas",
+    "soil_kind": "veg"
   },
   "263": {
     "species": "Courge spaghetti",
@@ -13366,7 +13628,8 @@
     "height": "climber",
     "vegType": "fruit",
     "synonyms": [],
-    "latin": "Cucurbita pepo"
+    "latin": "Cucurbita pepo",
+    "soil_kind": "veg"
   },
   "264": {
     "species": "Pastèque",
@@ -13413,7 +13676,8 @@
     "synonyms": [
       "Melon d'eau"
     ],
-    "latin": "Citrullus lanatus"
+    "latin": "Citrullus lanatus",
+    "soil_kind": "veg"
   },
   "265": {
     "species": "Estragon",
@@ -13462,7 +13726,8 @@
     "height": "ground",
     "vegType": "herb",
     "synonyms": [],
-    "latin": "Artemisia dracunculus"
+    "latin": "Artemisia dracunculus",
+    "soil_kind": "light"
   },
   "266": {
     "species": "Aneth",
@@ -13507,7 +13772,8 @@
     "height": "ground",
     "vegType": "herb",
     "synonyms": [],
-    "latin": "Anethum graveolens"
+    "latin": "Anethum graveolens",
+    "soil_kind": "veg"
   },
   "267": {
     "species": "Origan",
@@ -13562,7 +13828,8 @@
     "synonyms": [
       "Marjolaine"
     ],
-    "latin": "Origanum vulgare"
+    "latin": "Origanum vulgare",
+    "soil_kind": "light"
   },
   "268": {
     "species": "Mélisse",
@@ -13616,7 +13883,8 @@
     "synonyms": [
       "Citronnelle"
     ],
-    "latin": "Melissa officinalis"
+    "latin": "Melissa officinalis",
+    "soil_kind": "veg"
   },
   "269": {
     "species": "Cerfeuil",
@@ -13665,7 +13933,8 @@
     "height": "ground",
     "vegType": "herb",
     "synonyms": [],
-    "latin": "Anthriscus cerefolium"
+    "latin": "Anthriscus cerefolium",
+    "soil_kind": "veg"
   },
   "270": {
     "species": "Chicorée",
@@ -13715,7 +13984,8 @@
       "Frisée",
       "Endive"
     ],
-    "latin": "Cichorium endivia"
+    "latin": "Cichorium endivia",
+    "soil_kind": "veg"
   },
   "271": {
     "species": "Physalis",
@@ -13763,7 +14033,8 @@
       "Amour en cage",
       "Coqueret"
     ],
-    "latin": "Physalis peruviana"
+    "latin": "Physalis peruviana",
+    "soil_kind": "veg"
   },
   "272": {
     "species": "Chou-fleur",
@@ -13817,7 +14088,8 @@
     "height": "ground",
     "vegType": "leaf",
     "synonyms": [],
-    "latin": "Brassica oleracea var. botrytis"
+    "latin": "Brassica oleracea var. botrytis",
+    "soil_kind": "veg"
   },
   "273": {
     "species": "Chou de Bruxelles",
@@ -13870,7 +14142,8 @@
     "height": "ground",
     "vegType": "leaf",
     "synonyms": [],
-    "latin": "Brassica oleracea var. gemmifera"
+    "latin": "Brassica oleracea var. gemmifera",
+    "soil_kind": "veg"
   },
   "274": {
     "species": "Chou kale",
@@ -13926,7 +14199,8 @@
     "synonyms": [
       "Chou frisé"
     ],
-    "latin": "Brassica oleracea var. sabellica"
+    "latin": "Brassica oleracea var. sabellica",
+    "soil_kind": "veg"
   },
   "275": {
     "species": "Potimarron",
@@ -13981,7 +14255,8 @@
     "height": "climber",
     "vegType": "fruit",
     "synonyms": [],
-    "latin": "Cucurbita maxima"
+    "latin": "Cucurbita maxima",
+    "soil_kind": "veg"
   },
   "276": {
     "species": "Courge butternut",
@@ -14039,7 +14314,8 @@
       "Butternut",
       "Doubeurre"
     ],
-    "latin": "Cucurbita moschata"
+    "latin": "Cucurbita moschata",
+    "soil_kind": "veg"
   },
   "277": {
     "species": "Clémentinier",
@@ -14093,7 +14369,8 @@
     "height": "tree",
     "vegType": "fruitTree",
     "synonyms": [],
-    "latin": "Citrus × clementina"
+    "latin": "Citrus × clementina",
+    "soil_kind": "citrus"
   },
   "278": {
     "species": "Monstera adansonii",
@@ -14138,7 +14415,8 @@
     "synonyms": [
       "Monstera à trous"
     ],
-    "latin": "Monstera adansonii"
+    "latin": "Monstera adansonii",
+    "soil_kind": "green"
   },
   "279": {
     "species": "Dracaena fragrans",
@@ -14184,6 +14462,7 @@
       "Bois du Brésil",
       "Dracaena massangeana"
     ],
-    "latin": "Dracaena fragrans"
+    "latin": "Dracaena fragrans",
+    "soil_kind": "green"
   }
 }

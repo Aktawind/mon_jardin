@@ -38,6 +38,7 @@ class PlantSpeciesData {
   final List<int> winteringMonths;
   
   final String soilInfo;
+  final SoilKind soilKind;
   final String pruningInfo;
   final String careInfo;
   final String generalInfo;
@@ -69,6 +70,7 @@ class PlantSpeciesData {
     this.repottingMonths = const [],
     this.winteringMonths = const [],
     required this.soilInfo,
+    this.soilKind = SoilKind.garden,
     required this.pruningInfo,
     required this.careInfo,
     required this.generalInfo,
@@ -112,6 +114,7 @@ factory PlantSpeciesData.fromJson(Map<String, dynamic> json) {
       
       // Textes
       soilInfo: json['soil'] ?? '',
+      soilKind: _parseEnum(SoilKind.values, json['soil_kind'] ?? 'garden'),
       pruningInfo: json['pruning'] ?? '',
       careInfo: json['care'] ?? '',
       generalInfo: json['general'] ?? '',

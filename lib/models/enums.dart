@@ -201,3 +201,50 @@ extension TemperatureExtension on TemperatureTolerance {
     }
   }
 }
+// Type de terre à acheter ou à préparer (le détail reste dans `soil`)
+enum SoilKind { green, flowering, cactus, orchid, acid, citrus, veg, light, garden, rich, none }
+
+extension SoilKindExtension on SoilKind {
+  String get label {
+    switch (this) {
+      case SoilKind.green: return "Terreau pour plantes vertes";
+      case SoilKind.flowering: return "Terreau pour plantes fleuries";
+      case SoilKind.cactus: return "Terreau pour cactées et plantes grasses";
+      case SoilKind.orchid: return "Substrat pour orchidées (écorces)";
+      case SoilKind.acid: return "Terre de bruyère (sol acide)";
+      case SoilKind.citrus: return "Terreau pour agrumes et plantes méditerranéennes";
+      case SoilKind.veg: return "Terre de potager enrichie en compost";
+      case SoilKind.light: return "Terre légère et drainante, plutôt pauvre";
+      case SoilKind.garden: return "Terre de jardin ordinaire";
+      case SoilKind.rich: return "Terre de jardin riche et fraîche";
+      case SoilKind.none: return "Aucune terre";
+    }
+  }
+
+  /// Ce qu'on fait concrètement, en pleine terre ou en pot.
+  String get hint {
+    switch (this) {
+      case SoilKind.green: return "Un sac « plantes vertes » ; un peu de billes d'argile au fond du pot.";
+      case SoilKind.flowering: return "Un sac « plantes fleuries » ; en massif, un peu de compost à la plantation.";
+      case SoilKind.cactus: return "Un sac « cactées », ou terreau + 1/3 de sable ou de pouzzolane.";
+      case SoilKind.orchid: return "Un sac « orchidées » : des écorces, jamais de terreau classique.";
+      case SoilKind.acid: return "Un sac « terre de bruyère » ; en sol calcaire, planter dans un grand trou rempli de terre de bruyère.";
+      case SoilKind.citrus: return "Un sac « agrumes » ou « méditerranéennes » ; en pleine terre, un sol très drainant.";
+      case SoilKind.veg: return "Bêcher et ajouter du compost bien décomposé ; en pot, un terreau « potager ».";
+      case SoilKind.light: return "Ajouter du sable ou du gravier si la terre est lourde ; en pot, terreau + 1/3 de sable.";
+      case SoilKind.garden: return "La terre du jardin convient ; en pot, un terreau universel.";
+      case SoilKind.rich: return "Ajouter du compost ou du terreau à la plantation ; en pot, un terreau riche.";
+      case SoilKind.none: return "Posée ou suspendue, simplement brumisée.";
+    }
+  }
+}
+
+extension DifficultyHint on Difficulty {
+  String get hint {
+    switch (this) {
+      case Difficulty.easy: return "Pardonne les oublis, idéale pour commencer.";
+      case Difficulty.medium: return "Demande un suivi régulier (arrosage, lumière ou taille).";
+      case Difficulty.hard: return "Sensible : arrosage, lumière et humidité doivent être justes.";
+    }
+  }
+}

@@ -18,6 +18,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v3.1.3 - "Photos carrées, type de terre et difficulté"
+
+Photos carrées partout, type de terre par plante, difficulté sur la fiche de tes plantes.
+Détails : `docs/releases/v3.1.3.md`.
+
 ### v3.1.2 - "Fiches comparées avec Rustica"
 
 37 corrections de calendriers après comparaison avec les fiches Rustica.

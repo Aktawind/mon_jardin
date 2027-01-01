@@ -5,6 +5,7 @@
 * Utilise le modèle PlantSpeciesData pour structurer les données.
 */
 
+import '../common/square_photo.dart';
 import '../../services/encyclopedia_photos.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -39,7 +40,7 @@ class EncyclopediaDetailScreen extends StatelessWidget {
             slivers: [
               // La photo en grand, comme sur la fiche d'une plante
               SliverAppBar(
-                expandedHeight: 300,
+                expandedHeight: squareHeaderHeight(context),
                 pinned: true,
                 backgroundColor: context.barBg,
                 foregroundColor: Colors.white,
@@ -52,12 +53,15 @@ class EncyclopediaDetailScreen extends StatelessWidget {
                       shadows: [Shadow(color: Colors.black45, blurRadius: 10)],
                     ),
                   ),
-                  background: photo != null
-                      ? Image.file(photo.file, fit: BoxFit.cover)
-                      : Container(
-                          color: context.barBg,
-                          child: Icon(getPlantIcon(data), size: 80, color: Colors.white.withValues(alpha: 0.5)),
-                        ),
+                  background: SquarePhoto(
+                    background: context.barBg,
+                    image: photo != null
+                        ? Image.file(photo.file, fit: BoxFit.cover)
+                        : Container(
+                            color: context.barBg,
+                            child: Icon(getPlantIcon(data), size: 80, color: Colors.white.withValues(alpha: 0.5)),
+                          ),
+                  ),
                 ),
               ),
               SliverToBoxAdapter(
@@ -84,12 +88,12 @@ class EncyclopediaDetailScreen extends StatelessWidget {
                             textAlign: TextAlign.center,
                           ),
                         ),
-                      if (data.synonyms.isNotEmpty)
+                      if (_otherNames(data).isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
                           child: Center(
                             child: Text(
-                              'Aussi appelé : ${data.synonyms.join(', ')}',
+                              'Aussi appelé : ${_otherNames(data).join(', ')}',
                               style: TextStyle(fontSize: 13, color: context.muted),
                               textAlign: TextAlign.center,
                             ),
@@ -107,7 +111,7 @@ class EncyclopediaDetailScreen extends StatelessWidget {
                           children: [
                             _buildRow(Icons.category, "Catégorie", _catToString(data.category)),
                             _buildRow(Icons.loop, "Cycle de vie", _cycleToString(data.cycle)),
-                            _buildRow(Icons.signal_cellular_alt, "Difficulté", data.difficulty.label),
+                            _buildRow(Icons.signal_cellular_alt, "Difficulté", "${data.difficulty.label} — ${data.difficulty.hint}"),
                             if (data.foliage != null) _buildRow(Icons.palette, "Esthétique", data.foliage!.label),
                           ],
                         ),
@@ -127,6 +131,7 @@ class EncyclopediaDetailScreen extends StatelessWidget {
                             ), // Logique simple
                             _buildRow(Icons.science, "Engrais", _fertilizerToString(data.fertilizeFreq)),
                             _buildRow(Icons.water, "Humidité air", data.humidity.label),
+                            _buildRow(Icons.grass, "Type de terre", "${data.soilKind.label}\n${data.soilKind.hint}"),
                             _buildRow(Icons.grass, "Sol idéal", data.soilInfo),
                           ],
                         ),
@@ -215,6 +220,10 @@ class EncyclopediaDetailScreen extends StatelessWidget {
       ),
     );
   }
+
+  /// Les autres noms, sans répéter le nom latin déjà affiché.
+  static List<String> _otherNames(PlantSpeciesData data) =>
+      data.synonyms.where((n) => n.toLowerCase() != data.latin.toLowerCase()).toList();
 
   Widget _buildRow(IconData icon, String label, String value) {
     if (value.isEmpty) return const SizedBox.shrink();

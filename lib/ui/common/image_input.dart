@@ -114,8 +114,8 @@ void _showPickerOptions() {
         GestureDetector(
           onTap: _showPickerOptions, // Permet de changer la photo en cliquant dessus
           child: Container(
-            height: 250, // Un peu plus grand pour être joli
-            width: double.infinity,
+            height: 250, // Carré, comme les photos partout ailleurs
+            width: 250,
             decoration: BoxDecoration(
               border: Border.all(width: 1, color: context.muted),
               borderRadius: BorderRadius.circular(12),

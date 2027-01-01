@@ -1,4 +1,8 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mon_jardin/models/enums.dart';
 import 'package:mon_jardin/services/encyclopedia_service.dart';
 
 // Vérifie le vrai fichier de l'encyclopédie.
@@ -48,5 +52,16 @@ void main() {
     expect(e.getData('Clémentinier')?.species, 'Clémentinier');
     expect(e.getData('Monstera adansonii')?.species, 'Monstera adansonii');
     expect(e.search('Olea').map((d) => d.species), contains('Olivier'));
+  });
+
+  test('chaque fiche indique son type de terre', () async {
+    final raw = jsonDecode(File('assets/plants_data.json').readAsStringSync()) as Map<String, dynamic>;
+    final kinds = SoilKind.values.map((k) => k.name).toSet();
+    for (final v in raw.values.cast<Map<String, dynamic>>()) {
+      expect(kinds, contains(v['soil_kind']), reason: v['species'] as String);
+    }
+    await EncyclopediaService().load();
+    expect(EncyclopediaService().getData('Orchidée')!.soilKind, SoilKind.orchid);
+    expect(EncyclopediaService().getData('Calathea')!.difficulty, Difficulty.hard);
   });
 }

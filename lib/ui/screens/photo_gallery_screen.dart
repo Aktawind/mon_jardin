@@ -269,11 +269,13 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
   Widget _buildGrid(List<PlantPhoto> photos) {
     // Vignettes décodées à la taille d'affichage : beaucoup moins de mémoire
     final thumbWidth = (MediaQuery.sizeOf(context).width / 2 * MediaQuery.devicePixelRatioOf(context)).round();
+    // Vignette carrée + ligne de date (environ 40 px) sous la photo
+    final cell = (MediaQuery.sizeOf(context).width - 16 - 8) / 2;
     return GridView.builder(
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 88),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        childAspectRatio: 0.8,
+        mainAxisExtent: cell + 40 * MediaQuery.textScalerOf(context).scale(1),
         crossAxisSpacing: 8,
         mainAxisSpacing: 8,
       ),
