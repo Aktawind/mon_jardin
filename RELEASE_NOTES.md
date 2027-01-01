@@ -18,6 +18,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v3.1.2 - "Fiches comparées avec Rustica"
+
+37 corrections de calendriers après comparaison avec les fiches Rustica.
+Détails : `docs/releases/v3.1.2.md`.
+
 ### v3.1.1 - "Photos de l'encyclopédie"
 
 Grande photo en haut de la fiche, vignettes photo partout dans la liste.

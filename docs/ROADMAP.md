@@ -165,8 +165,8 @@ Sève/
 ## 3.x — Contenus
 - **Encyclopédie** — fait en 3.1 : photo par fiche (Wikipédia / Wikimedia Commons, téléchargée
   depuis le téléphone à la première ouverture, auteur et licence affichés), nom latin partout,
-  fiches séparées pour les plantes proches. **Reste** : la passe Rustica (le site doit être
-  autorisé dans l'environnement cloud).
+  fiches séparées pour les plantes proches. Passe Rustica faite en 3.1.2
+  (37 corrections de calendriers).
 - Rappel du plan initial :
   - une photo par plante (Wikimedia Commons, avec auteur et licence affichés) ;
   - nom latin pour chaque fiche ; identifiant stable entre tes plantes et l'encyclopédie ;
