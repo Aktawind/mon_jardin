@@ -18,6 +18,10 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v3.4.1 - "Fiche du canna revue"
+
+Canna vérifié avec Rustica (gélif, démarrage à l'abri, plantation en mai). Détails : `docs/releases/v3.4.1.md`.
+
 ### v3.4.0 - "Mode vacances"
 
 Arrosages calculés d'après chaque plante avec les jours exacts de passage, rappels en pause,

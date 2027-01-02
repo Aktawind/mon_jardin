@@ -14471,7 +14471,7 @@
     "light": "direct",
     "difficulty": "easy",
     "humidity": "medium",
-    "temperature": "semiHardy",
+    "temperature": "frostTender",
     "toxicity": "none",
     "cycle": "perennial",
     "water_summer": 4,
@@ -14480,7 +14480,6 @@
     "repot_freq": 24,
     "sowing_months": [],
     "planting_months": [
-      4,
       5
     ],
     "harvest_months": [],
@@ -14491,8 +14490,7 @@
       10
     ],
     "repotting_months": [
-      3,
-      4
+      3
     ],
     "pruning_months": [
       10,
@@ -14503,17 +14501,18 @@
       12,
       1,
       2,
-      3
+      3,
+      4
     ],
-    "soil": "Riche en humus et frais, mais bien drainé. Ajoutez du compost à la plantation.",
-    "pruning": "Coupez les tiges fanées au ras du sol pour faire repartir de nouvelles hampes. À l'automne, rabattez le feuillage noirci par les premières gelées à 10 cm.",
-    "care": "Arrosez généreusement en été, la terre doit rester fraîche : le canna aime l'eau. Plantez les rhizomes à 5–8 cm de profondeur après les dernières gelées. Dans les régions froides, déterrez-les après les premières gelées et conservez-les au sec et hors gel dans de la tourbe ou du sable ; ailleurs, un épais paillage suffit (jusqu'à environ −5 °C).",
-    "general": "Vivace rhizomateuse d'Amérique tropicale, au grand feuillage décoratif (vert, pourpre ou strié) et aux fleurs rouges, orange, jaunes ou roses de juillet aux gelées. Se cultive aussi en grand pot.",
+    "soil": "Riche, humifère et qui reste frais : le canna a de gros besoins en eau.",
+    "pruning": "Supprimez les fleurs fanées au fur et à mesure pour prolonger la floraison. En fin d'automne, rabattez les tiges à une dizaine de centimètres avant d'arracher les rhizomes.",
+    "care": "Faites démarrer les rhizomes à l'abri (15 à 20 °C) de février à avril, à peine enterrés dans un terreau humide, puis installez-les en pleine terre en mai, une fois les gelées passées, avec leur motte. Paillez épais dès que les pousses sortent, arrosez souvent et apportez un engrais liquide pendant la croissance. En fin d'automne, arrachez les rhizomes avec un peu de terre et gardez-les dans un local clair et sain, vers 8 à 10 °C. Divisez-les en mars en gardant au moins deux yeux par morceau. Surveillez limaces et escargots sur les jeunes feuilles.",
+    "general": "Aussi appelé balisier, vivace rhizomateuse à croissance rapide, peu résistante au froid. Grandes feuilles ovales nervurées (vertes, pourpres ou striées) et grappes de fleurs blanches, roses, rouges, orange ou jaunes de juillet à octobre. Idéal au second plan d'un massif exotique, avec bambous, crocosmias ou hédychiums.",
     "esthetic": "flowering",
     "foliage": "deciduous",
     "height": "shrub",
     "vegType": "",
-    "latin": "Canna indica",
+    "latin": "Canna",
     "soil_kind": "rich"
   }
 }
