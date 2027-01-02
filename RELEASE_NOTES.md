@@ -18,6 +18,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v3.4.0 - "Mode vacances"
+
+Arrosages calculés d'après chaque plante avec les jours exacts de passage, rappels en pause,
+« Tout remettre au vert » au retour ; canna ajouté. Détails : `docs/releases/v3.4.0.md`.
+
 ### v3.3.0 - "Docteur Plante revu"
 
 101 diagnostics, retour arrière, diagnostic depuis une plante et noté dans son journal ; date

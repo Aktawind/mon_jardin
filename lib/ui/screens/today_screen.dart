@@ -15,6 +15,7 @@ import '../../services/notification_service.dart';
 import '../../services/photo_storage.dart';
 import '../common/main_drawer.dart';
 import '../common/task_done.dart';
+import '../common/holiday_banner.dart';
 import '../../models/calendar_task.dart';
 import 'plant_detail_screen.dart';
 
@@ -30,6 +31,7 @@ class _TodayScreenState extends State<TodayScreen> with SyncReload {
   void onSyncData() => _load();
 
   DailyDigest? _digest;
+  final _banner = GlobalKey<HolidayBannerState>();
 
   @override
   void initState() {
@@ -40,6 +42,7 @@ class _TodayScreenState extends State<TodayScreen> with SyncReload {
   Future<void> _load() async {
     final digest = await NotificationService().digestFor(DateTime.now(), full: true);
     if (mounted) setState(() => _digest = digest);
+    _banner.currentState?.reload();
   }
 
   Future<void> _water(Plant plant) async {
@@ -83,6 +86,7 @@ class _TodayScreenState extends State<TodayScreen> with SyncReload {
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
+        HolidayBanner(key: _banner, onChanged: _load),
         const SizedBox(height: 120),
         Icon(Icons.spa, size: 64, color: context.tint(Colors.green)),
         const SizedBox(height: 16),
@@ -100,6 +104,7 @@ class _TodayScreenState extends State<TodayScreen> with SyncReload {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.only(bottom: 24),
       children: [
+        HolidayBanner(key: _banner, onChanged: _load),
         if (digest.water.isNotEmpty) ...[
           _section(Icons.water_drop, Colors.blue, "Arroser"),
           for (final entry in digest.water)

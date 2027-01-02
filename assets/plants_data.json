@@ -14464,5 +14464,56 @@
     ],
     "latin": "Dracaena fragrans",
     "soil_kind": "green"
+  },
+  "280": {
+    "species": "Canna",
+    "category": "outdoor",
+    "light": "direct",
+    "difficulty": "easy",
+    "humidity": "medium",
+    "temperature": "semiHardy",
+    "toxicity": "none",
+    "cycle": "perennial",
+    "water_summer": 4,
+    "water_winter": 0,
+    "fertilize_freq": 15,
+    "repot_freq": 24,
+    "sowing_months": [],
+    "planting_months": [
+      4,
+      5
+    ],
+    "harvest_months": [],
+    "flowering_months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "repotting_months": [
+      3,
+      4
+    ],
+    "pruning_months": [
+      10,
+      11
+    ],
+    "wintering_months": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "soil": "Riche en humus et frais, mais bien drainé. Ajoutez du compost à la plantation.",
+    "pruning": "Coupez les tiges fanées au ras du sol pour faire repartir de nouvelles hampes. À l'automne, rabattez le feuillage noirci par les premières gelées à 10 cm.",
+    "care": "Arrosez généreusement en été, la terre doit rester fraîche : le canna aime l'eau. Plantez les rhizomes à 5–8 cm de profondeur après les dernières gelées. Dans les régions froides, déterrez-les après les premières gelées et conservez-les au sec et hors gel dans de la tourbe ou du sable ; ailleurs, un épais paillage suffit (jusqu'à environ −5 °C).",
+    "general": "Vivace rhizomateuse d'Amérique tropicale, au grand feuillage décoratif (vert, pourpre ou strié) et aux fleurs rouges, orange, jaunes ou roses de juillet aux gelées. Se cultive aussi en grand pot.",
+    "esthetic": "flowering",
+    "foliage": "deciduous",
+    "height": "shrub",
+    "vegType": "",
+    "latin": "Canna indica",
+    "soil_kind": "rich"
   }
 }

@@ -18,7 +18,7 @@ numéro de correctif (`2.1.1`, `2.1.2`…).
 | [2.9](#29--fiches-revues) | Fiches revues, prochaines dates | Publiée |
 | [3.0](#30--synchronisation-google-drive) | Synchronisation Google Drive | Publiée |
 | 3.1 | Encyclopédie : photos, noms latins, fiches séparées ; correctif synchro | Publiée |
-| [3.x](#3x--contenus) | Encyclopédie, Docteur, Vacances, Guide d'achat | À faire |
+| [3.x](#3x--contenus) | Encyclopédie, Docteur, Vacances, Guide d'achat | Publiée (3.2 à 3.4) |
 
 ---
 
@@ -178,6 +178,6 @@ Sève/
     clémentinier… Les vrais synonymes (même plante, autre nom) restent de simples autres noms.
 - **Docteur Plante** : fait en 3.3 (101 diagnostics, retour arrière, lancé depuis une plante et
   noté dans son journal).
-- **Mode vacances** : logique d'arrosage corrigée et basée sur tes fréquences, notifications en
-  pause pendant l'absence, « tout remettre au vert » au retour.
+- **Mode vacances** : fait en 3.4 (jours de passage d'après les fréquences, rappels en pause,
+  « Tout remettre au vert » au retour).
 - **Guide d'achat** : revu en 3.2 (arbres fruitiers, débutant et hiver au potager, critères cachés, lumière tamisée, toxicité stricte).

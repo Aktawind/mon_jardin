@@ -4,6 +4,7 @@
 * Le tri choisi est mémorisé ; les filtres sont propres à chaque onglet.
 */
 
+import '../common/holiday_banner.dart';
 import '../common/sync_widgets.dart';
 import '../../services/sync/sync_controller.dart';
 import 'package:flutter/material.dart';
@@ -101,17 +102,25 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> with SingleTickerProvid
           ],
         ),
       ),
-      body: TabBarView(
-        controller: _tabController,
+      body: Column(
         children: [
-          for (final location in _locations)
-            _PlantList(
-              key: ValueKey("${location}_$_refreshTrigger"),
-              location: location,
-              sort: _sort,
-              filter: _filters[location]!,
-              onFilterChanged: (f) => setState(() => _filters[location] = f),
+          // Vacances : dates, pause des rappels, « Tout remettre au vert » au retour
+          HolidayBanner(onChanged: () => setState(() => _refreshTrigger++)),
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                for (final location in _locations)
+                  _PlantList(
+                    key: ValueKey("${location}_$_refreshTrigger"),
+                    location: location,
+                    sort: _sort,
+                    filter: _filters[location]!,
+                    onFilterChanged: (f) => setState(() => _filters[location] = f),
+                  ),
+              ],
             ),
+          ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(

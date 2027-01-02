@@ -57,7 +57,7 @@ class PdfService {
             ),
 
             // LISTE SPECIFIQUE
-            ...grouped.entries.map((entry) {
+            ...grouped.entries.where((e) => e.value.any((i) => i.preparation.isNotEmpty)).map((entry) {
               return pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
@@ -102,7 +102,7 @@ class PdfService {
       pdf.addPage(
         pw.MultiPage(
           pageFormat: PdfPageFormat.a4,
-          header: (context) => _buildHeader(dateRange, "Consignes d'Arrosage", fontBold),
+          header: (context) => _buildHeader(dateRange, "Consignes pendant l'absence", fontBold),
           footer: (context) => _buildFooter(context, font),
           build: (context) => [
             pw.SizedBox(height: 20),
@@ -110,7 +110,7 @@ class PdfService {
               padding: const pw.EdgeInsets.all(10),
               decoration: pw.BoxDecoration(color: PdfColors.orange50, borderRadius: pw.BorderRadius.circular(8)),
               child: pw.Text(
-                "Merci de prendre soin de mes plantes ! 🌱\nVoici les consignes pièce par pièce.",
+                "Merci de prendre soin de mes plantes !\n${_visits(adviceList)}",
                 style: pw.TextStyle(font: font, fontSize: 12),
               ),
             ),
@@ -132,15 +132,13 @@ class PdfService {
                       0: const pw.FlexColumnWidth(1), // Plante
                       1: const pw.FlexColumnWidth(2), // Consigne
                     },
-                    children: entry.value.map((item) {
-                      if (item.instruction.isEmpty) return pw.TableRow(children: []);
-
-                      // Alerte rouge si "NE PAS ARROSER"
-                      final isDanger = item.instruction.contains("NE PAS") || item.instruction.contains("Interdit");
+                    children: entry.value.where((i) => i.instruction.isNotEmpty).map((item) {
+                      // Plantes à arroser : en couleur
+                      final isDanger = item.needsVisit;
                       
                       return pw.TableRow(
                         decoration: pw.BoxDecoration(
-                          color: isDanger ? PdfColors.red50 : null,
+                          color: isDanger ? PdfColors.blue50 : null,
                         ),
                         children: [
                           pw.Padding(
@@ -153,7 +151,7 @@ class PdfService {
                               item.instruction, 
                               style: pw.TextStyle(
                                 font: font, 
-                                color: isDanger ? PdfColors.red900 : PdfColors.black
+                                color: isDanger ? PdfColors.blue900 : PdfColors.black
                               )
                             ),
                           ),
@@ -176,6 +174,14 @@ class PdfService {
     );
   }
 
+  /// « Jours de passage : les 12, 16 et 20 août. »
+  static String _visits(List<HolidayAdvice> list) {
+    final days = {for (final a in list) ...a.waterDates}.toList()..sort();
+    return days.isEmpty
+        ? "Aucun arrosage nécessaire pendant l'absence."
+        : "Jours de passage : ${HolidayService.datesText(days)}.";
+  }
+
   // --- WIDGETS REUTILISABLES ---
 
   pw.Widget _buildHeader(String dateRange, String title, pw.Font fontBold) {
@@ -188,7 +194,7 @@ class PdfService {
           pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text("Sève 🌿", style: pw.TextStyle(fontSize: 10, color: PdfColors.green)),
+              pw.Text("Sève", style: pw.TextStyle(fontSize: 10, color: PdfColors.green)),
               pw.Text(title, style: pw.TextStyle(fontSize: 20, font: fontBold)),
             ],
           ),

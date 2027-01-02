@@ -76,4 +76,40 @@ void main() {
 
     await tester.runAsync(() => DatabaseService().close());
   });
+
+  testWidgets('Retour de vacances : « Tout remettre au vert » note les arrosages en retard', (tester) async {
+    final today = DateTime.now();
+    SharedPreferences.setMockInitialValues({
+      'holiday_start': DateTime(today.year, today.month, today.day - 12).toIso8601String(),
+      'holiday_end': DateTime(today.year, today.month, today.day).toIso8601String(),
+    });
+    EncyclopediaService().setDataForTest([]);
+    await tester.runAsync(() async {
+      PhotoStorage.initWith(Directory.systemTemp.createTempSync('seve_ui').path);
+      final path = p.join(await getDatabasesPath(), 'mon_jardin.db');
+      await DatabaseService().close().catchError((_) {});
+      if (File(path).existsSync()) File(path).deleteSync();
+      final db = DatabaseService();
+      await db.insertPlant(plant('Monstera', 12));
+      await db.insertPlant(plant('Calathea', 9));
+      await db.insertPlant(plant('Ficus', 1));
+    });
+
+    await tester.pumpWidget(const MaterialApp(home: TodayScreen()));
+    await settle(tester);
+
+    expect(find.text('Bon retour ! 🌿'), findsOneWidget);
+    expect(find.textContaining('2 plantes attendent'), findsOneWidget);
+    await tester.tap(find.text('Tout remettre au vert'));
+    for (var i = 0; i < 30 && find.text('Calathea').evaluate().isNotEmpty; i++) {
+      await settle(tester);
+    }
+    expect(find.text('Bon retour ! 🌿'), findsNothing);
+    expect(find.text('Calathea'), findsNothing);
+    expect(find.text('Monstera'), findsNothing);
+    expect(find.text("Rien à faire aujourd'hui 🌿"), findsOneWidget);
+    expect(await tester.runAsync(() async => (await SharedPreferences.getInstance()).getString('holiday_end')), isNull);
+
+    await tester.runAsync(() => DatabaseService().close());
+  });
 }

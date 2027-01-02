@@ -37,4 +37,37 @@ class PreferencesService {
     await prefs.setInt(keyNotifHour, time.hour);
     await prefs.setInt(keyNotifMinute, time.minute);
   }
+
+  // --- MODE VACANCES ---
+  // Dates de départ et de retour : les rappels sont en pause entre les deux
+  // (le jour du retour, ils reprennent).
+  static const String keyHolidayStart = 'holiday_start';
+  static const String keyHolidayEnd = 'holiday_end';
+
+  Future<DateTimeRange?> getHoliday() async {
+    final prefs = await SharedPreferences.getInstance();
+    final start = DateTime.tryParse(prefs.getString(keyHolidayStart) ?? '');
+    final end = DateTime.tryParse(prefs.getString(keyHolidayEnd) ?? '');
+    if (start == null || end == null || end.isBefore(start)) return null;
+    return DateTimeRange(start: start, end: end);
+  }
+
+  Future<void> setHoliday(DateTimeRange? range) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (range == null) {
+      await prefs.remove(keyHolidayStart);
+      await prefs.remove(keyHolidayEnd);
+    } else {
+      String day(DateTime d) => DateTime(d.year, d.month, d.day).toIso8601String();
+      await prefs.setString(keyHolidayStart, day(range.start));
+      await prefs.setString(keyHolidayEnd, day(range.end));
+    }
+  }
+}
+
+/// Le jour [day] tombe-t-il pendant l'absence (du départ inclus au retour exclu) ?
+bool isAway(DateTimeRange? holiday, DateTime day) {
+  if (holiday == null) return false;
+  final d = DateTime(day.year, day.month, day.day);
+  return !d.isBefore(holiday.start) && d.isBefore(holiday.end);
 }

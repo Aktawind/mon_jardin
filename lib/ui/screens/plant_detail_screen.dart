@@ -265,11 +265,11 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
           const SizedBox(height: 6),
           Row(
             children: [
-              Icon(Icons.local_florist, size: 16, color: context.tint(Colors.pink)),
+              Icon(Icons.local_florist, size: 16, color: context.accent(Colors.pink)),
               const SizedBox(width: 4),
               Flexible(
                 child: Text(_flowering(data)!,
-                    style: TextStyle(fontSize: 15, color: context.tint(Colors.pink), fontWeight: FontWeight.w600)),
+                    style: TextStyle(fontSize: 15, color: context.accent(Colors.pink), fontWeight: FontWeight.w600)),
               ),
             ],
           ),

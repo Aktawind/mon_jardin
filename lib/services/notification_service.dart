@@ -137,6 +137,7 @@ class NotificationService {
     final fertilizer = await prefs.getBool(PreferencesService.keyNotifyFertilizer);
     final repot = await prefs.getBool(PreferencesService.keyNotifyRepot);
     final time = await prefs.getNotificationTime();
+    final holiday = await prefs.getHoliday();
     final plants = await DatabaseService().getPlants();
     final lastDone = await DatabaseService().getLastEventDates();
 
@@ -146,6 +147,7 @@ class NotificationService {
       final day = DateTime(now.year, now.month, now.day + i);
       final at = tz.TZDateTime(tz.local, day.year, day.month, day.day, time.hour, time.minute);
       if (!at.isAfter(now)) continue; // Heure du jour déjà passée
+      if (isAway(holiday, day)) continue; // En vacances : rappels en pause
 
       final digest = buildDigest(plants, day, water: water, fertilizer: fertilizer, repot: repot, lastDone: lastDone);
       if (digest.isEmpty) continue;
