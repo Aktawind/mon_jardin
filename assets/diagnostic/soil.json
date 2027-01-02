@@ -1,0 +1,99 @@
+{
+  "nodes": {
+    "start": {
+      "question": "Qu'observez-vous sur la terre ou le pot ?",
+      "choices": [
+        {
+          "label": "Moisissure blanche ou duvet sur la terre",
+          "target_node": "soil_mold"
+        },
+        {
+          "label": "Croûte blanche sur la terre ou le pot",
+          "target_node": "soil_crust"
+        },
+        {
+          "label": "Petites mouches noires qui volent autour",
+          "target_node": "pests_fungus_gnats",
+          "target_file": "pests"
+        },
+        {
+          "label": "Petites bêtes blanches qui sautent",
+          "target_node": "soil_springtails"
+        },
+        {
+          "label": "L'eau ressort aussitôt, la terre reste sèche",
+          "target_node": "soil_hydrophobic"
+        },
+        {
+          "label": "La terre reste mouillée pendant des jours",
+          "target_node": "soil_wet_check"
+        },
+        {
+          "label": "Des champignons poussent dans le pot",
+          "target_node": "soil_mushrooms"
+        },
+        {
+          "label": "Une odeur de pourri",
+          "target_node": "rot_root_advice",
+          "target_file": "growth"
+        }
+      ]
+    },
+    "soil_mold": {
+      "type": "solution",
+      "title": "Moisissure sur la terre",
+      "severity": "low",
+      "description": "Un duvet blanc en surface est un champignon sans danger pour la plante, signe d'une terre qui reste trop humide et d'un air confiné.",
+      "advice": "Grattez le dessus de la terre et remplacez-le. Arrosez moins souvent, laissez sécher la surface, et aérez la pièce."
+    },
+    "soil_crust": {
+      "type": "solution",
+      "title": "Croûte de calcaire ou d'engrais",
+      "severity": "low",
+      "description": "Les sels du calcaire ou de l'engrais remontent et forment une croûte blanche. À la longue, ils brûlent les pointes des feuilles.",
+      "advice": "Grattez la croûte et remplacez le dessus de la terre. Rincez la terre à grande eau une fois, et arrosez à l'eau de pluie ou à l'eau reposée."
+    },
+    "soil_springtails": {
+      "type": "solution",
+      "title": "Collemboles",
+      "severity": "low",
+      "description": "Ces minuscules bêtes blanches qui sautent mangent les débris et les moisissures du terreau. Elles sont inoffensives pour la plante.",
+      "advice": "Rien à traiter. Elles diminuent d'elles-mêmes si vous laissez sécher le dessus de la terre entre deux arrosages."
+    },
+    "soil_hydrophobic": {
+      "type": "solution",
+      "title": "Motte desséchée",
+      "severity": "medium",
+      "description": "Un terreau très sec se rétracte et repousse l'eau : elle file le long du pot sans mouiller les racines.",
+      "advice": "Plongez le pot dans une bassine d'eau 20 à 30 minutes, jusqu'à ce que les bulles cessent, puis laissez égoutter. Ensuite, n'attendez plus que la terre soit entièrement sèche."
+    },
+    "soil_wet_check": {
+      "question": "Le pot est-il percé, sans eau qui stagne dans la soucoupe ou le cache-pot ?",
+      "choices": [
+        {
+          "label": "Non, l'eau stagne",
+          "target_node": "rot_drainage_advice",
+          "target_file": "growth"
+        },
+        {
+          "label": "Oui, mais la terre reste mouillée",
+          "target_node": "soil_too_wet"
+        }
+      ]
+    },
+    "soil_too_wet": {
+      "type": "solution",
+      "title": "Trop d'eau pour la saison",
+      "severity": "medium",
+      "description": "En hiver, ou dans un pot trop grand pour la plante, la terre sèche très lentement et les racines risquent de pourrir.",
+      "advice": "Espacez les arrosages : n'arrosez que quand la terre est sèche sur 2 ou 3 cm. Au printemps, rempotez si le pot est bien trop grand, dans un terreau plus drainant."
+    },
+    "soil_mushrooms": {
+      "type": "solution",
+      "title": "Champignons dans le pot",
+      "severity": "low",
+      "description": "Des spores apportées par le terreau germent quand il fait chaud et humide. Ils n'abîment pas la plante, mais certains sont toxiques.",
+      "advice": "Retirez-les (avec la couche de terre du dessus), surtout s'il y a des enfants ou des animaux. Arrosez un peu moins."
+    }
+  }
+}

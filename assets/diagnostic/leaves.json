@@ -3,373 +3,714 @@
     "start": {
       "question": "Quel est le symptôme principal ?",
       "choices": [
-        {"label": "Feuilles Jaunes", "target_node": "yellow"},
-        {"label": "Taches Brunes/Noires", "target_node": "spots"},
-        {"label": "Feuilles Molles / Flétries", "target_node": "soft"},
-        {"label": "Feuilles Recroquevillées / Crispées", "target_node": "curled"},
-        {"label": "Feuilles Sèches / Bords brûlés", "target_node": "dry_edges"},
-        {"label": "Feuilles Pâles ou Blanches", "target_node": "pale_white"},
-        {"label": "Feuilles Tordues / Déformées", "target_node": "twisted_deformed"}
+        {
+          "label": "Feuilles jaunes",
+          "target_node": "yellow"
+        },
+        {
+          "label": "Taches brunes ou noires",
+          "target_node": "spots"
+        },
+        {
+          "label": "Feuilles molles, qui pendent",
+          "target_node": "soft"
+        },
+        {
+          "label": "Feuilles enroulées ou recroquevillées",
+          "target_node": "curled"
+        },
+        {
+          "label": "Pointes ou bords secs et bruns",
+          "target_node": "dry_edges"
+        },
+        {
+          "label": "Feuilles pâles, décolorées ou argentées",
+          "target_node": "pale_white"
+        },
+        {
+          "label": "Feuilles déformées ou boursouflées",
+          "target_node": "twisted_deformed"
+        },
+        {
+          "label": "Feuilles collantes ou couvertes de noir",
+          "target_node": "sticky"
+        },
+        {
+          "label": "Trous, galeries ou feuilles mangées",
+          "target_node": "holes"
+        },
+        {
+          "label": "Feuilles qui tombent",
+          "target_node": "growth_drop",
+          "target_file": "growth"
+        }
       ]
     },
-
     "yellow": {
       "question": "Où se situe le jaunissement ?",
       "choices": [
-        {"label": "Feuilles du bas uniquement", "target_node": "yellow_bottom_check"},
-        {"label": "Toute la plante + terre humide", "target_node": "yellow_water"},
-        {"label": "Jeunes pousses pâles (Nervures vertes)", "target_node": "chlorosis_iron"},
-        {"label": "Jaunissement entre les nervures (en 'V')", "target_node": "chlorosis_magnesium"}
+        {
+          "label": "Seulement les feuilles du bas (les plus vieilles)",
+          "target_node": "yellow_bottom_check"
+        },
+        {
+          "label": "Toute la plante, et la terre reste humide",
+          "target_node": "yellow_water"
+        },
+        {
+          "label": "Toute la plante, et la terre est sèche",
+          "target_node": "yellow_dry"
+        },
+        {
+          "label": "Jeunes feuilles jaunes, nervures restées vertes",
+          "target_node": "chlorosis_iron"
+        },
+        {
+          "label": "Vieilles feuilles jaunes entre les nervures",
+          "target_node": "chlorosis_magnesium"
+        },
+        {
+          "label": "En automne, sur une plante d'extérieur",
+          "target_node": "yellow_autumn"
+        }
       ]
     },
-
     "yellow_bottom_check": {
-      "question": "Les feuilles du bas tombent-elles d'elles-mêmes ?",
+      "question": "Les feuilles du bas tombent-elles d'elles-mêmes, pendant que de nouvelles pousses apparaissent ?",
       "choices": [
-        {"label": "Oui, il y a de nouvelles pousses", "target_node": "yellow_bottom_natural"},
-        {"label": "Non, elles restent", "target_node": "yellow_nitrogen_advice"}
+        {
+          "label": "Oui, la plante fait de nouvelles feuilles",
+          "target_node": "yellow_bottom_natural"
+        },
+        {
+          "label": "Non, elle ne pousse plus et jaunit par le bas",
+          "target_node": "yellow_nitrogen_advice"
+        }
       ]
     },
-
     "yellow_bottom_natural": {
       "type": "solution",
-      "title": "Vieillissement Naturel / Choc léger",
-      "description": "Les feuilles les plus anciennes meurent. C'est le cycle de la vie.",
-      "advice": "Coupez les feuilles. Si la plante pousse bien, c'est normal.",
-      "severity": "low"
+      "title": "Vieillissement naturel",
+      "severity": "low",
+      "description": "Les feuilles les plus anciennes finissent par mourir : la plante les remplace par de nouvelles.",
+      "advice": "Retirez les feuilles jaunes quand elles se détachent facilement. Si la plante pousse bien, il n'y a rien d'autre à faire."
     },
-
     "yellow_nitrogen_advice": {
-      "question": "La plante est-elle bien exposée à la lumière (au moins 4h par jour) ?",
+      "question": "La plante reçoit-elle assez de lumière (au moins 4 heures de jour vif) ?",
       "choices": [
-        {"label": "Non, elle est plutôt à l'ombre", "target_node": "yellow_light_advice"},
-        {"label": "Oui, elle est bien éclairée", "target_node": "yellow_nitrogen_cause"}
+        {
+          "label": "Non, elle est plutôt à l'ombre",
+          "target_node": "yellow_light_advice"
+        },
+        {
+          "label": "Oui, elle est bien éclairée",
+          "target_node": "yellow_nitrogen_cause"
+        }
       ]
     },
-
     "yellow_nitrogen_cause": {
       "type": "solution",
-      "title": "Carence en Azote (N)",
-      "description": "La plante déplace l'Azote des vieilles feuilles vers les nouvelles.",
-      "advice": "Ajoutez un engrais riche en azote. Rempotez si le substrat est épuisé.",
-      "severity": "medium"
+      "title": "Carence en azote",
+      "severity": "medium",
+      "description": "Quand il manque d'azote, la plante le reprend dans ses vieilles feuilles pour nourrir les jeunes : le bas jaunit.",
+      "advice": "En saison de croissance, apportez un engrais pour plantes vertes (riche en azote) en suivant la dose. Si la terre n'a pas été changée depuis plus de deux ans, rempotez au printemps."
     },
-
     "yellow_light_advice": {
       "type": "solution",
-      "title": "Manque de Lumière",
-      "description": "Sans assez de lumière, la plante ne peut maintenir ses feuilles.",
-      "advice": "Déplacez la plante près d'une fenêtre (lumière indirecte) ou utilisez une lampe de croissance.",
-      "severity": "medium"
+      "title": "Manque de lumière",
+      "severity": "medium",
+      "description": "Sans assez de lumière, la plante ne peut pas garder toutes ses feuilles et sacrifie les plus vieilles.",
+      "advice": "Rapprochez-la d'une fenêtre (lumière vive sans soleil brûlant pour les plantes d'intérieur) ou ajoutez une lampe horticole en hiver."
     },
-
     "yellow_water": {
       "type": "solution",
-      "title": "Excès d'eau (Asphyxie)",
-      "description": "Les racines étouffent et pourrissent. C'est grave.",
-      "advice": "Stoppez l'arrosage. Videz la soucoupe. Rempotez dans un substrat sec si ça sent le moisi (coupez les racines noires).",
-      "severity": "high"
+      "title": "Excès d'eau",
+      "severity": "high",
+      "description": "Dans une terre toujours mouillée, les racines manquent d'air et commencent à pourrir.",
+      "advice": "Arrêtez d'arroser et videz la soucoupe. Laissez sécher la terre sur plusieurs centimètres avant le prochain arrosage. Si la terre sent le moisi, dépotez : coupez les racines noires et molles et rempotez dans un terreau sec, dans un pot percé."
     },
-
+    "yellow_dry": {
+      "type": "solution",
+      "title": "Manque d'eau prolongé",
+      "severity": "medium",
+      "description": "Une plante trop souvent à sec jaunit puis perd ses feuilles pour économiser l'eau.",
+      "advice": "Arrosez copieusement, par trempage si la motte est dure (pot dans une bassine d'eau 20 minutes). Ensuite, arrosez dès que le dessus de la terre est sec, sans attendre que la plante fane."
+    },
     "chlorosis_iron": {
       "type": "solution",
-      "title": "Carence en Fer (Fe)",
-      "description": "Surtout sur les jeunes pousses. Souvent dû à un sol trop calcaire.",
-      "advice": "Utilisez un engrais chélaté de Fer. Arrosez avec de l'eau non calcaire.",
-      "severity": "medium"
+      "title": "Carence en fer (chlorose)",
+      "severity": "medium",
+      "description": "Les jeunes feuilles jaunissent mais leurs nervures restent vertes. C'est fréquent en sol ou avec une eau calcaire, surtout pour les plantes de terre de bruyère et les agrumes.",
+      "advice": "Apportez du fer chélaté (effet en quelques semaines). Arrosez à l'eau de pluie plutôt qu'à l'eau du robinet calcaire. Pour les plantes de sol acide, utilisez de la terre de bruyère."
     },
-
     "chlorosis_magnesium": {
       "type": "solution",
-      "title": "Carence en Magnésium (Mg)",
-      "description": "Le jaunissement commence souvent par les bords ou entre les nervures des vieilles feuilles.",
-      "advice": "Appliquez du sel d'Epsom (sulfate de magnésium) dilué dans l'eau.",
-      "severity": "medium"
+      "title": "Carence en magnésium",
+      "severity": "medium",
+      "description": "Le jaune apparaît entre les nervures des feuilles les plus âgées, parfois avec des teintes rouges ou violacées.",
+      "advice": "Apportez un engrais contenant du magnésium, ou une cuillère à soupe de sel d'Epsom (sulfate de magnésium) dans 5 litres d'eau, une fois par mois en saison."
     },
-
+    "yellow_autumn": {
+      "type": "solution",
+      "title": "Feuillage d'automne",
+      "severity": "low",
+      "description": "À l'automne, les plantes à feuillage caduc vident leurs feuilles avant de les laisser tomber.",
+      "advice": "C'est normal. Ramassez les feuilles si la plante a été malade (les spores y passent l'hiver), sinon laissez-les en paillage."
+    },
     "spots": {
-      "question": "Comment décririez-vous ces tâches ?",
+      "question": "Comment sont ces taches ?",
       "choices": [
-        {"label": "Tâches petites et nombreuses, bord noir", "target_node": "spots_fungal_check"},
-        {"label": "Grandes zones brunes", "target_node": "spots_sunburn_check"},
-        {"label": "Tâches en périphérie, au bord des feuilles", "target_node": "spots_chemical"}
+        {
+          "label": "Petites et nombreuses, souvent entourées de jaune",
+          "target_node": "spots_fungal_check"
+        },
+        {
+          "label": "Brunes et s'étendent vite par temps humide (tomate, pomme de terre)",
+          "target_node": "tomato_blight",
+          "target_file": "diseases"
+        },
+        {
+          "label": "Noires aux bords frangés, sur un rosier",
+          "target_node": "rose_blackspot",
+          "target_file": "diseases"
+        },
+        {
+          "label": "Grandes zones brunes ou décolorées",
+          "target_node": "spots_sunburn_check"
+        },
+        {
+          "label": "Translucides puis noires, après un coup de froid",
+          "target_node": "spots_cold"
+        },
+        {
+          "label": "Surtout sur les pointes et les bords",
+          "target_node": "dry_edges"
+        }
       ]
     },
-
     "spots_fungal_check": {
-      "question": "Voyez-vous des filaments, de la poudre ou des cercles concentriques sur/sous la feuille ?",
+      "question": "Voyez-vous un duvet, une poudre ou des cercles concentriques sur ou sous la feuille ?",
       "choices": [
-        {"label": "Oui, présence d'un duvet ou de cercles", "target_node": "spots_fungal_advice"},
-        {"label": "Non, ce sont juste des tâches séchées/brûlées", "target_node": "spots_irrigation_check"}
+        {
+          "label": "Oui, duvet, poudre ou cercles",
+          "target_node": "spots_fungal_advice"
+        },
+        {
+          "label": "Non, ce sont des taches sèches",
+          "target_node": "spots_irrigation_check"
+        }
       ]
     },
-
     "spots_fungal_advice": {
       "type": "solution",
-      "title": "Maladie Fongique (Taches, Rouille, Mildiou)",
-      "description": "Les champignons prolifèrent souvent en milieu humide (air ou feuillage mouillé).",
-      "advice": "Retirez les feuilles infectées. Améliorez l'aération et stoppez l'arrosage direct du feuillage. Traitez avec un fongicide naturel (soufre ou cuivre).",
-      "severity": "high"
+      "title": "Maladie des taches (champignon)",
+      "severity": "high",
+      "description": "Un champignon se développe grâce à l'humidité : feuillage mouillé, air confiné, plantes serrées.",
+      "advice": "Retirez et jetez les feuilles atteintes (pas au compost). Arrosez au pied, le matin, sans mouiller le feuillage, et aérez. En cas de forte attaque, traitez au soufre (hors forte chaleur) ou à la bouillie bordelaise, en respectant les doses."
     },
-
     "spots_irrigation_check": {
-      "question": "Avez-vous tendance à mouiller les feuilles pendant l'arrosage ?",
+      "question": "Mouillez-vous souvent les feuilles en arrosant ?",
       "choices": [
-        {"label": "Oui, j'arrose souvent le feuillage", "target_node": "spots_irrigation_solution"},
-        {"label": "Non, l'arrosage se fait au pied", "target_node": "spots_minor_damage"}
+        {
+          "label": "Oui, l'eau tombe sur le feuillage",
+          "target_node": "spots_irrigation_solution"
+        },
+        {
+          "label": "Non, j'arrose au pied",
+          "target_node": "spots_minor_damage"
+        }
       ]
     },
-
     "spots_irrigation_solution": {
       "type": "solution",
-      "title": "Arrosage direct des feuilles (Brûlure/Champignon)",
-      "description": "L'eau sur le feuillage agit comme une loupe au soleil (brûlure) ou favorise les maladies.",
-      "advice": "Arrosez uniquement au pied de la plante et améliorez la circulation de l'air.",
-      "severity": "low"
+      "title": "Feuillage mouillé",
+      "severity": "low",
+      "description": "Les gouttes restées sur les feuilles favorisent les maladies et, en plein soleil, peuvent marquer le feuillage.",
+      "advice": "Arrosez au pied, de préférence le matin, et laissez de l'air entre les plantes."
     },
-
     "spots_minor_damage": {
       "type": "solution",
-      "title": "Dommage Physique Mineur",
-      "description": "Les taches sont localisées et ne s'étendent pas. Souvent, une simple blessure ou une goutte qui a séché.",
-      "advice": "Surveillez que les taches ne s'étendent pas. Si la croissance est bonne, ne faites rien.",
-      "severity": "low"
+      "title": "Dommage mineur",
+      "severity": "low",
+      "description": "Des taches isolées qui ne s'étendent pas viennent souvent d'un choc, d'une griffure ou d'une goutte séchée.",
+      "advice": "Surveillez : si les taches ne progressent pas et que la plante pousse, il n'y a rien à faire. Coupez la feuille si elle vous gêne."
     },
-    
     "spots_sunburn_check": {
-      "question": "La plante a-t-elle été récemment déplacée de l'ombre au soleil direct ?",
+      "question": "La plante a-t-elle été mise récemment au soleil direct (sortie au jardin, derrière une vitre) ?",
       "choices": [
-        {"label": "Oui, changement brusque d'exposition", "target_node": "spots_sunburn_advice"},
-        {"label": "Non, pas de changement d'exposition", "target_node": "spots_chemical"} 
+        {
+          "label": "Oui",
+          "target_node": "spots_sunburn_advice"
+        },
+        {
+          "label": "Non",
+          "target_node": "spots_large_water"
+        }
       ]
     },
-
     "spots_sunburn_advice": {
       "type": "solution",
-      "title": "Coup de Soleil",
-      "description": "Le tissu foliaire a été brûlé par une exposition soudaine ou intense. Les dégâts sont permanents.",
-      "advice": "Retirez les feuilles très atteintes. Déplacez la plante à un endroit où la transition vers le soleil est graduelle. N'arrosez pas les feuilles en plein soleil.",
-      "severity": "medium"
+      "title": "Coup de soleil",
+      "severity": "medium",
+      "description": "Les feuilles habituées à l'ombre brûlent au soleil direct, surtout derrière une vitre. Les taches restent.",
+      "advice": "Remettez la plante à mi-ombre, puis habituez-la au soleil progressivement (quelques heures le matin d'abord). Coupez les feuilles trop abîmées."
     },
-    
+    "spots_large_water": {
+      "question": "La terre reste-t-elle détrempée plusieurs jours après l'arrosage ?",
+      "choices": [
+        {
+          "label": "Oui",
+          "target_node": "rot_root_advice",
+          "target_file": "growth"
+        },
+        {
+          "label": "Non",
+          "target_node": "spots_large_fert"
+        }
+      ]
+    },
+    "spots_large_fert": {
+      "question": "Avez-vous mis de l'engrais récemment, ou plus que la dose ?",
+      "choices": [
+        {
+          "label": "Oui",
+          "target_node": "spots_chemical"
+        },
+        {
+          "label": "Non",
+          "target_node": "spots_fungal_advice"
+        }
+      ]
+    },
     "spots_chemical": {
       "type": "solution",
-      "title": "Brûlure Chimique (Engrais Excessif)",
-      "description": "Trop d'engrais, ou l'engrais a touché directement le feuillage. Les sels minéraux ont brûlé le tissu.",
-      "advice": "Rincez le substrat abondamment à l'eau claire pour éliminer l'excès de sel (lessivage). Cessez la fertilisation pendant 1 mois.",
-      "severity": "medium"
+      "title": "Brûlure par l'engrais",
+      "severity": "medium",
+      "description": "Trop d'engrais, ou de l'engrais sur une terre sèche, brûle les racines puis les feuilles.",
+      "advice": "Rincez la terre à grande eau pour évacuer l'excès (laissez couler plusieurs minutes dans l'évier). Plus d'engrais pendant un mois, puis reprenez à la dose indiquée, toujours sur une terre déjà humide."
     },
-
+    "spots_cold": {
+      "type": "solution",
+      "title": "Dégâts de froid",
+      "severity": "medium",
+      "description": "Le gel, une vitre glacée ou un courant d'air froid font éclater les cellules : les feuilles deviennent translucides puis noircissent.",
+      "advice": "Éloignez la plante de la vitre et des courants d'air, ou rentrez-la. Attendez le redémarrage pour couper les parties noircies : elles protègent le reste en attendant."
+    },
     "soft": {
-      "question": "Quel est l'état de la terre ?",
+      "question": "Comment est la terre ?",
       "choices": [
-        {"label": "Sec", "target_node": "soft_dry"},
-        {"label": "Très humide voire détrempé", "target_node": "soft_wet"},
-        {"label": "Normalement humide", "target_node": "soft_temp_check"}
+        {
+          "label": "Sèche",
+          "target_node": "soft_dry"
+        },
+        {
+          "label": "Détrempée",
+          "target_node": "soft_wet"
+        },
+        {
+          "label": "Normalement humide",
+          "target_node": "soft_temp_check"
+        }
       ]
     },
-
     "soft_dry": {
       "type": "solution",
-      "title": "Manque d'Eau Sévère (Déshydratation)",
-      "description": "La plante ne trouve plus d'eau pour maintenir la pression de sève (turgidité).",
-      "advice": "Arrosez abondamment (par immersion si le sol est très sec) jusqu'à ce que l'eau s'écoule. Les plantes devraient se redresser en quelques heures.",
-      "severity": "high"
+      "title": "Manque d'eau",
+      "severity": "high",
+      "description": "La plante n'a plus assez d'eau pour tenir ses feuilles et ses tiges droites.",
+      "advice": "Arrosez abondamment, par trempage si la motte est sèche et dure. Elle doit se redresser en quelques heures. Ensuite, surveillez la terre plus souvent."
     },
-
     "soft_wet": {
       "type": "solution",
-      "title": "Excès d'Eau (Pourriture des Racines)",
-      "description": "Les racines pourries ne peuvent plus absorber l'eau, même en présence d'humidité. Le flétrissement est un signe d'asphyxie des racines. ",
-      "advice": "Stoppez l'arrosage. Videz la soucoupe. Si le flétrissement persiste, il faut rempoter dans un sol sec et couper les racines noires/molles.",
-      "severity": "high"
+      "title": "Racines asphyxiées (excès d'eau)",
+      "severity": "high",
+      "description": "Des racines abîmées par l'excès d'eau n'absorbent plus rien : la plante fane alors que la terre est mouillée.",
+      "advice": "Arrêtez d'arroser et videz la soucoupe. Si rien ne change en quelques jours, dépotez : coupez les racines noires et molles et rempotez dans un terreau sec, dans un pot percé."
     },
-
     "soft_temp_check": {
-      "question": "La température a-t-elle changé drastiquement récemment (forte chaleur ou froid extrême) ?",
+      "question": "A-t-elle eu très chaud ou très froid récemment ?",
       "choices": [
-        {"label": "Oui, forte chaleur ou exposition au gel", "target_node": "soft_temp_shock"},
-        {"label": "Non, température stable et normale", "target_node": "soft_wet"}
+        {
+          "label": "Oui, forte chaleur ou coup de froid",
+          "target_node": "soft_temp_shock"
+        },
+        {
+          "label": "Non",
+          "target_node": "soft_roots_check"
+        }
       ]
     },
-
     "soft_temp_shock": {
       "type": "solution",
-      "title": "Choc Thermique (Chaleur Extrême / Gel)",
-      "description": "Le froid endommage les cellules (gel), la chaleur excessive fait évaporer l'eau plus vite que les racines ne peuvent la fournir.",
-      "advice": "Déplacez la plante dans une zone à température stable et modérée. En cas de gel, coupez les parties noircies. En cas de chaleur, augmentez l'humidité de l'air.",
-      "severity": "medium"
+      "title": "Choc de chaleur ou de froid",
+      "severity": "medium",
+      "description": "Par forte chaleur, la plante perd plus d'eau que ses racines n'en puisent ; le froid, lui, abîme les tissus.",
+      "advice": "Mettez-la au frais et à l'ombre par forte chaleur (ou à l'abri du froid). Si elle se redresse le soir, c'est un simple coup de chaud. Coupez ensuite les parties gelées."
     },
-
-    "curled": {
-      "question": "Le recroquevillement est-il sur les jeunes pousses, ou bien les feuilles adultes ?",
+    "soft_roots_check": {
+      "question": "Si vous sortez la motte du pot, comment sont les racines ?",
       "choices": [
-        {"label": "Jeunes pousses déformées, collantes", "target_node": "curled_pests_check"},
-        {"label": "Feuilles adultes sèches et cassantes", "target_node": "curled_dehydration"},
-        {"label": "Feuilles adultes repliées vers l'intérieur", "target_node": "curled_heat_check"}
+        {
+          "label": "Brunes, molles ou qui sentent mauvais",
+          "target_node": "soft_wet"
+        },
+        {
+          "label": "Mangées, avec des larves blanches",
+          "target_node": "pests_grubs",
+          "target_file": "pests"
+        },
+        {
+          "label": "Blanches et fermes",
+          "target_node": "soft_evening"
+        }
       ]
     },
-
+    "soft_evening": {
+      "question": "Les feuilles se redressent-elles le soir ou le lendemain matin ?",
+      "choices": [
+        {
+          "label": "Oui",
+          "target_node": "soft_midday"
+        },
+        {
+          "label": "Non",
+          "target_node": "soft_collar"
+        }
+      ]
+    },
+    "soft_midday": {
+      "type": "solution",
+      "title": "Flétrissement de mi-journée",
+      "severity": "low",
+      "description": "Aux heures chaudes, certaines plantes (courges, hortensias…) laissent pendre leurs feuilles pour limiter l'évaporation.",
+      "advice": "C'est normal si elles se redressent le soir. Paillez le sol et arrosez tôt le matin ; n'arrosez pas davantage si la terre est humide."
+    },
+    "soft_collar": {
+      "type": "solution",
+      "title": "Maladie du collet ou des vaisseaux",
+      "severity": "high",
+      "description": "La base de la tige (le collet) ou les vaisseaux sont attaqués par un champignon : la sève ne monte plus.",
+      "advice": "Regardez la base de la tige : si elle est sombre et molle, voyez « Pourriture du collet ». Arrachez et jetez une plante de potager atteinte, et ne replantez pas la même famille au même endroit pendant 3 ou 4 ans."
+    },
+    "curled": {
+      "question": "Que voyez-vous ?",
+      "choices": [
+        {
+          "label": "Jeunes pousses déformées et collantes",
+          "target_node": "curled_pests_check"
+        },
+        {
+          "label": "Feuilles sèches et cassantes",
+          "target_node": "curled_dehydration"
+        },
+        {
+          "label": "Feuilles repliées vers l'intérieur",
+          "target_node": "curled_heat_check"
+        },
+        {
+          "label": "Feuilles boursouflées et rouges au printemps (pêcher, nectarinier, amandier)",
+          "target_node": "peach_leaf_curl",
+          "target_file": "diseases"
+        },
+        {
+          "label": "Feuilles qui se replient le soir (Calathea, Maranta, Oxalis)",
+          "target_node": "curled_night"
+        }
+      ]
+    },
     "curled_dehydration": {
       "type": "solution",
-      "title": "Déshydratation / Manque d'Eau",
-      "description": "La plante essaie de réduire sa surface pour minimiser l'évaporation (transpiration).",
-      "advice": "Arrosez abondamment immédiatement (par immersion si nécessaire). Vérifiez l'état du sol plus régulièrement.",
-      "severity": "medium"
+      "title": "Manque d'eau",
+      "severity": "medium",
+      "description": "La plante enroule ses feuilles pour réduire l'évaporation.",
+      "advice": "Arrosez abondamment, par trempage si besoin, puis vérifiez la terre plus souvent."
     },
-
     "curled_heat_check": {
-      "question": "La plante est-elle près d'une source de chaleur ou en courant d'air (près d'un radiateur, fenêtre) ?",
+      "question": "La plante est-elle près d'un radiateur, au soleil brûlant ou dans un courant d'air ?",
       "choices": [
-        {"label": "Oui, source de chaleur/vent à proximité", "target_node": "curled_heat"},
-        {"label": "Non, environnement stable et normal", "target_node": "curled_pests_check"}
+        {
+          "label": "Oui",
+          "target_node": "curled_heat"
+        },
+        {
+          "label": "Non",
+          "target_node": "curled_pests_check"
+        }
       ]
     },
-
     "curled_heat": {
       "type": "solution",
-      "title": "Excès de Chaleur ou Vent Sec",
-      "description": "La chaleur excessive pousse la plante à se refermer pour survivre à la forte évaporation. ",
-      "advice": "Éloignez la plante des sources de chaleur ou des courants d'air. Augmentez l'humidité ambiante autour de la plante (humidificateur, plateau de billes d'argile).",
-      "severity": "medium"
+      "title": "Chaleur ou air trop sec",
+      "severity": "medium",
+      "description": "La plante referme ses feuilles pour survivre à une forte évaporation.",
+      "advice": "Éloignez-la du radiateur, du soleil brûlant et des courants d'air. Augmentez l'humidité autour : soucoupe de billes d'argile mouillées, plantes regroupées."
     },
-
     "curled_pests_check": {
-      "question": "Voyez-vous de petits insectes, des résidus collants (miellat) ou de fines toiles sous les feuilles déformées ?",
+      "question": "Sous les feuilles déformées, voyez-vous des insectes, un dépôt collant ou de fines toiles ?",
       "choices": [
-        {"label": "Oui, présence d'insectes ou de miellat", "target_node": "curled_pests_advice"},
-        {"label": "Non, rien de visible", "target_node": "curled_water_stress"}
+        {
+          "label": "Oui, des petits insectes ou un dépôt collant",
+          "target_node": "pests_suckers_check",
+          "target_file": "pests"
+        },
+        {
+          "label": "Oui, de fines toiles",
+          "target_node": "pests_mites",
+          "target_file": "pests"
+        },
+        {
+          "label": "Non, rien de visible",
+          "target_node": "curled_water_stress"
+        }
       ]
     },
-
-    "curled_pests_advice": {
-      "type": "solution",
-      "title": "Infestation de Pucerons ou Acariens",
-      "description": "Les nuisibles suceurs de sève injectent des toxines et aspirent les nutriments, ce qui déforme les nouvelles feuilles. ",
-      "advice": "Nettoyez les zones atteintes avec de l'eau savonneuse (savon noir). Traitez avec un insecticide biologique ou introduisez des coccinelles.",
-      "severity": "high"
-    },
-    
     "curled_water_stress": {
       "type": "solution",
-      "title": "Stress Hydrique Inconnu",
-      "description": "Le recroquevillement peut aussi être un signe de sol trop compact, empêchant l'absorption de l'eau, même si le sol est humide.",
-      "advice": "Aérez légèrement la terre avec une pique en bois. Surveillez l'arrosage et assurez-vous que l'eau ne stagne jamais dans le pot.",
-      "severity": "low"
+      "title": "Arrosage irrégulier",
+      "severity": "low",
+      "description": "Des alternances de sécheresse et d'excès d'eau, ou une terre trop tassée, font pousser les feuilles de travers.",
+      "advice": "Arrosez régulièrement, dès que le dessus de la terre est sec. Si la terre est dure et tassée, rempotez au printemps dans un terreau plus léger."
     },
-
+    "curled_night": {
+      "type": "solution",
+      "title": "Mouvement naturel",
+      "severity": "low",
+      "description": "Ces plantes lèvent ou replient leurs feuilles le soir et les rouvrent le matin.",
+      "advice": "C'est normal, et même signe de bonne santé."
+    },
     "dry_edges": {
-      "question": "Le problème touche-t-il les pointes et les bords ?",
+      "question": "Que voyez-vous ?",
       "choices": [
-        {"label": "Oui, bords brûlés avec du blanc sur la terre/pot", "target_node": "dry_edges_salt"},
-        {"label": "Oui, bords bruns ou secs", "target_node": "dry_edges_humidity_check"},
-        {"label": "Sur toute la feuille, avec une mauvaise odeur", "target_node": "soft_wet"} 
+        {
+          "label": "Bords bruns et dépôt blanc sur la terre ou le pot",
+          "target_node": "dry_edges_salt"
+        },
+        {
+          "label": "Pointes brunes sur une plante tropicale",
+          "target_node": "dry_edges_humidity_check"
+        },
+        {
+          "label": "Bords secs après une période sans arrosage",
+          "target_node": "curled_dehydration"
+        },
+        {
+          "label": "Toute la feuille brunit et la terre sent mauvais",
+          "target_node": "soft_wet"
+        }
       ]
     },
-
     "dry_edges_salt": {
       "type": "solution",
-      "title": "Excès de Sels / Brûlure par Engrais",
-      "description": "L'accumulation excessive de sels minéraux et d'engrais (ou une mauvaise qualité de l'eau) concentre les toxines aux extrémités des feuilles.",
-      "advice": "Rincez abondamment le substrat ('lessivage') pendant 5 minutes. N'utilisez pas d'engrais pendant 1 mois. Utilisez de l'eau de pluie ou déminéralisée si possible.",
-      "severity": "medium"
+      "title": "Excès de sels (engrais ou calcaire)",
+      "severity": "medium",
+      "description": "Les sels de l'engrais ou du calcaire de l'eau s'accumulent et brûlent les extrémités. Les dracaenas et chlorophytums y sont très sensibles.",
+      "advice": "Rincez la terre à grande eau pendant quelques minutes. Plus d'engrais pendant un mois. Arrosez à l'eau de pluie ou à l'eau reposée. Grattez la croûte blanche et remplacez le dessus de la terre."
     },
-
     "dry_edges_humidity_check": {
-      "question": "L'air ambiant est-il très sec ou y a-t-il des courants d'air ?",
+      "question": "L'air est-il sec (chauffage, climatisation) ou y a-t-il des courants d'air ?",
       "choices": [
-        {"label": "Oui, l'air est sec ou il y a du vent", "target_node": "dry_edges_air"},
-        {"label": "Non, l'environnement est normal et stable", "target_node": "dry_edges_salt"}
+        {
+          "label": "Oui",
+          "target_node": "dry_edges_air"
+        },
+        {
+          "label": "Non",
+          "target_node": "dry_edges_salt"
+        }
       ]
     },
-
     "dry_edges_air": {
       "type": "solution",
-      "title": "Air Trop Sec ou Vent Fort et Sec",
-      "description": "L'air sec ou le vent augmente l'évaporation, que la plante ne peut compenser, brûlant les bords.",
-      "advice": "Augmentez l'humidité (humidificateur, plateau de billes d'argile). Éloignez la plante des courants d'air (chauffage ou fenêtre ouverte).",
-      "severity": "medium"
+      "title": "Air trop sec",
+      "severity": "medium",
+      "description": "L'air sec du chauffage fait sécher les pointes des plantes tropicales plus vite que les racines n'apportent l'eau.",
+      "advice": "Augmentez l'humidité : soucoupe de billes d'argile mouillées, plantes regroupées, humidificateur. Éloignez la plante du radiateur. Coupez les pointes sèches en laissant un mince liseré brun."
     },
-
     "pale_white": {
-      "question": "Le pâlissement est-il sur la feuille entière ou est-il localisé ?",
+      "question": "Comment se présente la décoloration ?",
       "choices": [
-        {"label": "Sur toute la feuille", "target_node": "pale_iron_check"},
-        {"label": "Sur certaines zones seulement", "target_node": "pale_sun_bleaching"}
+        {
+          "label": "Toute la feuille est pâle",
+          "target_node": "pale_iron_check"
+        },
+        {
+          "label": "Zones blanchies du côté du soleil",
+          "target_node": "pale_sun_bleaching"
+        },
+        {
+          "label": "Fins points clairs, aspect argenté ou plombé",
+          "target_node": "pests_stipple",
+          "target_file": "pests"
+        },
+        {
+          "label": "Une poudre blanche qui s'essuie",
+          "target_node": "powdery_mildew",
+          "target_file": "diseases"
+        }
       ]
     },
-
     "pale_iron_check": {
-      "question": "Le pâlissement concerne-t-il surtout les jeunes pousses ?",
+      "question": "Ce sont surtout les jeunes feuilles qui pâlissent ?",
       "choices": [
-        {"label": "Oui, les jeunes pousses sont touchées", "target_node": "pale_iron_advice"},
-        {"label": "Non, le pâlissement est sur toutes les feuilles", "target_node": "pale_general_nitrogen"}
+        {
+          "label": "Oui, les jeunes",
+          "target_node": "chlorosis_iron"
+        },
+        {
+          "label": "Non, toutes les feuilles",
+          "target_node": "pale_general_nitrogen"
+        }
       ]
     },
-
-    "pale_iron_advice": {
-      "type": "solution",
-      "title": "Carence Sévère en Fer (Fe)",
-      "description": "Ceci est la chlorose ferrique. Le Fer est moins disponible, souvent à cause d'un pH du sol trop élevé (calcaire). ",
-      "advice": "Utilisez un engrais à base de Fer chélaté pour une absorption rapide. Arrosez avec de l'eau non calcaire.",
-      "severity": "medium"
-    },
-
     "pale_general_nitrogen": {
       "type": "solution",
-      "title": "Carence en Azote (N) ou Lumière Insuffisante",
-      "description": "Un manque d'Azote ou de lumière peut faire pâlir uniformément toutes les feuilles de la plante.",
-      "advice": "Si la plante est à l'ombre, déplacez-la. Sinon, administrez un engrais équilibré ou riche en azote. (Voir aussi les solutions 'yellow_nitrogen_cause').",
-      "severity": "medium"
+      "title": "Manque de nourriture ou de lumière",
+      "severity": "medium",
+      "description": "Un manque d'azote ou de lumière fait pâlir toute la plante de façon uniforme.",
+      "advice": "Si elle est à l'ombre, donnez-lui plus de lumière. Sinon, reprenez un engrais équilibré en saison de croissance, ou rempotez si la terre est épuisée."
     },
-
     "pale_sun_bleaching": {
       "type": "solution",
-      "title": "Excès de Lumière / Blanchissement Solaire",
-      "description": "La plante est exposée à un soleil trop direct ou intense. Elle produit moins de chlorophylle pour se protéger.",
-      "advice": "Éloignez la plante du soleil direct ou filtrez la lumière avec un voilage. Si c'est une plante d'extérieur, créez une zone d'ombre l'après-midi.",
-      "severity": "medium"
+      "title": "Trop de soleil",
+      "severity": "medium",
+      "description": "Au soleil trop fort, les feuilles se décolorent pour se protéger.",
+      "advice": "Filtrez la lumière (voilage) ou déplacez la plante à mi-ombre. Dehors, offrez-lui de l'ombre l'après-midi."
     },
-
     "twisted_deformed": {
-      "question": "Le problème est-il accompagné d'un motif de tâches jaunes/vertes (mosaïque) ou de signes de nuisibles ?",
+      "question": "Qu'accompagne la déformation ?",
       "choices": [
-        {"label": "Torsion + toiles rouges/jaunes sous la feuille", "target_node": "twisted_mites"},
-        {"label": "Torsion + motif de mosaïque jaune sur les feuilles", "target_node": "twisted_virus"},
-        {"label": "Torsion seule (sans toiles ni mosaïque)", "target_node": "twisted_pests_check"}
+        {
+          "label": "Fines toiles, petits points jaunes",
+          "target_node": "pests_mites",
+          "target_file": "pests"
+        },
+        {
+          "label": "Une mosaïque de jaune et de vert",
+          "target_node": "twisted_virus"
+        },
+        {
+          "label": "Cloques rouges au printemps (pêcher, nectarinier)",
+          "target_node": "peach_leaf_curl",
+          "target_file": "diseases"
+        },
+        {
+          "label": "Rien de particulier",
+          "target_node": "twisted_pests_check"
+        }
       ]
     },
-
-    "twisted_mites": {
-      "type": "solution",
-      "title": "Dommages Causés par les Acariens (Tétranyques)",
-      "description": "Les acariens sucent la sève, causant des piqûres jaunes (pointillés) et une déformation. Ils laissent souvent de très fines toiles d'araignées. ",
-      "advice": "Isolez la plante immédiatement. Traitez avec un acaricide ou pulvérisez régulièrement de l'eau savonneuse (savon noir), surtout sous les feuilles. Augmentez l'humidité.",
-      "severity": "high"
-    },
-
     "twisted_virus": {
       "type": "solution",
-      "title": "Attaque Virale (Virus de la Mosaïque)",
-      "description": "Le virus ne peut être guéri et est très contagieux pour les plantes voisines (transmis souvent par les insectes).",
-      "advice": "Isolez ou détruisez la plante pour éviter la propagation aux autres cultures. Désinfectez les outils. C'est malheureusement irréversible.",
-      "severity": "high"
+      "title": "Virus (mosaïque)",
+      "severity": "high",
+      "description": "Un virus, souvent transmis par les pucerons, marbre et déforme les feuilles. Il ne se soigne pas et peut passer aux plantes voisines.",
+      "advice": "Isolez ou arrachez la plante (pas au compost). Désinfectez vos outils à l'alcool. Luttez contre les pucerons, qui le transmettent."
     },
-
     "twisted_pests_check": {
-      "question": "Avez-vous vérifié la présence d'autres petits parasites sur les jeunes pousses ?",
+      "question": "En regardant de près les jeunes pousses, voyez-vous de petits insectes ?",
       "choices": [
-        {"label": "Oui, présence de nuisibles visibles", "target_node": "curled_pests_advice"},
-        {"label": "Non, je ne vois rien", "target_node": "twisted_other_causes"}
+        {
+          "label": "Oui",
+          "target_node": "pests_suckers_check",
+          "target_file": "pests"
+        },
+        {
+          "label": "Non",
+          "target_node": "twisted_other_causes"
+        }
       ]
     },
-    
     "twisted_other_causes": {
       "type": "solution",
-      "title": "Causes Environnementales / Défaut de Croissance",
-      "description": "La déformation peut être due à une toxicité (surdosage d'hormones/pesticides) ou une anomalie génétique passagère.",
-      "advice": "Rincez le substrat (lessivage) pour éliminer les résidus chimiques. Coupez la feuille déformée et surveillez la prochaine pousse.",
-      "severity": "low"
+      "title": "Accident de croissance",
+      "severity": "low",
+      "description": "Une déformation peut venir d'un désherbant ou d'un produit qui a volé jusqu'à la plante, d'un coup de froid sur les jeunes pousses, ou d'une simple anomalie passagère.",
+      "advice": "Coupez les feuilles déformées et regardez si les suivantes sont normales. N'utilisez pas de désherbant à proximité."
+    },
+    "sticky": {
+      "question": "Qu'observez-vous ?",
+      "choices": [
+        {
+          "label": "Les feuilles collent, elles sont brillantes",
+          "target_node": "sticky_source"
+        },
+        {
+          "label": "Une couche noire comme de la suie",
+          "target_node": "sooty_mold",
+          "target_file": "diseases"
+        }
+      ]
+    },
+    "sticky_source": {
+      "question": "Ce dépôt sucré (le miellat) vient d'insectes. Lesquels voyez-vous sous les feuilles ?",
+      "choices": [
+        {
+          "label": "Colonies vertes, noires ou roses",
+          "target_node": "pests_aphids",
+          "target_file": "pests"
+        },
+        {
+          "label": "Amas blancs cotonneux",
+          "target_node": "pests_mealybugs",
+          "target_file": "pests"
+        },
+        {
+          "label": "Petites bosses brunes collées",
+          "target_node": "pests_scale",
+          "target_file": "pests"
+        },
+        {
+          "label": "Petites mouches blanches qui s'envolent",
+          "target_node": "pests_whitefly",
+          "target_file": "pests"
+        },
+        {
+          "label": "Rien, ce sont des gouttelettes sur les fleurs ou les feuilles",
+          "target_node": "sticky_nectar"
+        }
+      ]
+    },
+    "sticky_nectar": {
+      "type": "solution",
+      "title": "Nectar ou sève",
+      "severity": "low",
+      "description": "Certaines plantes (hoya, ficus, clérodendron…) produisent des gouttelettes sucrées sans aucun insecte.",
+      "advice": "Rien à traiter : essuyez les feuilles à l'éponge humide si besoin."
+    },
+    "holes": {
+      "question": "À quoi ressemblent les dégâts ?",
+      "choices": [
+        {
+          "label": "Galeries claires et sinueuses dans la feuille",
+          "target_node": "pests_leafminer",
+          "target_file": "pests"
+        },
+        {
+          "label": "Une multitude de petits trous ronds (radis, choux, roquette)",
+          "target_node": "pests_fleabeetle",
+          "target_file": "pests"
+        },
+        {
+          "label": "Grands trous irréguliers, traces de bave",
+          "target_node": "pests_slugs",
+          "target_file": "pests"
+        },
+        {
+          "label": "Feuilles dévorées, chenilles visibles",
+          "target_node": "pests_caterpillars",
+          "target_file": "pests"
+        },
+        {
+          "label": "Buis dévoré, fils de soie entre les feuilles",
+          "target_node": "pests_box_moth",
+          "target_file": "pests"
+        },
+        {
+          "label": "Encoches en demi-lune sur les bords",
+          "target_node": "pests_weevils",
+          "target_file": "pests"
+        }
+      ]
     }
   }
 }

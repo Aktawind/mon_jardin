@@ -1,0 +1,124 @@
+{
+  "nodes": {
+    "start": {
+      "question": "À quoi cela ressemble-t-il ?",
+      "choices": [
+        {
+          "label": "Poudre blanche farineuse sur les feuilles",
+          "target_node": "powdery_mildew"
+        },
+        {
+          "label": "Taches jaunes dessus, duvet gris dessous",
+          "target_node": "downy_mildew"
+        },
+        {
+          "label": "Taches brunes qui s'étendent vite (tomate, pomme de terre)",
+          "target_node": "tomato_blight"
+        },
+        {
+          "label": "Pustules orange ou brunes sous les feuilles",
+          "target_node": "rust"
+        },
+        {
+          "label": "Taches noires aux bords frangés, sur un rosier",
+          "target_node": "rose_blackspot"
+        },
+        {
+          "label": "Feuilles cloquées et rouges au printemps (pêcher, nectarinier)",
+          "target_node": "peach_leaf_curl"
+        },
+        {
+          "label": "Taches brun olive sur feuilles et fruits de pommier ou poirier",
+          "target_node": "scab"
+        },
+        {
+          "label": "Fruits qui pourrissent avec des cercles de moisissure",
+          "target_node": "monilia"
+        },
+        {
+          "label": "Moisissure grise et duveteuse",
+          "target_node": "botrytis"
+        },
+        {
+          "label": "Couche noire comme de la suie",
+          "target_node": "sooty_mold"
+        },
+        {
+          "label": "Moisissure blanche sur la terre",
+          "target_node": "soil_mold",
+          "target_file": "soil"
+        }
+      ]
+    },
+    "powdery_mildew": {
+      "type": "solution",
+      "title": "Oïdium (le « blanc »)",
+      "severity": "medium",
+      "description": "Un champignon couvre les feuilles d'un feutrage blanc farineux. Il aime les journées chaudes et les nuits fraîches et humides, même avec un feuillage sec (courgettes, rosiers, vigne…).",
+      "advice": "Coupez les feuilles atteintes. Pulvérisez du bicarbonate de soude (une cuillère à café par litre d'eau, avec un peu de savon noir) ou du soufre (jamais au-dessus de 30 °C ni en plein soleil). Arrosez au pied et aérez."
+    },
+    "downy_mildew": {
+      "type": "solution",
+      "title": "Mildiou",
+      "severity": "high",
+      "description": "Un champignon des temps humides : taches jaunes ou huileuses sur le dessus, duvet grisâtre dessous (vigne, salades, oignons…).",
+      "advice": "Retirez les feuilles atteintes, arrosez au pied et espacez les plantes. En prévention, par temps humide, une bouillie bordelaise à dose raisonnable protège le feuillage."
+    },
+    "tomato_blight": {
+      "type": "solution",
+      "title": "Mildiou de la tomate et de la pomme de terre",
+      "severity": "high",
+      "description": "Par temps chaud et humide, de grandes taches brunes s'étendent en quelques jours sur les feuilles, les tiges noircissent et les fruits brunissent.",
+      "advice": "Coupez et jetez les parties atteintes (pas au compost). Arrosez au pied, jamais le feuillage ; paillez, espacez et abritez les tomates de la pluie. En prévention : purin de prêle ou bouillie bordelaise, rotation de 3 à 4 ans et variétés résistantes."
+    },
+    "rust": {
+      "type": "solution",
+      "title": "Rouille",
+      "severity": "medium",
+      "description": "Des pustules orange à brunes, pleines de spores, apparaissent sous les feuilles (rosiers, poireaux, haricots, menthe…).",
+      "advice": "Retirez et jetez les feuilles touchées, ramassez celles tombées à l'automne. Évitez de mouiller le feuillage. Le soufre limite la maladie."
+    },
+    "rose_blackspot": {
+      "type": "solution",
+      "title": "Maladie des taches noires du rosier",
+      "severity": "medium",
+      "description": "Des taches noires aux bords frangés apparaissent, la feuille jaunit puis tombe. Le champignon passe l'hiver dans les feuilles tombées.",
+      "advice": "Ramassez et jetez toutes les feuilles tombées, surtout en automne. Arrosez au pied, taillez pour aérer le centre. Purin de prêle en prévention ; choisissez des variétés résistantes."
+    },
+    "peach_leaf_curl": {
+      "type": "solution",
+      "title": "Cloque du pêcher",
+      "severity": "medium",
+      "description": "Au printemps, les feuilles du pêcher, du nectarinier ou de l'amandier se boursouflent et rougissent. L'infection a eu lieu au débourrement, par temps frais et humide.",
+      "advice": "Une fois visible, il est trop tard pour traiter cette année : retirez les feuilles cloquées et nourrissez l'arbre pour qu'il refasse des feuilles. L'an prochain, traitez à la bouillie bordelaise à la chute des feuilles, puis en fin d'hiver quand les bourgeons gonflent."
+    },
+    "scab": {
+      "type": "solution",
+      "title": "Tavelure",
+      "severity": "medium",
+      "description": "Des taches brun olive marquent les feuilles, et des croûtes liégeuses ou crevasses les pommes et les poires.",
+      "advice": "Ramassez les feuilles tombées à l'automne, taillez pour aérer l'arbre. En prévention, bouillie bordelaise au débourrement par temps pluvieux. Choisissez des variétés résistantes."
+    },
+    "monilia": {
+      "type": "solution",
+      "title": "Moniliose",
+      "severity": "medium",
+      "description": "Les fruits pourrissent avec des cercles de moisissure beige, puis se dessèchent sur l'arbre (fruits momifiés) où la maladie passe l'hiver.",
+      "advice": "Retirez tous les fruits pourris ou momifiés, sur l'arbre et au sol. Coupez les rameaux desséchés. Évitez de blesser les fruits et luttez contre les vers des fruits qui ouvrent la porte au champignon."
+    },
+    "botrytis": {
+      "type": "solution",
+      "title": "Pourriture grise (botrytis)",
+      "severity": "high",
+      "description": "Un duvet gris couvre fleurs, fruits ou tiges, favorisé par l'humidité et le manque d'air (fraises, tomates, vigne, plantes d'intérieur).",
+      "advice": "Retirez et jetez toutes les parties atteintes. Aérez, espacez, arrosez le matin au pied. Retirez les fleurs fanées, par où la maladie entre souvent."
+    },
+    "sooty_mold": {
+      "type": "solution",
+      "title": "Fumagine",
+      "severity": "low",
+      "description": "Un champignon noir pousse sur le miellat sucré laissé par des pucerons, cochenilles ou aleurodes. Il ne ronge pas la plante mais lui cache la lumière.",
+      "advice": "Lavez les feuilles à l'eau savonneuse, puis traitez les insectes qui produisent le miellat : sans eux, la fumagine ne revient pas."
+    }
+  }
+}

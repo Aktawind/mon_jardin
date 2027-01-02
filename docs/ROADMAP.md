@@ -176,8 +176,8 @@ Sève/
     taille) : chou-fleur, chou de Bruxelles, chou kale, potimarron/butternut (courges
     coureuses, récolte plus tôt), Monstera adansonii, Dracaena fragrans, griottier ≠ cerisier,
     clémentinier… Les vrais synonymes (même plante, autre nom) restent de simples autres noms.
-- **Docteur Plante** : corrections (taches, oïdium/mildiou), ajout mouches du terreau et thrips,
-  diagnostic lancé depuis une plante et noté dans son journal.
+- **Docteur Plante** : fait en 3.3 (101 diagnostics, retour arrière, lancé depuis une plante et
+  noté dans son journal).
 - **Mode vacances** : logique d'arrosage corrigée et basée sur tes fréquences, notifications en
   pause pendant l'absence, « tout remettre au vert » au retour.
 - **Guide d'achat** : revu en 3.2 (arbres fruitiers, débutant et hiver au potager, critères cachés, lumière tamisée, toxicité stricte).

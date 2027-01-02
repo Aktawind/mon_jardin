@@ -18,6 +18,11 @@ Ce fichier trace l'historique des évolutions de l'application Sève.
 
 ## ✅ Versions publiées
 
+### v3.3.0 - "Docteur Plante revu"
+
+101 diagnostics, retour arrière, diagnostic depuis une plante et noté dans son journal ; date
+d'arrivée modifiable, floraison près de la photo. Détails : `docs/releases/v3.3.0.md`.
+
 ### v3.2.0 - "Fiches qui défilent"
 
 Glisser d'une fiche à l'autre, photos à leur format (et à gauche sur tablette), terre en une

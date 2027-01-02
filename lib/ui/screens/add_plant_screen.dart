@@ -49,6 +49,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
   bool _trackRepotting = true;
 
   DateTime _lastWateredDate = DateTime.now();
+  DateTime _dateAdded = DateTime.now(); // Arrivée chez nous (modifiable)
   DateTime? _lastFertilizedDate = DateTime.now();
   DateTime? _lastRepottedDate = DateTime.now();
   
@@ -72,6 +73,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
       _trackFertilizer = p.trackFertilizer;
       _trackRepotting = p.trackRepotting;
       _lastWateredDate = p.lastWatered ?? DateTime.now();
+      _dateAdded = p.dateAdded;
       _lastFertilizedDate = p.lastFertilized;
       _lastRepottedDate = p.lastRepotted;
 
@@ -166,7 +168,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
         photoPath: _selectedImage,
         
         // 2. Dates
-        dateAdded: _isEditing ? widget.plantToEdit!.dateAdded : DateTime.now(),
+        dateAdded: _dateAdded,
         lastWatered: _lastWateredDate,
         lastFertilized: _lastFertilizedDate,
         lastRepotted: _lastRepottedDate,
@@ -467,6 +469,24 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
                 ),
 
                 const SizedBox(height: 24),
+                const Divider(),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.home, color: Colors.green),
+                  title: const Text("Arrivée chez nous"),
+                  subtitle: Text(DateFormat('d MMMM yyyy', 'fr_FR').format(_dateAdded)),
+                  trailing: const Icon(Icons.edit_calendar),
+                  onTap: () async {
+                    final picked = await showDatePicker(
+                      context: context,
+                      initialDate: _dateAdded.isAfter(DateTime.now()) ? DateTime.now() : _dateAdded,
+                      firstDate: DateTime(1950),
+                      lastDate: DateTime.now(),
+                      helpText: "Date d'arrivée de la plante",
+                    );
+                    if (picked != null) setState(() => _dateAdded = picked);
+                  },
+                ),
                 const Divider(),
                 Text("DERNIERS SOINS (Pour caler le cycle)", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: context.muted)),
                 

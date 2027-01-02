@@ -16,6 +16,7 @@ import '../../data/database_service.dart';
 import '../../services/notification_service.dart';
 import 'add_plant_screen.dart';
 import 'history_screen.dart';
+import 'doctor_plant_screen.dart';
 import '../common/plant_action_menu.dart';
 import '../common/plant_management_menu.dart';
 import 'photo_gallery_screen.dart';
@@ -24,6 +25,7 @@ import '../../services/encyclopedia_service.dart';
 import '../../services/task_service.dart';
 import '../../models/enums.dart';
 import '../../models/plant_species_data.dart';
+import '../../models/flowering.dart';
 import 'encyclopedia_detail_screen.dart';
 import '../../models/plant_status.dart';
 import '../common/end_of_life_sheet.dart';
@@ -226,10 +228,17 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
     final winter = _plant.seasonFrequency(winter: true);
     final winterText = winter <= 0 ? "pas d'arrosage en hiver" : "tous les $winter jours en hiver";
     final origin = _plant.waterCustom ? " (fréquence ajustée pour cette plante)" : "";
-    return "Arrosage : tous les $summer jours en été, $winterText$origin.";
+    return "Tous les $summer jours en été, $winterText$origin.";
   }
 
   // --- WIDGETS D'AFFICHAGE (Helpers) ---
+
+  /// Floraison près de la photo, pour les plantes qu'on cultive pour leurs
+  /// fleurs ou leurs fruits (pas les arbres ni les plantes vertes).
+  String? _flowering(PlantSpeciesData? data) {
+    if (data == null || data.foliage == FoliageType.foliage) return null;
+    return floweringSummary(data.floweringMonths, DateTime.now());
+  }
 
   /// Espèce et lieu : sous la photo (téléphone) ou à côté (tablette, avec le
   /// nom en grand).
@@ -252,6 +261,19 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
             Flexible(child: Text(place, style: TextStyle(fontSize: 16, color: context.muted))),
           ],
         ),
+        if (_flowering(data) != null) ...[
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Icon(Icons.local_florist, size: 16, color: context.tint(Colors.pink)),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(_flowering(data)!,
+                    style: TextStyle(fontSize: 15, color: context.tint(Colors.pink), fontWeight: FontWeight.w600)),
+              ),
+            ],
+          ),
+        ],
         if (wide) ...[
           const SizedBox(height: 12),
           Text("Chez toi depuis le ${DateFormat('d MMMM yyyy', 'fr_FR').format(_plant.dateAdded)}",
@@ -488,6 +510,9 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
                             }
                           },
                           onAlbum: _openAlbum,
+                          onDoctor: () async {
+                            await Navigator.push(context, MaterialPageRoute(builder: (_) => DoctorPlantScreen(plant: _plant)));
+                          },
                           onEndOfLife: _endOfLife,
                           onRestore: _restore,
                           onReplant: _replant,
@@ -612,6 +637,10 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
 
                   // ENTRETIEN
                   _buildSectionTitle("Soins & Entretien"),
+                  _buildInfoRow(Icons.water_drop, "Arrosage", _waterFrequencyText()),
+                  if (speciesData != null && speciesData.fertilizeFreq > 0)
+                    _buildInfoRow(Icons.science, "Engrais",
+                        "Tous les ${speciesData.fertilizeFreq} jours pendant la saison de croissance"),
                   _buildInfoRow(Icons.grass, "Terre", speciesData == null ? "Non renseigné" : soilText(speciesData)),
                   _buildInfoRow(Icons.content_cut, "Taille", speciesData?.pruningInfo ?? "Non renseigné"),
                   if ((speciesData?.pruningMonths.isNotEmpty ?? false) && !_plant.isArchived)
@@ -636,28 +665,6 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> with SyncReload {
                     ),
                   _buildInfoRow(Icons.volunteer_activism, "Conseils de soin", speciesData?.careInfo ?? "Non renseigné"),
                   _buildInfoRow(Icons.info_outline, "Informations générales", speciesData?.generalInfo ?? "Non renseigné"),
-                  
-                  // Info technique (fréquence)
-                  const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: context.colors.outlineVariant),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.info_outline, color: context.muted),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            _waterFrequencyText(),
-                            style: TextStyle(fontStyle: FontStyle.italic, color: context.muted),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                   
                   const SizedBox(height: 50), // Marge en bas
                 ],

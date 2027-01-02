@@ -15,6 +15,7 @@ class PlantManagementMenu extends StatelessWidget {
   final VoidCallback onHistory;
   final VoidCallback onAlbum;
   final VoidCallback onEncyclopedia;
+  final VoidCallback? onDoctor;
   final VoidCallback onEndOfLife; // Morte, donnée, culture terminée
   final VoidCallback onRestore; // Annuler une fin de vie
   final VoidCallback onReplant; // Nouvelle culture de la même plante
@@ -27,6 +28,7 @@ class PlantManagementMenu extends StatelessWidget {
     required this.onHistory,
     required this.onAlbum,
     required this.onEncyclopedia,
+    this.onDoctor,
     required this.onEndOfLife,
     required this.onRestore,
     required this.onReplant,
@@ -62,6 +64,16 @@ class PlantManagementMenu extends StatelessWidget {
                 onEncyclopedia();
               },
             ),
+            if (onDoctor != null && !plant.isArchived)
+              ListTile(
+                leading: const Icon(Icons.medical_services, color: Colors.blueGrey),
+                title: const Text("Docteur Plante"),
+                subtitle: const Text("Un souci ? Diagnostic noté dans le journal"),
+                onTap: () {
+                  Navigator.pop(context);
+                  onDoctor!();
+                },
+              ),
             ListTile(
               leading: const Icon(Icons.photo_library, color: Colors.blueGrey),
               title: const Text("Album Photo"),

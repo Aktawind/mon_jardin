@@ -1,120 +1,208 @@
 {
   "nodes": {
     "start": {
-      "question": "Quel type de nuisible observez-vous ?",
+      "question": "Qu'observez-vous ?",
       "choices": [
-        {"label": "Petits insectes (visibles à l'œil nu)", "target_node": "pests_suckers_check"},
-        {"label": "Fines toiles ou feuilles pointillées (très petits points)", "target_node": "pests_mites"},
-        {"label": "Trous/morsures dans les feuilles (ou traces de bave)", "target_node": "pests_eaters"},
-        {"label": "Poudre, duvet, ou taches en relief", "target_node": "pests_fungal"}
+        {
+          "label": "Petits insectes sur les tiges ou les feuilles",
+          "target_node": "pests_suckers_check"
+        },
+        {
+          "label": "Petites mouches noires autour du pot",
+          "target_node": "pests_fungus_gnats"
+        },
+        {
+          "label": "Petites bêtes blanches qui sautent dans la terre",
+          "target_node": "soil_springtails",
+          "target_file": "soil"
+        },
+        {
+          "label": "Fines toiles, feuilles piquetées de points clairs",
+          "target_node": "pests_stipple"
+        },
+        {
+          "label": "Trous, galeries ou feuilles mangées",
+          "target_node": "holes",
+          "target_file": "leaves"
+        },
+        {
+          "label": "Fruits véreux",
+          "target_node": "pests_codling"
+        },
+        {
+          "label": "Des fourmis sur la plante",
+          "target_node": "pests_ants"
+        },
+        {
+          "label": "Larves blanches dans la terre, racines mangées",
+          "target_node": "pests_grubs"
+        }
       ]
     },
-
     "pests_suckers_check": {
-      "question": "Comment décririez-vous ces insectes ?",
+      "question": "À quoi ressemblent ces insectes ?",
       "choices": [
-        {"label": "Petits, verts/noirs, sur les pousses, collant", "target_node": "pests_aphids"},
-        {"label": "Petits, bruns/blancs, aspect cotonneux/cireux", "target_node": "pests_mealybugs"},
-        {"label": "Petites mouches blanches volantes", "target_node": "pests_whitefly"}
+        {
+          "label": "Verts, noirs ou roses, en colonies sur les pousses",
+          "target_node": "pests_aphids"
+        },
+        {
+          "label": "Blancs et cotonneux, à l'aisselle des feuilles",
+          "target_node": "pests_mealybugs"
+        },
+        {
+          "label": "Petites bosses brunes collées aux tiges",
+          "target_node": "pests_scale"
+        },
+        {
+          "label": "Minuscules mouches blanches qui s'envolent",
+          "target_node": "pests_whitefly"
+        },
+        {
+          "label": "Fins et allongés ; feuilles argentées avec des points noirs",
+          "target_node": "pests_thrips"
+        },
+        {
+          "label": "Rayés jaune et noir, sur les pommes de terre",
+          "target_node": "pests_colorado"
+        }
       ]
     },
-
     "pests_aphids": {
       "type": "solution",
-      "title": "Infestation de Pucerons",
-      "description": "Ils sucent la sève, causant des déformations et laissant du miellat collant.",
-      "advice": "Pulvérisez de l'eau savonneuse (savon noir) sur les zones touchées. Retirez manuellement les colonies si possible. Isolez la plante.",
-      "severity": "high"
+      "title": "Pucerons",
+      "severity": "high",
+      "description": "Ils sucent la sève des jeunes pousses, les déforment et laissent un miellat collant.",
+      "advice": "Délogez-les au jet d'eau, puis pulvérisez de l'eau savonneuse (une cuillère à soupe de savon noir liquide par litre), dessous des feuilles compris, tous les 3 jours. Dehors, laissez faire coccinelles et syrphes : évitez les insecticides qui les tuent."
     },
-
     "pests_mealybugs": {
       "type": "solution",
-      "title": "Infestation de Cochenilles",
-      "description": "Elles sont protégées par une coque cireuse ou cotonneuse et sont difficiles à éliminer.",
-      "advice": "Tamponnez chaque insecte avec un coton-tige imbibé d'alcool à friction (70%). Traitez avec de l'huile horticole ou du savon noir.",
-      "severity": "high"
+      "title": "Cochenilles farineuses",
+      "severity": "high",
+      "description": "Cachées sous un duvet cireux, elles affaiblissent la plante et se multiplient vite, surtout en intérieur.",
+      "advice": "Retirez-les avec un coton-tige imbibé d'alcool à 70°, une par une, puis pulvérisez de l'eau savonneuse. Recommencez chaque semaine pendant un mois et isolez la plante."
     },
-
+    "pests_scale": {
+      "type": "solution",
+      "title": "Cochenilles à bouclier",
+      "severity": "high",
+      "description": "Ces petites carapaces brunes collées aux tiges et sous les feuilles pompent la sève et produisent du miellat.",
+      "advice": "Grattez-les avec une vieille brosse à dents ou un coton imbibé d'alcool. Sur une plante solide, une huile horticole (huile de colza) les étouffe. Répétez pendant plusieurs semaines."
+    },
     "pests_whitefly": {
       "type": "solution",
-      "title": "Infestation de Mouches Blanches (Aleurodes)",
-      "description": "Elles se cachent sous les feuilles et se reproduisent très vite, souvent au potager ou en serre.",
-      "advice": "Utilisez des bandes adhésives jaunes. Aspirez les adultes. Traitez régulièrement le dessous des feuilles avec du savon noir.",
-      "severity": "high"
+      "title": "Aleurodes (mouches blanches)",
+      "severity": "high",
+      "description": "Elles vivent sous les feuilles et se multiplient très vite, en serre, au potager et en intérieur.",
+      "advice": "Posez des pièges jaunes englués. Pulvérisez de l'eau savonneuse sous les feuilles tous les 3 à 4 jours. En serre, des auxiliaires (Encarsia) sont très efficaces."
     },
-
+    "pests_thrips": {
+      "type": "solution",
+      "title": "Thrips",
+      "severity": "high",
+      "description": "De minuscules insectes allongés vident les cellules : les feuilles prennent un aspect argenté piqueté de points noirs.",
+      "advice": "Douchez la plante, puis pulvérisez de l'eau savonneuse tous les 3 jours pendant 3 semaines. Posez des pièges bleus englués. Augmentez l'humidité de l'air, qu'ils détestent."
+    },
+    "pests_colorado": {
+      "type": "solution",
+      "title": "Doryphores",
+      "severity": "high",
+      "description": "Adultes rayés et larves orangées dévorent le feuillage des pommes de terre et des aubergines.",
+      "advice": "Ramassez adultes et larves à la main, et écrasez les pontes orange sous les feuilles, chaque semaine de mai à juillet. Pratiquez la rotation des cultures."
+    },
+    "pests_fungus_gnats": {
+      "type": "solution",
+      "title": "Mouches du terreau (sciarides)",
+      "severity": "low",
+      "description": "Les adultes sont inoffensifs, mais leurs larves vivent dans la terre trop humide et grignotent les racines des jeunes plants.",
+      "advice": "Laissez sécher le dessus de la terre entre deux arrosages (ou arrosez par la soucoupe). Posez des pièges jaunes englués et couvrez la terre d'une couche de sable. Si elles persistent, arrosez avec des nématodes ou du Bti (bactérie qui ne s'attaque qu'à ces larves)."
+    },
+    "pests_stipple": {
+      "question": "Regardez sous les feuilles : que voyez-vous ?",
+      "choices": [
+        {
+          "label": "De fines toiles",
+          "target_node": "pests_mites"
+        },
+        {
+          "label": "Un aspect argenté avec de petits points noirs",
+          "target_node": "pests_thrips"
+        },
+        {
+          "label": "Juste des petits points jaunes",
+          "target_node": "pests_mites"
+        }
+      ]
+    },
     "pests_mites": {
       "type": "solution",
-      "title": "Acariens / Tétranyques (Spider Mites)",
-      "description": "Ces arachnides invisibles à l'œil nu (ou de petits points) laissent des toiles. Ils aiment l'air sec.",
-      "advice": "Augmentez l'humidité (pulvérisations fréquentes). Lavez les feuilles. Utilisez un acaricide ou du savon noir. Isolez immédiatement.",
-      "severity": "high"
+      "title": "Acariens (araignées rouges)",
+      "severity": "high",
+      "description": "Presque invisibles, ils piquent les feuilles qui se couvrent de points jaunes puis sèchent. Ils adorent l'air sec et chaud.",
+      "advice": "Douchez la plante, dessous des feuilles compris, et isolez-la. Brumisez et augmentez l'humidité de l'air. Pulvérisez de l'eau savonneuse tous les 3 jours pendant 2 à 3 semaines. En serre, des acariens prédateurs (Phytoseiulus) les éliminent."
     },
-
-    "pests_eaters": {
-      "question": "Le problème est-il lié à des trous dans les feuilles ou à la base de la plante ?",
-      "choices": [
-        {"label": "Grands trous irréguliers et traces de bave la nuit", "target_node": "pests_slugs"},
-        {"label": "Feuilles rongées ou coupées", "target_node": "pests_caterpillars"},
-        {"label": "Feuilles mâchées, dégâts sur les racines", "target_node": "pests_weevils"}
-      ]
-    },
-
     "pests_slugs": {
       "type": "solution",
-      "title": "Limaces et Escargots",
-      "description": "Nuisibles nocturnes, surtout en extérieur ou au potager, reconnaissables aux traces de bave.",
-      "advice": "Ramassage manuel le soir. Posez des barrières (coquilles d'œuf, cendre) ou des pièges à bière. Utilisez des granulés anti-limaces (avec modération).",
-      "severity": "medium"
+      "title": "Limaces et escargots",
+      "severity": "medium",
+      "description": "Ils sortent la nuit et par temps humide, et dévorent surtout les jeunes plants.",
+      "advice": "Ramassez-les le soir à la lampe. Entourez les plants de cendre ou de coquilles broyées, posez des pièges à bière ou des planches sous lesquelles ils se cachent. Si besoin, des granulés au phosphate ferrique (autorisés en bio), avec modération."
     },
-
     "pests_caterpillars": {
       "type": "solution",
-      "title": "Chenilles / Insectes Mangeurs",
-      "description": "Les larves ou insectes adultes mâchent le tissu végétal.",
-      "advice": "Ramassage manuel. Pour le potager, utilisez le *Bacillus thuringiensis* (Bt) qui est une bactérie biologique sélective contre les chenilles.",
-      "severity": "medium"
+      "title": "Chenilles",
+      "severity": "medium",
+      "description": "Les chenilles (piéride du chou, noctuelles…) dévorent les feuilles, parfois jusqu'aux nervures.",
+      "advice": "Ramassez-les et écrasez les œufs sous les feuilles. Couvrez les choux d'un filet anti-insectes. En cas d'invasion, pulvérisez du Bacillus thuringiensis, qui ne touche que les chenilles."
     },
-
+    "pests_box_moth": {
+      "type": "solution",
+      "title": "Pyrale du buis",
+      "severity": "high",
+      "description": "Ses chenilles vertes rayées de noir tissent des fils de soie et peuvent défolier un buis en quelques semaines, de mars à octobre.",
+      "advice": "Inspectez l'intérieur des buis chaque semaine dès le printemps et retirez les chenilles. Pulvérisez du Bacillus thuringiensis dès les premières chenilles, en mouillant bien l'intérieur. Des pièges à phéromones signalent le vol des papillons."
+    },
+    "pests_leafminer": {
+      "type": "solution",
+      "title": "Mineuses",
+      "severity": "medium",
+      "description": "Des larves creusent des galeries dans l'épaisseur des feuilles (poireaux, blettes, agrumes, marronnier…).",
+      "advice": "Coupez et jetez les feuilles atteintes. Au potager, couvrez poireaux et oignons d'un filet anti-insectes pendant les vols (mars-avril et septembre-novembre)."
+    },
+    "pests_fleabeetle": {
+      "type": "solution",
+      "title": "Altises",
+      "severity": "medium",
+      "description": "De minuscules coléoptères sauteurs criblent les feuilles de petits trous, surtout par temps sec et chaud.",
+      "advice": "Gardez la terre fraîche en arrosant souvent (elles détestent l'humidité), paillez, et couvrez les semis d'un voile anti-insectes."
+    },
     "pests_weevils": {
       "type": "solution",
-      "title": "Charançons / Otiorhynques",
-      "description": "Les adultes rongent le bord des feuilles (encoches) ; les larves (blanches) sont plus dangereuses, elles dévorent les racines.",
-      "advice": "Traitez les larves avec des nématodes auxiliaires (micro-organismes) dans le sol. Ramassez les adultes la nuit.",
-      "severity": "high"
+      "title": "Otiorhynques",
+      "severity": "high",
+      "description": "Les adultes, actifs la nuit, découpent des encoches en demi-lune au bord des feuilles ; leurs larves blanches dévorent les racines, surtout en pot.",
+      "advice": "Ramassez les adultes la nuit à la lampe. Contre les larves, arrosez la terre avec des nématodes (au printemps ou à la fin de l'été, terre à plus de 12 °C)."
     },
-
-    "pests_fungal": {
-      "question": "Comment se manifeste le problème fongique ?",
-      "choices": [
-        {"label": "Poudre blanche/grise sur les feuilles/tiges", "target_node": "fungal_powdery_mildew"},
-        {"label": "Taches et duvet gris-blanc sous les feuilles", "target_node": "fungal_downy_mildew"},
-        {"label": "Pustules orangées/rouges sous les feuilles", "target_node": "fungal_rust"}
-      ]
-    },
-
-    "fungal_powdery_mildew": {
+    "pests_grubs": {
       "type": "solution",
-      "title": "Oïdium (Mildiou Poudreux)",
-      "description": "Maladie courante par temps sec et chaud, laissant un dépôt blanc farineux.",
-      "advice": "Retirez les parties atteintes. Pulvérisez une solution de bicarbonate de soude ou de soufre. Améliorez la circulation de l'air.",
-      "severity": "medium"
+      "title": "Larves dans la terre (vers blancs)",
+      "severity": "high",
+      "description": "Larves d'otiorhynque, de hanneton ou de taupin : elles mangent les racines et la plante fane sans raison apparente.",
+      "advice": "Dépotez et retirez toutes les larves, puis rempotez dans un terreau neuf. Au jardin, retournez la terre pour les exposer aux oiseaux et appliquez des nématodes adaptés, terre à plus de 12 °C."
     },
-
-    "fungal_downy_mildew": {
+    "pests_codling": {
       "type": "solution",
-      "title": "Mildiou",
-      "description": "Champignon qui aime l'humidité. Se manifeste par des taches jaunes sur le dessus et un duvet sous la feuille.",
-      "advice": "Retirez les feuilles infectées. Évitez d'arroser le feuillage. Traitez préventivement ou curativement avec de la Bouillie Bordelaise (cuivre).",
-      "severity": "high"
+      "title": "Vers des fruits (carpocapse)",
+      "severity": "medium",
+      "description": "Une chenille entre dans la pomme, la poire ou la prune et la fait tomber avant maturité.",
+      "advice": "Ramassez et jetez les fruits tombés. Posez des pièges à phéromones de mai à août, et une bande de carton ondulé autour du tronc en été : les chenilles s'y réfugient, il suffit de la brûler en automne."
     },
-
-    "fungal_rust": {
+    "pests_ants": {
       "type": "solution",
-      "title": "Rouille",
-      "description": "Maladie fongique qui crée des pustules de couleur rouille sur la face inférieure des feuilles.",
-      "advice": "Éliminez les feuilles contaminées. Évitez l'humidité sur le feuillage. Un traitement à base de soufre peut être efficace.",
-      "severity": "medium"
+      "title": "Fourmis",
+      "severity": "low",
+      "description": "Les fourmis n'abîment pas la plante elles-mêmes : elles élèvent les pucerons pour leur miellat, ou s'installent dans la terre d'un pot.",
+      "advice": "Luttez d'abord contre les pucerons. Posez une bande engluée autour du tronc. Si elles nichent dans un pot, plongez-le une heure dans l'eau ou rempotez."
     }
   }
 }

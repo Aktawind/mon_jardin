@@ -44,6 +44,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       case 'harvest': return Icons.shopping_basket;
       case 'planting': return Icons.agriculture;
       case 'end': return Icons.auto_stories;
+      case 'diagnosis': return Icons.medical_services;
       // Ajoute ici tes nouveaux types si besoin (planting...)
       default: return Icons.history;
     }
@@ -59,6 +60,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       case 'sow': return context.onTint(Colors.lime);
       case 'planting': return Colors.brown;
       case 'end': return Colors.blueGrey;
+      case 'diagnosis': return Colors.redAccent;
       default: return context.muted;
     }
   }
@@ -73,6 +75,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       case 'harvest': return "Récolte";
       case 'planting': return "Mise en terre";
       case 'end': return "Fin de vie";
+      case 'diagnosis': return "Diagnostic du Docteur";
       default: return "Action";
     }
   }

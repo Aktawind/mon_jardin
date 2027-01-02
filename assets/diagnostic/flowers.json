@@ -1,117 +1,348 @@
 {
   "nodes": {
     "start": {
-      "question": "Quel problème concerne la floraison ou les fruits ?",
+      "question": "Quel problème concerne les fleurs ou les fruits ?",
       "choices": [
-        {"label": "Pas de fleurs ou de fruits", "target_node": "bloom_none"},
-        {"label": "Les fleurs/boutons tombent avant d'ouvrir", "target_node": "bloom_drop"},
-        {"label": "Les fruits sont déformés ou pourrissent", "target_node": "fruit_quality"}
+        {
+          "label": "Pas de fleurs",
+          "target_node": "bloom_none"
+        },
+        {
+          "label": "Boutons ou fleurs qui tombent",
+          "target_node": "bloom_drop"
+        },
+        {
+          "label": "Fleurs qui fanent vite ou brunissent",
+          "target_node": "bloom_fade"
+        },
+        {
+          "label": "Fruits qui tombent avant d'être mûrs",
+          "target_node": "fruit_drop"
+        },
+        {
+          "label": "Fruits abîmés, fendus ou pourris",
+          "target_node": "fruit_quality"
+        }
       ]
     },
-
     "bloom_none": {
-      "question": "Votre plante est-elle bien exposée et reçoit-elle assez de lumière (au moins 6 heures) ?",
+      "question": "Laquelle de ces situations correspond ?",
       "choices": [
-        {"label": "Non, manque de lumière", "target_node": "bloom_light_advice"},
-        {"label": "Oui, bonne lumière", "target_node": "bloom_nutrient_check"}
+        {
+          "label": "Plante jeune, ou arrivée il y a moins d'un an",
+          "target_node": "bloom_young"
+        },
+        {
+          "label": "Taillée peu avant la floraison",
+          "target_node": "bloom_pruned"
+        },
+        {
+          "label": "Plante d'intérieur qui ne refleurit pas (orchidée, cactus de Noël, poinsettia…)",
+          "target_node": "bloom_trigger"
+        },
+        {
+          "label": "Bulbes qui ne refleurissent pas",
+          "target_node": "bloom_bulbs"
+        },
+        {
+          "label": "Aucune de ces situations",
+          "target_node": "bloom_light_check"
+        }
       ]
     },
-
+    "bloom_young": {
+      "type": "solution",
+      "title": "Plante encore jeune",
+      "severity": "low",
+      "description": "Beaucoup de plantes doivent s'installer avant de fleurir : un arbre fruitier donne souvent ses premières fleurs 2 à 5 ans après la plantation, une glycine de semis bien plus tard.",
+      "advice": "Patience : soignez la plante, sans excès d'engrais azoté. Elle fleurira quand elle aura assez de réserves."
+    },
+    "bloom_pruned": {
+      "type": "solution",
+      "title": "Boutons supprimés à la taille",
+      "severity": "medium",
+      "description": "Hortensias, lilas, forsythias, camélias… forment leurs boutons l'année d'avant : une taille en hiver ou au printemps les supprime.",
+      "advice": "Taillez ces arbustes juste après leur floraison. Regardez le calendrier de taille de la fiche de votre plante."
+    },
+    "bloom_trigger": {
+      "type": "solution",
+      "title": "Il manque le signal pour fleurir",
+      "severity": "medium",
+      "description": "Ces plantes ont besoin d'un signal : nuits plus fraîches (orchidées, 5 °C de moins la nuit pendant quelques semaines en automne), nuits longues et obscures (cactus de Noël, poinsettia), ou une période de repos au sec (amaryllis, clivia).",
+      "advice": "Donnez-leur ce signal à l'automne : une pièce plus fraîche la nuit, pas de lumière artificielle le soir pendant 6 à 8 semaines, moins d'eau. Pour l'orchidée, gardez la hampe tant qu'elle est verte."
+    },
+    "bloom_bulbs": {
+      "type": "solution",
+      "title": "Bulbes épuisés",
+      "severity": "medium",
+      "description": "Un bulbe refait ses réserves grâce à ses feuilles après la floraison : si on les coupe trop tôt, ou si le bulbe est trop peu enterré ou à l'ombre, il ne refleurit pas.",
+      "advice": "Laissez les feuilles jaunir complètement avant de les couper. Plantez à 2 ou 3 fois la hauteur du bulbe, au soleil, et apportez un engrais riche en potasse après la floraison. Divisez les touffes trop denses."
+    },
+    "bloom_light_check": {
+      "question": "La plante reçoit-elle assez de lumière (6 heures de soleil pour les plantes du jardin) ?",
+      "choices": [
+        {
+          "label": "Non",
+          "target_node": "bloom_light_advice"
+        },
+        {
+          "label": "Oui",
+          "target_node": "bloom_nutrient_check"
+        }
+      ]
+    },
     "bloom_light_advice": {
       "type": "solution",
-      "title": "Manque de Lumière",
-      "description": "La lumière est l'énergie principale nécessaire pour initier la floraison et la fructification.",
-      "advice": "Déplacez la plante dans un endroit plus ensoleillé. Pour le potager, assurez un plein soleil (6 à 8h).",
-      "severity": "medium"
+      "title": "Manque de lumière",
+      "severity": "medium",
+      "description": "La lumière est l'énergie qui permet de former des fleurs et des fruits.",
+      "advice": "Installez la plante dans un endroit plus ensoleillé. Au potager, les légumes fruits veulent 6 à 8 heures de soleil."
     },
-    
     "bloom_nutrient_check": {
-      "question": "Quel type d'engrais utilisez-vous le plus ?",
+      "question": "Quel engrais utilisez-vous ?",
       "choices": [
-        {"label": "Engrais riche en Azote", "target_node": "bloom_nitrogen_excess"},
-        {"label": "Engrais équilibré", "target_node": "bloom_dormancy_check"}
+        {
+          "label": "Un engrais pour plantes vertes ou du fumier (riche en azote)",
+          "target_node": "bloom_nitrogen_excess"
+        },
+        {
+          "label": "Un engrais équilibré ou pour plantes fleuries",
+          "target_node": "bloom_pot_check"
+        },
+        {
+          "label": "Aucun",
+          "target_node": "bloom_feed"
+        }
       ]
     },
-    
     "bloom_nitrogen_excess": {
       "type": "solution",
-      "title": "Excès d'Azote (N)",
-      "description": "Trop d'Azote favorise la croissance des feuilles ('tout en vert') au détriment de la production de fleurs et fruits.",
-      "advice": "Stoppez l'engrais Azoté. Passez à un engrais riche en Phosphore (P) et Potasse (K) pour stimuler la floraison.",
-      "severity": "medium"
+      "title": "Trop d'azote",
+      "severity": "medium",
+      "description": "L'azote fait pousser les feuilles au détriment des fleurs et des fruits.",
+      "advice": "Passez à un engrais pour plantes fleuries, riche en potasse, pendant la saison de croissance."
     },
-    
-    "bloom_dormancy_check": {
+    "bloom_feed": {
       "type": "solution",
-      "title": "Manque de Phosphore (P) ou Potasse (K) / Dormance",
-      "description": "Si la plante est en période de croissance et bien nourrie en N, le manque de P ou K peut bloquer la floraison. Alternativement, la plante n'est pas encore mature ou est en dormance.",
-      "advice": "Assurez-vous qu'elle a passé sa période de dormance si besoin. Sinon, administrez un engrais 'Floraison' (riche en P et K).",
-      "severity": "medium"
+      "title": "Pas assez de nourriture",
+      "severity": "medium",
+      "description": "En pot surtout, la terre s'épuise : la plante n'a plus l'énergie de fleurir.",
+      "advice": "Apportez un engrais pour plantes fleuries au printemps et en été, et renouvelez la terre tous les 2 ou 3 ans."
     },
-    
-    "bloom_drop": {
-      "question": "Est-ce que la plante a subi un stress récent (changement d'arrosage, température, courants d'air) ?",
+    "bloom_pot_check": {
+      "question": "La plante est-elle dans un pot beaucoup plus grand que ses racines ?",
       "choices": [
-        {"label": "Oui, les conditions ont changé", "target_node": "drop_stress"},
-        {"label": "Non, les conditions sont stables", "target_node": "drop_pollination_check"}
+        {
+          "label": "Oui",
+          "target_node": "bloom_pot_big"
+        },
+        {
+          "label": "Non",
+          "target_node": "bloom_rest"
+        }
       ]
     },
-    
+    "bloom_pot_big": {
+      "type": "solution",
+      "title": "Pot trop grand",
+      "severity": "low",
+      "description": "Certaines plantes (clivia, agapanthe, hoya, spathiphyllum…) fleurissent mieux à l'étroit : dans un grand pot, elles font d'abord des racines.",
+      "advice": "Ne rempotez que quand les racines remplissent le pot, et toujours dans un pot à peine plus grand."
+    },
+    "bloom_rest": {
+      "type": "solution",
+      "title": "Repos ou âge",
+      "severity": "low",
+      "description": "La plante peut être en période de repos, ou simplement pas encore prête.",
+      "advice": "Vérifiez la période de floraison dans sa fiche : si ce n'est pas la saison, c'est normal. Sinon, soignez-la et patientez jusqu'à la prochaine saison."
+    },
+    "bloom_drop": {
+      "question": "Que se passe-t-il ?",
+      "choices": [
+        {
+          "label": "Les boutons tombent avant de s'ouvrir",
+          "target_node": "drop_stress"
+        },
+        {
+          "label": "Les fleurs ouvertes tombent sans donner de fruits",
+          "target_node": "drop_pollination_check"
+        }
+      ]
+    },
     "drop_stress": {
       "type": "solution",
-      "title": "Stress Hydrique ou Thermique",
-      "description": "Les fleurs et bourgeons sont les premières victimes d'un stress (manque d'eau, chaleur/froid soudain).",
-      "advice": "Stabilisez l'arrosage et assurez-vous que la plante est à l'abri des variations extrêmes de température et des courants d'air.",
-      "severity": "medium"
+      "title": "Stress pendant la formation des boutons",
+      "severity": "medium",
+      "description": "Les boutons sont les premiers sacrifiés quand la plante manque d'eau, a froid ou trop chaud, vit dans un air trop sec, ou a été déplacée (cactus de Noël, gardénia, hibiscus y sont très sensibles).",
+      "advice": "Ne déplacez plus la plante et ne la tournez pas tant qu'elle a des boutons. Arrosez régulièrement, évitez radiateurs et courants d'air, et augmentez l'humidité de l'air."
     },
-    
     "drop_pollination_check": {
-      "question": "S'agit-il d'une plante d'intérieur ou isolée ?",
+      "question": "De quelle plante s'agit-il ?",
       "choices": [
-        {"label": "Oui, plante à l'intérieur ou isolée", "target_node": "drop_no_pollinators"},
-        {"label": "Non, plante à l'extérieur visitée par des insectes", "target_node": "drop_stress"}
+        {
+          "label": "Courgette, courge ou concombre, premières fleurs",
+          "target_node": "fruit_male_flowers"
+        },
+        {
+          "label": "Plante en intérieur ou sous abri",
+          "target_node": "drop_no_pollinators"
+        },
+        {
+          "label": "Tomate, poivron ou haricot en pleine chaleur",
+          "target_node": "bloom_heat"
+        },
+        {
+          "label": "Autre plante",
+          "target_node": "drop_stress"
+        }
       ]
     },
-    
+    "fruit_male_flowers": {
+      "type": "solution",
+      "title": "Fleurs mâles",
+      "severity": "low",
+      "description": "Les premières fleurs des courges sont souvent des fleurs mâles, sans petit fruit à leur base : elles tombent après avoir donné leur pollen.",
+      "advice": "C'est normal : les fleurs femelles (avec un mini-fruit) arrivent ensuite."
+    },
     "drop_no_pollinators": {
       "type": "solution",
-      "title": "Absence de Pollinisation",
-      "description": "Si la fleur n'est pas pollinisée, elle tombe souvent avant de se transformer en fruit (particulièrement vrai pour les cucurbitacées, agrumes en intérieur).",
-      "advice": "Pollinisez manuellement les fleurs (avec un pinceau) en transportant le pollen d'une fleur mâle à une fleur femelle, ou secouez doucement la plante pour l'autofécondation.",
-      "severity": "low"
+      "title": "Pas de pollinisation",
+      "severity": "low",
+      "description": "Sans insectes pour transporter le pollen, les fleurs tombent sans former de fruits.",
+      "advice": "Pollinisez au pinceau, d'une fleur à l'autre (de la fleur mâle à la fleur femelle pour les courges), ou secouez doucement les grappes de tomates en milieu de journée."
     },
-    
-    "fruit_quality": {
-      "question": "Le problème est-il une déformation/tâche sèche ou une pourriture molle ?",
+    "bloom_heat": {
+      "type": "solution",
+      "title": "Coulure due à la chaleur",
+      "severity": "medium",
+      "description": "Au-dessus d'environ 30 °C, le pollen de la tomate, du poivron ou du haricot devient stérile : les fleurs tombent.",
+      "advice": "Paillez, arrosez régulièrement et ombrez aux heures les plus chaudes. La production reprend quand les nuits se rafraîchissent."
+    },
+    "bloom_fade": {
+      "question": "Voyez-vous une moisissure grise sur les pétales ?",
       "choices": [
-        {"label": "Tache noire/sèche sur l'extrémité du fruit", "target_node": "fruit_calcium"},
-        {"label": "Déformation étrange ou malformation des graines", "target_node": "fruit_poor_pollination"},
-        {"label": "Pourriture molle, grise ou foncée", "target_node": "fruit_fungal"}
+        {
+          "label": "Oui",
+          "target_node": "botrytis",
+          "target_file": "diseases"
+        },
+        {
+          "label": "Non",
+          "target_node": "bloom_fade_heat"
+        }
       ]
     },
-    
+    "bloom_fade_heat": {
+      "type": "solution",
+      "title": "Chaleur ou air sec",
+      "severity": "low",
+      "description": "En plein soleil, à la chaleur ou près d'un radiateur, les fleurs passent beaucoup plus vite.",
+      "advice": "Placez la plante plus au frais et à l'abri du soleil direct pendant la floraison, et retirez les fleurs fanées au fur et à mesure."
+    },
+    "fruit_drop": {
+      "question": "Dans quelle situation ?",
+      "choices": [
+        {
+          "label": "Beaucoup de petits fruits tombent en juin (arbre fruitier)",
+          "target_node": "fruit_june_drop"
+        },
+        {
+          "label": "Les fruits tombés ont un trou ou une galerie",
+          "target_node": "pests_codling",
+          "target_file": "pests"
+        },
+        {
+          "label": "Les fruits pourrissent avec des cercles de moisissure",
+          "target_node": "monilia",
+          "target_file": "diseases"
+        },
+        {
+          "label": "Autre",
+          "target_node": "drop_stress"
+        }
+      ]
+    },
+    "fruit_june_drop": {
+      "type": "solution",
+      "title": "Chute de juin",
+      "severity": "low",
+      "description": "L'arbre se débarrasse naturellement des fruits qu'il ne peut pas nourrir.",
+      "advice": "C'est normal. Pour de plus beaux fruits, éclaircissez vous-même en laissant un ou deux fruits par bouquet, et arrosez en cas de sécheresse."
+    },
+    "fruit_quality": {
+      "question": "Qu'a le fruit ?",
+      "choices": [
+        {
+          "label": "Une tache noire et sèche au bout (tomate, poivron)",
+          "target_node": "fruit_calcium"
+        },
+        {
+          "label": "Il est fendu (tomate, cerise)",
+          "target_node": "fruit_cracking"
+        },
+        {
+          "label": "Il est déformé ou pourrit par le bout en restant petit (courgette)",
+          "target_node": "fruit_poor_pollination"
+        },
+        {
+          "label": "Pourriture grise et duveteuse",
+          "target_node": "fruit_fungal"
+        },
+        {
+          "label": "Taches brunes, et les feuilles sont touchées aussi (tomate)",
+          "target_node": "tomato_blight",
+          "target_file": "diseases"
+        },
+        {
+          "label": "Croûtes liégeuses ou crevasses (pomme, poire)",
+          "target_node": "scab",
+          "target_file": "diseases"
+        },
+        {
+          "label": "Il est véreux",
+          "target_node": "pests_codling",
+          "target_file": "pests"
+        },
+        {
+          "label": "Il est amer (concombre)",
+          "target_node": "fruit_bitter"
+        }
+      ]
+    },
     "fruit_calcium": {
       "type": "solution",
-      "title": "Carence en Calcium (Nécrose Apicale)",
-      "description": "Fréquent sur les fruits et légumes à croissance rapide (tomates, courges, poivrons). Ce n'est pas un manque de Calcium dans le sol, mais un problème de transport dû à un arrosage irrégulier.",
-      "advice": "Stabilisez l'arrosage (irrégularité = blocage du Calcium). Si le problème persiste, administrez un engrais riche en Calcium. Retirez les fruits atteints.",
-      "severity": "medium"
+      "title": "Nécrose apicale (cul noir)",
+      "severity": "medium",
+      "description": "Fréquent sur tomates, poivrons et courgettes : le calcium n'arrive pas jusqu'au bout du fruit, à cause d'un arrosage irrégulier.",
+      "advice": "Arrosez régulièrement, au pied, et paillez pour garder la terre fraîche. Retirez les fruits atteints : les suivants seront normaux."
     },
-    
+    "fruit_cracking": {
+      "type": "solution",
+      "title": "Fruits éclatés",
+      "severity": "low",
+      "description": "Une grosse pluie ou un arrosage abondant après une période sèche gonfle le fruit trop vite : la peau éclate.",
+      "advice": "Arrosez régulièrement plutôt que beaucoup d'un coup, et paillez. Récoltez les fruits presque mûrs avant un orage."
+    },
     "fruit_poor_pollination": {
       "type": "solution",
-      "title": "Mauvaise Pollinisation",
-      "description": "Le fruit se développe mal ou de manière asymétrique car seules certaines parties de la fleur ont été fécondées.",
-      "advice": "Améliorez la présence de pollinisateurs (fleurs, hôtels à insectes) ou pratiquez la pollinisation manuelle.",
-      "severity": "low"
+      "title": "Mauvaise pollinisation",
+      "severity": "low",
+      "description": "Le fruit n'a été fécondé qu'en partie (ou pas du tout) : il se déforme, ou pourrit par le bout en restant petit.",
+      "advice": "Attirez les pollinisateurs avec des fleurs autour du potager, ou pollinisez au pinceau. Retirez les petits fruits pourris."
     },
-
     "fruit_fungal": {
       "type": "solution",
-      "title": "Maladie Fongique des Fruits (Pourriture Grise, etc.)",
-      "description": "Le fruit est attaqué par un champignon (souvent *Botrytis*) favorisé par l'humidité et le manque d'aération.",
-      "advice": "Retirez et détruisez les fruits pourris. Améliorez la circulation de l'air. Réduisez l'arrosage du feuillage. Traitement ciblé antifongique si nécessaire.",
-      "severity": "high"
+      "title": "Pourriture grise",
+      "severity": "high",
+      "description": "Le champignon Botrytis envahit les fruits par temps humide et dans les feuillages trop serrés (fraises, tomates, raisins).",
+      "advice": "Retirez et jetez les fruits atteints. Aérez, paillez sous les fraisiers pour que les fruits ne touchent pas la terre, arrosez le matin au pied."
+    },
+    "fruit_bitter": {
+      "type": "solution",
+      "title": "Concombre amer",
+      "severity": "low",
+      "description": "La chaleur et le manque d'eau rendent certains concombres amers.",
+      "advice": "Arrosez régulièrement et paillez. Épluchez et retirez les extrémités, plus amères. Choisissez des variétés dites « sans amertume »."
     }
   }
 }

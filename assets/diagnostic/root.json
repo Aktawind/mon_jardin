@@ -1,27 +1,37 @@
 {
   "nodes": {
     "start": {
-      "question": "Bonjour ! Je suis le Dr. Chlorofeel. \nQu'est-ce qui vous inquiète ?",
+      "question": "Bonjour ! Je suis le Dr. Chlorofeel.\nQu'est-ce qui vous inquiète ?",
       "choices": [
         {
-          "label": "L'apparence des feuilles 🍂",
-          "target_file": "leaves",
-          "target_node": "start"
+          "label": "Les feuilles 🍂",
+          "target_node": "start",
+          "target_file": "leaves"
         },
         {
-          "label": "La croissance 📉",
-          "target_file": "growth",
-          "target_node": "start"
+          "label": "La croissance, la plante dépérit 📉",
+          "target_node": "start",
+          "target_file": "growth"
         },
         {
-          "label": "Des petites bêtes ou taches bizarres 🐛",
-          "target_file": "pests",
-          "target_node": "start"
+          "label": "Des insectes ou des bestioles 🐛",
+          "target_node": "start",
+          "target_file": "pests"
         },
         {
-          "label": "Problème de Fleurs ou Fruits 🌸",
-          "target_file": "flowers",
-          "target_node": "start"
+          "label": "Taches, poudre ou moisissure (maladies) 🍄",
+          "target_node": "start",
+          "target_file": "diseases"
+        },
+        {
+          "label": "Les fleurs ou les fruits 🌸",
+          "target_node": "start",
+          "target_file": "flowers"
+        },
+        {
+          "label": "La terre ou le pot 🪴",
+          "target_node": "start",
+          "target_file": "soil"
         }
       ]
     }

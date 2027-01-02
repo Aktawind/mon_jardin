@@ -1,215 +1,320 @@
 {
   "nodes": {
     "start": {
-      "question": "Quel problème de croissance votre plante rencontre-t-elle ?",
+      "question": "Quel problème rencontre votre plante ?",
       "choices": [
-        {"label": "Croissance Lente ou Stoppée", "target_node": "growth_slow"},
-        {"label": "Tiges Étiolées (longues et fines)", "target_node": "growth_leggy"},
-        {"label": "Chute Excessive de Feuilles", "target_node": "growth_drop"},
-        {"label": "Pourriture (Racines ou Collet)", "target_node": "growth_rot"},
-        {"label": "Racines Sortant du Pot", "target_node": "growth_rootbound"}
+        {
+          "label": "Elle pousse lentement ou plus du tout",
+          "target_node": "growth_slow"
+        },
+        {
+          "label": "Tiges longues et fines, peu de feuilles",
+          "target_node": "growth_leggy"
+        },
+        {
+          "label": "Elle perd ses feuilles",
+          "target_node": "growth_drop"
+        },
+        {
+          "label": "Pourriture des racines ou de la base",
+          "target_node": "growth_rot"
+        },
+        {
+          "label": "Des racines sortent du pot",
+          "target_node": "growth_rootbound"
+        },
+        {
+          "label": "Salades, épinards ou radis montent en fleurs",
+          "target_node": "growth_bolting"
+        },
+        {
+          "label": "Les semis s'effondrent à la base",
+          "target_node": "growth_damping_off"
+        }
       ]
     },
-
     "growth_slow": {
-      "question": "Quand le symptôme apparaît-il ?",
+      "question": "Quand est-ce arrivé ?",
       "choices": [
-        {"label": "En hiver", "target_node": "growth_dormancy"},
-        {"label": "Toute l'année", "target_node": "growth_light_check"}
+        {
+          "label": "En automne ou en hiver",
+          "target_node": "growth_dormancy"
+        },
+        {
+          "label": "En pleine saison",
+          "target_node": "growth_light_check"
+        }
       ]
     },
-
     "growth_dormancy": {
       "type": "solution",
-      "title": "Dormance Naturelle",
-      "description": "La plupart des plantes ralentissent ou stoppent leur croissance en hiver, lorsque la lumière et la température diminuent.",
-      "advice": "C'est normal. Réduisez l'arrosage et stoppez l'engrais jusqu'au printemps. Ne pas stimuler la croissance en dormance.",
-      "severity": "low"
+      "title": "Repos d'hiver",
+      "severity": "low",
+      "description": "Avec moins de lumière et de chaleur, la plupart des plantes ralentissent ou s'arrêtent de pousser.",
+      "advice": "C'est normal : arrosez moins et arrêtez l'engrais jusqu'au printemps."
     },
-
     "growth_light_check": {
-      "question": "La plante est-elle dans un endroit sombre ou peu éclairé ?",
+      "question": "La plante est-elle dans un endroit sombre ?",
       "choices": [
-        {"label": "Oui, elle manque de lumière", "target_node": "growth_light_advice"},
-        {"label": "Non, elle reçoit beaucoup de lumière", "target_node": "growth_pot_check"}
+        {
+          "label": "Oui",
+          "target_node": "growth_light_advice"
+        },
+        {
+          "label": "Non, elle a de la lumière",
+          "target_node": "growth_pot_check"
+        }
       ]
     },
-
     "growth_light_advice": {
       "type": "solution",
-      "title": "Lumière Insuffisante",
-      "description": "Le manque de lumière inhibe la photosynthèse, moteur de la croissance.",
-      "advice": "Déplacez la plante dans un endroit plus lumineux. Si ce n'est pas possible, utilisez une lampe de croissance.",
-      "severity": "medium"
+      "title": "Lumière insuffisante",
+      "severity": "medium",
+      "description": "Sans lumière, pas de photosynthèse, donc pas de croissance.",
+      "advice": "Placez-la plus près d'une fenêtre ou ajoutez une lampe horticole."
     },
-
     "growth_pot_check": {
-      "question": "Voyez-vous des racines sortir des trous de drainage ou la terre sèche-t-elle très vite ?",
+      "question": "Des racines sortent-elles du pot, ou la terre sèche-t-elle très vite ?",
       "choices": [
-        {"label": "Oui, les racines sortent du pot", "target_node": "growth_pot_size"},
-        {"label": "Oui, le sol est souvent très sec", "target_node": "growth_pot_size"},
-        {"label": "Non, les racines ont de la place et le sol est bon", "target_node": "growth_nutrient_check"}
+        {
+          "label": "Oui",
+          "target_node": "growth_pot_size"
+        },
+        {
+          "label": "Non",
+          "target_node": "growth_nutrient_check"
+        }
       ]
     },
-
     "growth_pot_size": {
       "type": "solution",
-      "title": "Pot Trop Petit / Racines à l'Étroit",
-      "description": "La plante n'a plus d'espace pour développer de nouvelles racines, ce qui stoppe la croissance aérienne (racines 'cercueil').",
-      "advice": "Rempotez la plante dans un pot de 2 à 5 cm de plus grand diamètre. Profitez-en pour renouveler le substrat.",
-      "severity": "medium"
+      "title": "Pot trop petit",
+      "severity": "medium",
+      "description": "Les racines n'ont plus de place ni de terre à explorer : la plante se bloque.",
+      "advice": "Rempotez au printemps dans un pot 2 à 5 cm plus large, avec un terreau neuf adapté à la plante."
     },
-
     "growth_nutrient_check": {
-      "question": "Avez-vous fertilisé la plante au cours des 4 derniers mois ?",
+      "question": "Avez-vous mis de l'engrais ces 4 derniers mois (en saison) ?",
       "choices": [
-        {"label": "Non ou pas suffisamment", "target_node": "growth_nutrient_advice"},
-        {"label": "Oui, régulièrement", "target_node": "growth_other_check"}
+        {
+          "label": "Non, ou rarement",
+          "target_node": "growth_nutrient_advice"
+        },
+        {
+          "label": "Oui, régulièrement",
+          "target_node": "growth_other_check"
+        }
       ]
     },
-
     "growth_nutrient_advice": {
       "type": "solution",
-      "title": "Carence en Azote (N) ou Phosphore (P)",
-      "description": "Le manque d'Azote (N) affecte la croissance générale, le manque de Phosphore (P) affecte le développement des racines et l'énergie.",
-      "advice": "Reprenez un programme de fertilisation régulier avec un engrais équilibré. Pour les carences, un engrais soluble agit plus vite.",
-      "severity": "medium"
+      "title": "Terre épuisée",
+      "severity": "medium",
+      "description": "Dans un pot, la plante a vite consommé les éléments nutritifs de la terre.",
+      "advice": "Reprenez un engrais adapté (plantes vertes, fleuries, agrumes…) au printemps et en été, et renouvelez la terre tous les 2 ou 3 ans."
     },
-    
     "growth_other_check": {
       "type": "solution",
-      "title": "Croissance Stoppée - Autres Causes",
-      "description": "Si toutes les causes ont été éliminées, la croissance lente peut être due à la qualité du substrat (trop compact), ou à une maladie non-visuelle.",
-      "advice": "Rempotez avec un substrat frais et aéré. Surveillez les signes de parasites invisibles (acariens).",
-      "severity": "low"
+      "title": "Cause cachée",
+      "severity": "low",
+      "description": "Quand lumière, pot et engrais vont bien, une croissance lente vient souvent d'une terre tassée, de racines abîmées ou de parasites discrets.",
+      "advice": "Regardez sous les feuilles (acariens, cochenilles) et l'état des racines. Au printemps, rempotez dans un terreau frais et aéré."
     },
-
     "growth_leggy": {
-      "question": "Les tiges sont-elles longues, faibles, avec de grands espaces entre les feuilles ?",
+      "question": "Les tiges sont-elles longues, molles, avec de grands espaces entre les feuilles ?",
       "choices": [
-        {"label": "Oui, c'est le cas", "target_node": "leggy_advice"},
-        {"label": "Non, mais la plante est faible et petite", "target_node": "growth_slow"}
+        {
+          "label": "Oui",
+          "target_node": "leggy_advice"
+        },
+        {
+          "label": "Non, la plante est juste petite et faible",
+          "target_node": "growth_slow"
+        }
       ]
     },
-    
     "leggy_advice": {
       "type": "solution",
-      "title": "Manque Sévère de Lumière",
-      "description": "L'étiolement est la tentative de la plante de trouver de la lumière en allongeant ses tiges au maximum, au détriment de leur robustesse et de l'épaisseur du feuillage. C'est le problème le plus fréquent des plantes d'intérieur.",
-      "advice": "Déplacez la plante vers la source de lumière la plus brillante possible (une fenêtre exposée Sud/Ouest). Les parties déjà étirées ne se rétracteront pas et devront être taillées pour encourager une nouvelle croissance plus compacte.",
-      "severity": "medium"
+      "title": "Étiolement (manque de lumière)",
+      "severity": "medium",
+      "description": "La plante allonge ses tiges pour aller chercher la lumière, au détriment de leur solidité.",
+      "advice": "Placez-la dans un endroit beaucoup plus lumineux. Les tiges déjà étirées ne raccourciront pas : taillez-les au printemps pour qu'elle reparte plus compacte. Pour des semis, baissez la température et rapprochez-les de la lumière."
     },
-
     "growth_drop": {
-      "question": "Quel type de feuille tombe ?",
+      "question": "Quelles feuilles tombent ?",
       "choices": [
-        {"label": "Feuilles du bas, jaunies ou sèches", "target_node": "yellow_bottom_natural", "target_file": "leaves"},
-        {"label": "Toutes les feuilles", "target_node": "all_drop"}
+        {
+          "label": "Quelques feuilles du bas, jaunies",
+          "target_node": "yellow_bottom_natural",
+          "target_file": "leaves"
+        },
+        {
+          "label": "Beaucoup de feuilles d'un coup",
+          "target_node": "all_drop"
+        },
+        {
+          "label": "En automne, sur une plante d'extérieur",
+          "target_node": "yellow_autumn",
+          "target_file": "leaves"
+        }
       ]
     },
-
     "all_drop": {
-      "question": "Y a t-il eu un stress récent ?",
+      "question": "Quelque chose a-t-il changé récemment ?",
       "choices": [
-        {"label": "Oui, il y a eu un changement (déplacement/vent)", "target_node": "drop_shock"},
-        {"label": "Oui, un arrosage très irrégulier", "target_node": "drop_water_check"}
+        {
+          "label": "Elle a été achetée ou déplacée",
+          "target_node": "drop_shock"
+        },
+        {
+          "label": "Elle a été rempotée",
+          "target_node": "drop_repot"
+        },
+        {
+          "label": "L'arrosage a été irrégulier",
+          "target_node": "drop_water_check"
+        },
+        {
+          "label": "Rien n'a changé",
+          "target_node": "drop_other"
+        }
       ]
     },
-
     "drop_shock": {
       "type": "solution",
-      "title": "Choc de Déplacement / Courant d'Air",
-      "description": "Les plantes sont sensibles aux changements d'environnement (température, luminosité, vent). La chute est une réaction de stress temporaire.",
-      "advice": "Laissez la plante s'adapter. Évitez les courants d'air froids et stabilisez la température. Ne rempotez pas immédiatement.",
-      "severity": "medium"
+      "title": "Choc de changement",
+      "severity": "medium",
+      "description": "Nouvelle lumière, nouvelle température, courant d'air : la plante réagit en perdant des feuilles. Le Ficus benjamina est célèbre pour ça.",
+      "advice": "Laissez-la au même endroit, sans courant d'air ni radiateur, et ne la rempotez pas tout de suite. Elle repartira en quelques semaines."
     },
-
+    "drop_repot": {
+      "type": "solution",
+      "title": "Reprise après rempotage",
+      "severity": "low",
+      "description": "Les racines ont été dérangées : la plante perd quelques feuilles le temps de s'installer.",
+      "advice": "Gardez la terre juste humide, à la lumière mais sans soleil brûlant, et sans engrais pendant un mois."
+    },
     "drop_water_check": {
-      "question": "Quel est l'état du sol après la chute des feuilles ?",
+      "question": "Comment est la terre ?",
       "choices": [
-        {"label": "Sol très sec et cassant", "target_node": "drop_under_water"},
-        {"label": "Sol constamment humide ou détrempé", "target_node": "drop_over_water"}
+        {
+          "label": "Très sèche",
+          "target_node": "drop_under_water"
+        },
+        {
+          "label": "Toujours humide",
+          "target_node": "drop_over_water"
+        }
       ]
     },
-
     "drop_under_water": {
       "type": "solution",
-      "title": "Manque d'Eau / Arrosage Irrégulier",
-      "description": "Le manque d'eau sévère force la plante à larguer son feuillage pour économiser l'eau restante.",
-      "advice": "Arrosez abondamment (par immersion si le sol est compacté). Établissez un calendrier d'arrosage régulier.",
-      "severity": "high"
+      "title": "Manque d'eau",
+      "severity": "high",
+      "description": "Pour survivre à la sécheresse, la plante se débarrasse de ses feuilles.",
+      "advice": "Arrosez abondamment (par trempage si la motte est dure), puis arrosez régulièrement dès que le dessus de la terre est sec."
     },
-
     "drop_over_water": {
       "type": "solution",
-      "title": "Excès d'Eau / Pourriture",
-      "description": "Les racines sont endommagées et la plante réagit en jetant ses feuilles. Cela peut aussi être des feuilles jaunies avant de tomber (voir 'yellow_water').",
-      "advice": "Stoppez l'arrosage. Laissez sécher la terre. Vérifiez le drainage du pot. Si les symptômes persistent, rempotez après avoir inspecté les racines.",
-      "severity": "high"
+      "title": "Excès d'eau",
+      "severity": "high",
+      "description": "Les racines abîmées par l'eau ne nourrissent plus les feuilles, qui jaunissent puis tombent.",
+      "advice": "Arrêtez d'arroser et laissez sécher la terre. Vérifiez que le pot est percé. Si rien ne s'améliore, dépotez et coupez les racines noires avant de rempoter au sec."
     },
-
+    "drop_other": {
+      "type": "solution",
+      "title": "Saison ou parasites discrets",
+      "severity": "low",
+      "description": "Une chute sans raison apparente vient souvent de la baisse de lumière à l'automne, ou de parasites cachés sous les feuilles.",
+      "advice": "Rapprochez la plante de la lumière en hiver. Regardez le dessous des feuilles à la loupe (acariens, cochenilles, thrips) ; si vous voyez quelque chose, consultez la partie « insectes »."
+    },
     "growth_rot": {
-      "question": "Où se situe le symptôme ?",
+      "question": "Où se situe la pourriture ?",
       "choices": [
-        {"label": "Base de la tige ramollie, sombre, odeur de moisi", "target_node": "rot_collet"},
-        {"label": "Toute la plante flétrit, terre constamment mouillée", "target_node": "rot_root_check"}
+        {
+          "label": "Base de la tige molle et sombre",
+          "target_node": "rot_collet"
+        },
+        {
+          "label": "Toute la plante fane, terre toujours mouillée",
+          "target_node": "rot_root_check"
+        }
       ]
     },
-
     "rot_collet": {
       "type": "solution",
-      "title": "Pourriture du Collet",
-      "description": "Causée par un champignon ou une bactérie due à l'humidité stagnante au niveau de la base de la plante. C'est souvent irréversible, surtout pour les jeunes plantes.",
-      "advice": "Si la pourriture n'est pas généralisée, retirez délicatement la terre autour du collet pour le laisser sécher. Ne plus arroser la base, mais par capillarité. Si la pourriture est avancée, la plante est perdue.",
-      "severity": "high"
+      "title": "Pourriture du collet",
+      "severity": "high",
+      "description": "Un champignon attaque la base de la tige, favorisé par l'humidité permanente à cet endroit.",
+      "advice": "Dégagez la terre autour de la base pour qu'elle sèche et arrosez à distance, ou par la soucoupe. Si la tige est molle sur tout le tour, la plante est perdue : faites des boutures des parties saines."
     },
-
     "rot_root_check": {
-      "question": "L'eau stagne-t-elle dans la soucoupe ou le pot est-il sans trou de drainage ?",
+      "question": "L'eau stagne-t-elle dans la soucoupe, ou le pot n'a-t-il pas de trou ?",
       "choices": [
-        {"label": "Oui, eau stagnante ou pas de drainage", "target_node": "rot_drainage_advice"},
-        {"label": "Non, bon drainage, mais la terre reste mouillée", "target_node": "rot_root_advice"}
+        {
+          "label": "Oui",
+          "target_node": "rot_drainage_advice"
+        },
+        {
+          "label": "Non, mais la terre reste mouillée",
+          "target_node": "rot_root_advice"
+        }
       ]
     },
-
     "rot_drainage_advice": {
       "type": "solution",
-      "title": "Mauvais Drainage et Excès d'Eau",
-      "description": "Le manque d'évacuation empêche l'oxygène d'atteindre les racines, favorisant les pathogènes fongiques.",
-      "advice": "Videz immédiatement toute soucoupe. Si le pot n'a pas de trou, rempotez dans un pot percé. Utilisez un substrat plus drainant (perlite, sable).",
-      "severity": "high"
+      "title": "Mauvais drainage",
+      "severity": "high",
+      "description": "L'eau qui ne s'évacue pas prive les racines d'air et les fait pourrir.",
+      "advice": "Videz la soucoupe après chaque arrosage. Rempotez dans un pot percé, avec des billes d'argile au fond et un terreau plus drainant (perlite, sable)."
     },
-
     "rot_root_advice": {
       "type": "solution",
-      "title": "Pourriture Racinaire (Asphyxie et Champignons)",
-      "description": "L'excès d'eau constant a tué les racines. La plante ne peut plus s'alimenter, d'où le flétrissement et le jaunissement.",
-      "advice": "Sortez la plante. Coupez toutes les racines molles, noires ou sentant le moisi. Laissez sécher les racines saines, puis rempotez dans un substrat sec et neuf. N'arrosez qu'une semaine après.",
-      "severity": "high"
+      "title": "Pourriture des racines",
+      "severity": "high",
+      "description": "L'excès d'eau a tué une partie des racines : la plante fane et jaunit alors que la terre est mouillée.",
+      "advice": "Dépotez. Coupez toutes les racines noires, molles ou malodorantes. Rempotez dans un terreau neuf et sec, et attendez une semaine avant d'arroser légèrement."
     },
-
     "growth_rootbound": {
-      "question": "Les racines sortent-elles par les trous de drainage et forment-elles un chignon serré lorsque vous sortez la motte ?",
+      "question": "En sortant la motte, les racines forment-elles un chignon serré ?",
       "choices": [
-        {"label": "Oui, les racines sont très serrées", "target_node": "rootbound_advice"},
-        {"label": "Non, c'est juste quelques racines qui dépassent", "target_node": "rootbound_minor"}
+        {
+          "label": "Oui, très serrées",
+          "target_node": "rootbound_advice"
+        },
+        {
+          "label": "Non, juste quelques racines qui dépassent",
+          "target_node": "rootbound_minor"
+        }
       ]
     },
-
     "rootbound_advice": {
       "type": "solution",
-      "title": "Rempotage Nécessaire (Racines à l'Étroit)",
-      "description": "La plante est 'à l'étroit' et le substrat ne retient plus assez d'eau ou de nutriments. Ceci ralentit la croissance (voir 'growth_pot_size').",
-      "advice": "Rempotez immédiatement dans un pot d'une taille supérieure (2 à 5 cm de plus en diamètre). Décompactez délicatement le chignon de racines avant de rempoter.",
-      "severity": "medium"
+      "title": "Rempotage nécessaire",
+      "severity": "medium",
+      "description": "La plante est à l'étroit : la terre ne garde plus assez d'eau ni de nourriture.",
+      "advice": "Rempotez au printemps dans un pot 2 à 5 cm plus large. Démêlez un peu le chignon avant de l'installer."
     },
-
     "rootbound_minor": {
       "type": "solution",
-      "title": "Signe d'Activité Racinaire Normale",
-      "description": "Quelques racines cherchant l'humidité et sortant du pot peuvent être normales, surtout si la plante a été arrosée récemment.",
-      "advice": "Surveillez la croissance et la rapidité du séchage du sol. Si la croissance ralentit ou que l'arrosage devient trop fréquent, rempotez.",
-      "severity": "low"
+      "title": "Racines actives",
+      "severity": "low",
+      "description": "Quelques racines qui sortent du trou cherchent simplement l'humidité.",
+      "advice": "Pas d'urgence : rempotez si la terre sèche très vite ou si la plante ralentit."
+    },
+    "growth_bolting": {
+      "type": "solution",
+      "title": "Montée en graines",
+      "severity": "low",
+      "description": "Chaleur et jours longs poussent salades, épinards, radis ou coriandre à fleurir : les feuilles deviennent dures et amères.",
+      "advice": "Récoltez vite ce qui reste. Semez au bon moment (printemps et fin d'été), à mi-ombre en été, gardez la terre fraîche et choisissez des variétés d'été « lentes à monter »."
+    },
+    "growth_damping_off": {
+      "type": "solution",
+      "title": "Fonte des semis",
+      "severity": "high",
+      "description": "Un champignon du sol fait pourrir la tige des jeunes plants à ras de terre, surtout au chaud, à l'étouffée et dans une terre trop mouillée.",
+      "advice": "Jetez les plants touchés. Semez dans un terreau neuf, pas trop serré, arrosez par le dessous, aérez les mini-serres chaque jour et donnez beaucoup de lumière."
     }
   }
 }
